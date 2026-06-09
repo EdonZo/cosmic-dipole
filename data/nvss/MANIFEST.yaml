@@ -1,0 +1,48 @@
+name: nvss
+description: >
+  NVSS, the 1.4 GHz NRAO VLA Sky Survey source catalog (Condon, Cotton, Greisen, Yin, Perley,
+  Taylor & Broderick 1998, AJ 115:1693). The cross-WAVELENGTH (radio) arm of the matter-dipole
+  test -- the empirically-proven degeneracy-breaker: a WISE optical/IR selection systematic
+  cannot reproduce in radio, and NVSS's own dominant systematic (declination/VLA-config) lives
+  in the EQUATORIAL frame, orthogonal to WISE's ecliptic/galactic systematics.
+release: "VizieR VIII/65 (Condon+ 1998)"
+source_catalog_ref: "Condon et al. 1998, AJ 115:1693"
+vizier: "https://cdsarc.cds.unistra.fr/ftp/VIII/65/"
+nrao: "https://www.cv.nrao.edu/nvss/"
+date_downloaded: "2026-06-09"
+download_method: "curl -sL https://cdsarc.cds.unistra.fr/ftp/VIII/65/nvss.dat.gz"
+
+files:
+  - filename: nvss.dat.gz
+    url: "https://cdsarc.cds.unistra.fr/ftp/VIII/65/nvss.dat.gz"
+    bytes: 77687389
+    sha256: 360e2c7e3d734ce82cd21f03f44709bcf90fcede2e4427d5370e22e3429fe5d3
+    format: "VizieR fixed-width ASCII (gzip). Cols: RAh/m/s 41-51, DE-/d/m/s 53-63, S1.4[mJy] 76-83"
+  - filename: ReadMe
+    url: "https://cdsarc.cds.unistra.fr/ftp/VIII/65/ReadMe"
+    bytes: 6296
+    note: "VizieR byte-by-byte column description for nvss.dat"
+
+selection_frozen: >
+  Headline radio sample (pinned in the radio pre-registration this session): S1.4 > 15 mJy
+  (the standard declination-striping-safe cut; striping largely absent above ~15 mJy) +
+  galactic mask |b|>10. Flux-cut robustness scan {10,15,20,25} mJy; |b| scan {5,10,20}.
+  Cuts applied at analysis time (NOT here -- blinding).
+
+preprocessing_applied_this_session: "NONE (download + checksum + integrity counts only)"
+
+integrity_checks:
+  n_total_components: 1773484
+  published_condon1998: 1773484
+  count_match: true
+  bad_lines: 0
+  dec_min_deg: -40.43
+  dec_max_deg: 89.82
+  frac_dec_below_-40: 0.0018          # NVSS southern limit ~ dec -40 (VLA latitude)
+  flux_median_mJy: 5.6
+  n_S_gt_2p5mJy: 1613533
+  n_S_gt_15mJy: 420196                # headline radio sample size
+  n_S_gt_15mJy_and_b_gt_10: 345187
+  dipole_computed: false              # HARD BLINDING
+
+known_systematics_caveat: "see Brain caveat memory (declination / VLA-config D-vs-DnC effect)"
