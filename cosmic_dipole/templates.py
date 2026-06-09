@@ -46,6 +46,23 @@ def dipole_of_template(template, pix_vecs):
     return beta[1:4]  # coefficients on (x,y,z)
 
 
+def catwise_w1cov_template(geom) -> np.ndarray:
+    """Standardized per-pixel mean W1 coverage (w1cov) -- the physical ecliptic scan-depth
+    driver (deeper coverage toward the ecliptic poles). A7 deprojects its ell>=2 part."""
+    with fits.open(CATWISE_FITS) as h:
+        d = h[1].data
+        sel = np.asarray(d["w1"], float) < 16.4
+        l = np.asarray(d["l"], float)[sel]; b = np.asarray(d["b"], float)[sel]
+        w1cov = np.asarray(d["w1cov"], float)[sel]
+    npix = hp.nside2npix(geom.nside)
+    pix = hp.ang2pix(geom.nside, l, b, lonlat=True)
+    ssum = np.bincount(pix, weights=w1cov, minlength=npix)
+    cnt = np.bincount(pix, minlength=npix)
+    mean = np.zeros(npix); nz = cnt > 0; mean[nz] = ssum[nz] / cnt[nz]
+    t = mean[geom.keep]
+    return (t - t.mean()) / t.std()
+
+
 def _design(pix_vecs, completeness, templates):
     cols = [np.ones(len(completeness)), pix_vecs[:, 0], pix_vecs[:, 1], pix_vecs[:, 2]]
     cols += [templates[:, k] for k in range(templates.shape[1])]
