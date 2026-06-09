@@ -1,0 +1,47 @@
+{
+  "leakage_L": 0.0023078617875447525,
+  "leakage_dir": [
+    284.5087482619338,
+    -14.895758430490574
+  ],
+  "radio": {
+    "amp": 0.015297809569687479,
+    "lb": [
+      227.7259398423842,
+      32.813102054425016
+    ],
+    "excess_T": 0.011734377038853218,
+    "sigma": 2.2603425352935886,
+    "frac_ge": 0.0119,
+    "apex_err_stat": 20.548360811317533,
+    "Dkin": 0.004431228596818136
+  },
+  "ir": {
+    "amp": 0.016888116395619254,
+    "lb": [
+      243.26202468226876,
+      26.680858053601156
+    ],
+    "excess_T": 0.01150155122897797,
+    "sigma": 4.264890793922825,
+    "frac_ge": 0.0,
+    "apex_err_stat": 8.683765229448593,
+    "Dkin": 0.006469945499892204
+  },
+  "ir_apex_raw": [
+    243.26202468226876,
+    26.680858053601156
+  ],
+  "ir_apex_leakage_corrected": [
+    237.00574651375177,
+    31.214029480187442
+  ],
+  "ir_apex_shift_deg": 7.105236763951934,
+  "ir_apex_err_total_deg": 8.811294205288336,
+  "radio_apex_err_deg": 20.548360811317533,
+  "sep_corrected_vs_radio_deg": 8.026481330434297,
+  "sep_raw_vs_radio_deg": 14.796361248339371,
+  "combined_apex_err_deg": 22.357862992787076,
+  "Dtheta_tol": 15.0,
+  "verdict": "APEXES AGREE within 15deg -> shared-systematic REJECTED -> IR excess consistent with a real cosmic dipole (ceiling PRELIM: radio weak-power + CatWISE single-survey UNCLASSIFIED)"
+}
