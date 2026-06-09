@@ -44,3 +44,6 @@ subagents/*.draft.md
 .env
 *.pem
 *.key
+
+# Per-mock injection/null run logs (regenerable from seed via injection_run.py)
+state/logs/
