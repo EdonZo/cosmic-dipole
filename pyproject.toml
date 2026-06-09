@@ -1,0 +1,37 @@
+[project]
+name = "cosmic-dipole"
+version = "0.1.0"
+description = "Pre-registered, multi-survey test of the cosmic matter dipole (Ellis-Baldwin test of the Cosmological Principle)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "healpy>=1.16",
+    "astropy>=6.0",
+    "pandas>=2.2",
+    "pyarrow>=16.0",
+    "getdist>=1.5",
+]
+
+# NOTE: this project does NOT reuse the cosmo-cc matched-filter detector. That detector
+# operates on HEALPix temperature maps; the count-dipole estimator here operates on point
+# source catalogs and is new, frozen code under cosmic_dipole/. The methodology is inherited
+# (modes, verdict table, MC nulls, injection-recovery, cross-product, state audit); the
+# estimator implementation is not. No path dependency on prior cosmology packages.
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cosmic_dipole"]
+
+[tool.ruff]
+line-length = 100

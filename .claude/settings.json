@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/edo/Projects/cosmic-dipole/.claude/cosmic-dipole-boot.sh",
+            "timeout": 12
+          }
+        ]
+      }
+    ]
+  }
+}

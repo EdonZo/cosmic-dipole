@@ -1,0 +1,46 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Large pinned source catalogs — files not tracked, but per-dataset VERSION/MANIFEST manifests are
+data/*/*
+!data/*/VERSION
+!data/*/MANIFEST.yaml
+
+# Runtime artifacts
+state/figures/
+state/cache/
+state/*.log
+state/*.jsonl
+state/*.lock
+state/*.npz
+state/*.runlog
+
+# Monte-Carlo null + injection-recovery mock catalogs — regenerable from seed + fiducial in code;
+# do NOT commit binary blobs. JSON results / truth files DO track for audit.
+state/nulls/**/*.npz
+state/injection_recovery/**/*.npz
+
+# Per-survey cached intermediate products (HEALPix density maps, mask products)
+state/cache/**/*.fits
+state/cache/**/*.h5
+state/cache/**/*.parquet
+
+# Subagent scratch outputs (live tooling notes; final findings go through Brain + paper/)
+subagents/*.draft.md
+
+# Personal Claude Code overrides (never commit)
+.claude/settings.local.json
+# Local Brain MCP server config (points at a localhost dev server; not for the public repo)
+.mcp.json
+
+# Secrets
+.env
+*.pem
+*.key
