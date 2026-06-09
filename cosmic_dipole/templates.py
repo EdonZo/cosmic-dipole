@@ -31,6 +31,21 @@ def catwise_ebv_template(geom) -> np.ndarray:
     return (t - t.mean()) / t.std()
 
 
+def orthogonalize_against_dipole(template, pix_vecs):
+    """A6: remove the [monopole + dipole] (ell<=1) part of a template so deprojecting it can
+    only touch ell>=2 and is mathematically incapable of biasing the ell=1 dipole subspace."""
+    X = np.column_stack([np.ones(len(template)), pix_vecs])
+    beta, *_ = np.linalg.lstsq(X, template, rcond=None)
+    return template - X @ beta
+
+
+def dipole_of_template(template, pix_vecs):
+    """The ell=1 (dipole) vector component of a template (its projection onto x,y,z)."""
+    X = np.column_stack([np.ones(len(template)), pix_vecs])
+    beta, *_ = np.linalg.lstsq(X, template, rcond=None)
+    return beta[1:4]  # coefficients on (x,y,z)
+
+
 def _design(pix_vecs, completeness, templates):
     cols = [np.ones(len(completeness)), pix_vecs[:, 0], pix_vecs[:, 1], pix_vecs[:, 2]]
     cols += [templates[:, k] for k in range(templates.shape[1])]
