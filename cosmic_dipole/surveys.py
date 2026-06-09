@@ -30,6 +30,47 @@ QUAIA_SELFUNC_FITS = ROOT / "data/quaia/selection_function_NSIDE64_G20.0.fits"
 CATWISE_B_CUT_DEG = 30.0          # Secrest galactic cut (already in the catalog; reconstructed here)
 QUAIA_SELFUNC_THRESH_FRAC = 0.5   # mask Quaia pixels below 0.5 x max completeness (frozen S6 choice)
 
+# --- D3 implementation (Session 9) -------------------------------------------
+N_ECL_DEPTH_BINS = 20             # per-ecliptic-bin depth correction (equal-width sin(ecl-lat) bins)
+QUAIA_ZMIN = 1.0                  # frozen D3 Quaia high-z cut z>1.0
+# Fiducial quasar clustering for the null's "explicit clustering term" (prescription (a)).
+# Pinned (NOT measured from our data): CatWISE clustering dipole C_1 = 0.91e-6 from
+# Tiwari et al. 2024, arXiv:2510.23769 ("Clustering properties of the CatWISE2020 quasar
+# catalogue and their impact on the cosmic dipole anomaly"). Shape: C_ell = C_1/ell (large-
+# scale-weighted, declining), anchored at the published C_1.
+CLUST_C1 = 0.91e-6
+CLUST_SOURCE = "Tiwari+2024 arXiv:2510.23769, C_1=0.91e-6, C_ell=C_1/ell"
+
+
+def fiducial_clustering_cl(lmax: int) -> np.ndarray:
+    """Fiducial quasar clustering C_ell = C_1/ell for ell>=1 (C_0=0). Pinned, not data-derived."""
+    cl = np.zeros(lmax + 1)
+    ell = np.arange(1, lmax + 1)
+    cl[1:] = CLUST_C1 / ell
+    return cl
+
+
+def ecliptic_depth_selection(counts, geom, completeness, n_bins=N_ECL_DEPTH_BINS):
+    """D3 per-ecliptic-bin depth correction -> an effective selection c_eff = completeness * s(bin),
+    where s(bin) = (mean density in that ecliptic-lat bin)/(global mean). Flattens the
+    azimuthally-averaged ecliptic-latitude density profile (the scan-depth trend). Estimated from
+    the data's ecliptic-lat density profile (a 1D selection profile, not the dipole)."""
+    ipix = np.nonzero(geom.keep)[0]
+    _, b = hp.pix2ang(geom.nside, ipix, lonlat=True)
+    from astropy.coordinates import SkyCoord  # local import to keep module load light
+    l, _ = hp.pix2ang(geom.nside, ipix, lonlat=True)
+    sin_ecl = np.sin(np.radians(SkyCoord(l, b, frame="galactic", unit="deg")
+                                .barycentricmeanecliptic.lat.deg))
+    edges = np.linspace(-1.0, 1.0, n_bins + 1)
+    idx = np.clip(np.digitize(sin_ecl, edges) - 1, 0, n_bins - 1)
+    gmean = counts.sum() / completeness.sum()
+    rel = np.ones(len(counts))
+    for bb in range(n_bins):
+        m = idx == bb
+        if m.any() and completeness[m].sum() > 0:
+            rel[m] = (counts[m].sum() / completeness[m].sum()) / gmean
+    return completeness * rel
+
 CMB_APEX_VEC = lb_to_unitvec(CMB_APEX_L_DEG, CMB_APEX_B_DEG)
 
 
@@ -121,10 +162,11 @@ def analytic_cov(sn: SurveyNull) -> np.ndarray:
     return cov_theta[1:, 1:] / (sn.nbar**2)
 
 
-def real_counts(name: str, geom: Geometry) -> np.ndarray:
+def real_counts(name: str, geom: Geometry, quaia_zmin: float = QUAIA_ZMIN) -> np.ndarray:
     """Real per-pixel source counts on geom's unmasked pixels (UNBLINDING — touches the sky).
 
-    CatWISE: apply the frozen W1<16.4 headline cut. Quaia: the file is already G<20.0.
+    CatWISE: apply the frozen W1<16.4 headline cut. Quaia: apply the frozen z>quaia_zmin cut
+    (D3 high-z / local-clustering suppression).
     """
     path = CATWISE_FITS if name == "catwise" else QUAIA_FITS
     with fits.open(path) as h:
@@ -132,10 +174,39 @@ def real_counts(name: str, geom: Geometry) -> np.ndarray:
         l = np.asarray(d["l"], float); b = np.asarray(d["b"], float)
         if name == "catwise":
             sel = np.asarray(d["w1"], float) < 16.4
-            l, b = l[sel], b[sel]
+        else:
+            sel = np.asarray(d["redshift_quaia"], float) > quaia_zmin
+        l, b = l[sel], b[sel]
     full = np.bincount(hp.ang2pix(geom.nside, l, b, lonlat=True),
                        minlength=hp.nside2npix(geom.nside)).astype(float)
     return full[geom.keep]
+
+
+def _clustering_field(geom, cl, rng):
+    """Draw a Gaussian clustering overdensity delta_g ~ synfast(cl) on geom's kept pixels."""
+    np.random.seed(int(rng.integers(0, 2**31 - 1)))  # synfast uses the global RNG; seed it
+    full = hp.synfast(cl, geom.nside, lmax=len(cl) - 1)
+    return full[geom.keep]
+
+
+def run_null_T_clustered(sn: SurveyNull, n_mocks: int, seed: int, cl_clust: np.ndarray,
+                         x_draw: tuple | None = None, alpha_pool=None, writer=None) -> np.ndarray:
+    """Clustering-aware real-mask null (D3 'explicit clustering term'): mean per pixel
+    = nbar * c_eff * (1 + delta_g) * (1 + D_kin.r_hat), delta_g ~ synfast(cl_clust), then Poisson.
+    Residual T measured vs the central D_kin (so x marginalization widens it as before)."""
+    rng = np.random.default_rng(seed)
+    base = sn.nbar * sn.completeness
+    T = np.empty(n_mocks)
+    for i in range(n_mocks):
+        dvec = sn.dkin_central if x_draw is None else _draw_dkin(rng, x_draw, alpha_pool)
+        dg = _clustering_field(sn.geom, cl_clust, rng)
+        mean = base * (1.0 + dg) * (1.0 + sn.geom.pix_vecs @ dvec)
+        counts = rng.poisson(np.clip(mean, 0.0, None))
+        fit = fit_dipole(counts, sn.geom)
+        T[i] = float(np.linalg.norm(fit.vec - sn.dkin_central))
+        if writer is not None:
+            writer(f"{seed}_{i},{T[i]:.8e}")
+    return T
 
 
 def _draw_dkin(rng, x_draw, alpha_pool):

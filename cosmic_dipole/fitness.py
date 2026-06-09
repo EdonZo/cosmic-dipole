@@ -96,6 +96,30 @@ def fitness_check_p2(sn: SurveyNull, counts, n_null: int = 3000, seed: int = 710
                            bool(z_e <= FITNESS_NSIGMA and z_g <= FITNESS_NSIGMA))
 
 
+def fitness_check_p2_clustered(sn: SurveyNull, counts, cl_clust, n_null: int = 3000,
+                               seed: int = 9100) -> FitnessResultP2:
+    """A4 fitness with the D3 clustering-aware null: sigma_null calibrated on mocks that include
+    the fiducial clustering field (synfast(cl_clust)) + Poisson, on the depth-corrected c_eff."""
+    import healpy as hp  # local import
+    sin_ecl, sin_gal = pixel_lat_regressors(sn)
+    p2e, p2g = _p2(sin_ecl), _p2(sin_gal)
+    se, sg = _residual_slopes_p2(_overdensity(sn, counts), sn.geom.pix_vecs, p2e, p2g)
+
+    rng = np.random.default_rng(seed)
+    base = sn.nbar * sn.completeness
+    ne = np.empty(n_null); ng = np.empty(n_null)
+    for i in range(n_null):
+        np.random.seed(int(rng.integers(0, 2**31 - 1)))  # synfast uses the global RNG
+        dg = hp.synfast(cl_clust, sn.geom.nside, lmax=len(cl_clust) - 1)[sn.geom.keep]
+        mean = base * (1.0 + dg) * (1.0 + sn.geom.pix_vecs @ sn.dkin_central)
+        c = rng.poisson(np.clip(mean, 0.0, None))
+        ne[i], ng[i] = _residual_slopes_p2(_overdensity(sn, c), sn.geom.pix_vecs, p2e, p2g)
+    sig_e, sig_g = float(np.std(ne)), float(np.std(ng))
+    z_e, z_g = abs(se) / sig_e, abs(sg) / sig_g
+    return FitnessResultP2(sn.name, se, sg, sig_e, sig_g, z_e, z_g,
+                           bool(z_e <= FITNESS_NSIGMA and z_g <= FITNESS_NSIGMA))
+
+
 def fitness_check(sn: SurveyNull, counts, n_null: int = 2000, seed: int = 7000) -> FitnessResult:
     sin_ecl, sin_gal = pixel_lat_regressors(sn)
     se, sg = _residual_slopes(_overdensity(sn, counts), sn.geom.pix_vecs, sin_ecl, sin_gal)
