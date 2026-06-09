@@ -1,0 +1,17 @@
+{
+  "beta_ecl_residual": -0.020972261068344097,
+  "beta_gal_residual": 0.037241895721440335,
+  "leakage_L": 0.0023078617875447525,
+  "leakage_dir_lb": [
+    284.5087482619338,
+    -14.895758430490574
+  ],
+  "sigma_D_stat": 0.0030707833130069902,
+  "L_over_sigmaD": 0.7515547507925053,
+  "D_kin": 0.006469945499892204,
+  "L_over_Dkin": 0.3567049811444631,
+  "L_over_0p1Dkin": 3.5670498114446305,
+  "threshold_primary": "L < sigma_D",
+  "primary_pass_BLIND_pending_review": true,
+  "NOTE": "BLIND leakage budget only. Dipole/excess/verdict NOT computed. A8 verdict gated on adversarial review."
+}
