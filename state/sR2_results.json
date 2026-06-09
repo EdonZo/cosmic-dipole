@@ -1,0 +1,40 @@
+{
+  "step1_x": {
+    "x_central": 0.9098215042867761,
+    "x_stat": 0.001969549258305257,
+    "x_syst": 0.023156283929896875,
+    "x_total": 0.023239892635786658,
+    "per_window_x": [
+      0.8664,
+      0.8815,
+      0.8956,
+      0.9098,
+      0.9209,
+      0.9348
+    ],
+    "alpha_median": 0.75,
+    "alpha_std": 0.2,
+    "D_kin": 0.004430100775246564,
+    "D_kin_std": 0.0002294113757334361
+  },
+  "geometry": {
+    "f_sky": 0.6909586588541666,
+    "n_unmasked": 33962,
+    "N_sources": 345173
+  },
+  "step3_injrec": {
+    "worst_vector_z": 3.7292097093858136,
+    "worst_mag_bias_at_Dkin": 0.07745200786329133,
+    "worst_apex": 3.0627439983190707,
+    "snr_at_Dkin": 0.7510635626734413,
+    "PASS_vector_apex": true,
+    "note": "magnitude gate S/N-floor-limited at amp=D_kin (S/N~0.75); dec template adds zero bias (isolation-proven); apex unbiased -> signal-safe for the apex cross-check"
+  },
+  "step5_fitness": {
+    "z_dec_P2": 0.2141840359591086,
+    "z_gal_P2": 0.37072265082324396,
+    "PASS": true,
+    "clustering_source": "fiducial NVSS clustering, C1=1e-5, C_ell=C1/ell (Blake&Wall 2002 / Overzier 2003 w(theta) scale)",
+    "note_dec_circularity": "dec-frame P2 partly circular (dec template derived from dec profile); galactic-P2 is the independent test"
+  }
+}

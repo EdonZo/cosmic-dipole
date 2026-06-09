@@ -50,3 +50,5 @@ state/logs/
 
 # numpy pools (regenerable)
 state/*.npy
+
+state/nvss_parsed.npz
