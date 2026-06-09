@@ -1,0 +1,22 @@
+{
+  "catwise": {
+    "slope_ecl": 1.681088642907358e-17,
+    "slope_gal": -6.357778259162401e-18,
+    "sigma_ecl_null": 3.9738425319588665e-18,
+    "sigma_gal_null": 2.7930193303764367e-18,
+    "z_ecl": 4.230385651639502,
+    "z_gal": 2.2763101529646463,
+    "threshold_nsigma": 3.0,
+    "PASS": false
+  },
+  "quaia": {
+    "slope_ecl": -2.117724681566756e-16,
+    "slope_gal": 1.939828575169004e-16,
+    "sigma_ecl_null": 5.384732621578577e-18,
+    "sigma_gal_null": 4.6451720016823995e-18,
+    "z_ecl": 39.32831637879781,
+    "z_gal": 41.76010219786119,
+    "threshold_nsigma": 3.0,
+    "PASS": false
+  }
+}

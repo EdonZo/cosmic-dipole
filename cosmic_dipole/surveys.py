@@ -121,6 +121,23 @@ def analytic_cov(sn: SurveyNull) -> np.ndarray:
     return cov_theta[1:, 1:] / (sn.nbar**2)
 
 
+def real_counts(name: str, geom: Geometry) -> np.ndarray:
+    """Real per-pixel source counts on geom's unmasked pixels (UNBLINDING — touches the sky).
+
+    CatWISE: apply the frozen W1<16.4 headline cut. Quaia: the file is already G<20.0.
+    """
+    path = CATWISE_FITS if name == "catwise" else QUAIA_FITS
+    with fits.open(path) as h:
+        d = h[1].data
+        l = np.asarray(d["l"], float); b = np.asarray(d["b"], float)
+        if name == "catwise":
+            sel = np.asarray(d["w1"], float) < 16.4
+            l, b = l[sel], b[sel]
+    full = np.bincount(hp.ang2pix(geom.nside, l, b, lonlat=True),
+                       minlength=hp.nside2npix(geom.nside)).astype(float)
+    return full[geom.keep]
+
+
 def _draw_dkin(rng, x_draw, alpha_pool):
     x = rng.normal(*x_draw)
     a = rng.choice(alpha_pool)
