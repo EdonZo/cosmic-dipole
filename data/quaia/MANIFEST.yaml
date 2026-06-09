@@ -1,0 +1,51 @@
+name: quaia
+description: >
+  Quaia, the Gaia-unWISE quasar catalog (Storey-Fisher et al. 2024, ApJ 964 69,
+  arXiv:2306.17749). Independent-IR cross-check arm with redshifts + a published selection
+  function. We pin the cleaner G<20.0 sample (frozen decision N1/D3: Quaia x measured near
+  G<20.0; high-z/local-clustering suppression via z>1.0).
+release: "Zenodo record 10403370 (v1.0.0), published 2023-12-18"
+doi: "10.5281/zenodo.10403370"
+zenodo_record: "https://zenodo.org/records/10403370"
+paper: "https://arxiv.org/abs/2306.17749"
+date_downloaded: "2026-06-08"
+download_method: "curl -sL <zenodo file URL>?download=1"
+
+files:
+  - filename: quaia_G20.0.fits
+    url: "https://zenodo.org/records/10403370/files/quaia_G20.0.fits"
+    bytes: 99786240
+    sha256: efeda9ae727bf2cd75569f52460a0492827c8a3fcd8ce29dc692b559fca2acb0
+    md5: 72531bc67bde1b08a69d5aeae03fb26e          # matches Zenodo-published MD5
+    hdu1_rows: 755850
+    hdu1_cols: [source_id, unwise_objid, redshift_quaia, redshift_quaia_err, ra, dec, l, b,
+                phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, mag_w1_vg, mag_w2_vg,
+                pm, pmra, pmdec, pmra_error, pmdec_error]
+  - filename: selection_function_NSIDE64_G20.0.fits
+    url: "https://zenodo.org/records/10403370/files/selection_function_NSIDE64_G20.0.fits"
+    bytes: 400320
+    sha256: f66684999b0fdab1cdc3f8fc3ac8ef16956cb037785dbac2dc395dae3ffedd7d
+    md5: 9bec5ff5d2bda8f283fd99d6db6621df          # matches Zenodo-published MD5
+    note: >
+      Published Quaia completeness/selection-function HEALPix map at NSIDE=64 (stored as
+      48x1024 doubles = 49152 pixels). REQUIRED for the Quaia arm: the count-dipole must be
+      corrected by this selection function before any dipole is measured (later session).
+
+selection_frozen: >
+  Frozen pre-registration 0ac4f578: G<20.0 (cleaner sample); high-z cut z>1.0 to suppress
+  local clustering; the published selection function applied as the per-pixel completeness.
+  z>1.0 and the selection-function correction are applied at analysis time (NOT here).
+
+preprocessing_applied_this_session: "NONE (download + checksum + integrity counts only)"
+
+integrity_checks:
+  total_rows: 755850
+  published_G20.0_count: 755850
+  count_match: true
+  g_max: 20.0
+  redshift_median: 1.45     # high-z sample; consistent with z>1.0 frozen cut retaining most
+  redshift_complete: true
+  nside64_occupied_pixel_fraction: 0.8627
+  dipole_computed: false    # HARD BLINDING -- no science this session
+
+known_systematics_caveat: "see Brain caveat memory (Gaia scanning-law selection footprint; unWISE depth; published selection function must be applied)"

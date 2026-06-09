@@ -1,0 +1,51 @@
+name: catwise2020_agn
+description: >
+  CatWISE2020 AGN/quasar sample from Secrest et al. 2021 (A Test of the Cosmological
+  Principle with Quasars, ApJL 908 L51, arXiv:2009.14826). PRIMARY survey arm for the
+  Ellis-Baldwin matter-dipole test. Mid-IR (WISE W1=3.4um, W2=4.6um).
+release: "Zenodo record 8303800 (v3); concept DOI 10.5281/zenodo.4431089"
+doi: "10.5281/zenodo.4431089"
+zenodo_record: "https://zenodo.org/records/8303800"
+paper: "https://arxiv.org/abs/2009.14826"
+date_downloaded: "2026-06-08"
+download_method: "curl -sL <zenodo file URL>?download=1"
+
+files:
+  - filename: catwise_agns_masked_final_w1lt16p5_alpha.fits
+    url: "https://zenodo.org/records/8303800/files/catwise_agns_masked_final_w1lt16p5_alpha.fits"
+    bytes: 389880000
+    sha256: 1fc8bcfc19da3602037dc7bdaa1a044a1d0c13cc76816b21c9e97e68f014605d
+    md5: f77df7051007c459bc8f47f418af17a4          # matches Zenodo-published MD5
+    hdu1_rows: 1604392
+    hdu1_cols: [source_id, ra, dec, sigra, sigdec, sigradec, w1cov, w2cov, meanobsmjd,
+                pmra, pmdec, sigpmra, sigpmdec, ebv, w1, w2, w1e, w2e, w12, w12e, tile,
+                l, b, elon, elat, k, alpha_W1, nu_W1_iso]
+  - filename: MASKS_exclude_master_final.fits
+    url: "https://zenodo.org/records/8303800/files/MASKS_exclude_master_final.fits"
+    bytes: 23040
+    sha256: fcacb23a6805c2c0cc2fdd64c55d546fb56343555580c100f99fca80ebab6131
+    md5: d7ceccae098b8fba72a6d721f02d28e2          # matches Zenodo-published MD5
+    note: >
+      292-row table (obj, ra, dec, radius, ba, pa) of bright-star / nebula / artifact
+      exclusion regions (the "291 masked regions" of Secrest 2021). Required for bit-for-bit
+      reconstruction of the Secrest headline mask in the unblinding session.
+
+selection_frozen: >
+  Frozen pre-registration 0ac4f578 (D3): 9<W1<16.4 Vega, W1-W2>=0.8 color, Secrest
+  galactic (|b|>30) + ecliptic + 291-region/bright-star/nebula artifact mask, f_sky~0.49.
+  The downloaded file already has W1<16.5 + W1-W2>=0.8 + |b|>30 + the artifact masks
+  applied; the headline W1<16.4 cut is applied at analysis time (NOT here -- blinding).
+
+preprocessing_applied_this_session: "NONE (download + checksum + integrity counts only)"
+
+integrity_checks:
+  total_rows_w1lt16p5: 1604392
+  rows_after_w1lt16.4: 1355352
+  published_secrest_count: 1355352
+  count_match: true
+  w12_min: 0.8000          # confirms the W1-W2>=0.8 AGN color cut is applied
+  min_abs_b_deg: 30.0      # confirms |b|>30 galactic cut
+  nside64_occupied_pixel_fraction: 0.4966   # consistent with f_sky~0.49
+  dipole_computed: false   # HARD BLINDING -- no science this session
+
+known_systematics_caveat: "see Brain caveat memory (ecliptic scan-depth / W1 depth-of-coverage gradient)"
