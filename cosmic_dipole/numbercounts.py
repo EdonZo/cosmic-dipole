@@ -67,6 +67,43 @@ def _fit_slope(centers, N, wlo, whi):
     return slope, slope_err
 
 
+def measure_x_integral(mags: np.ndarray, mag_lim: float, pinned_width: float = 1.0,
+                       widths=(0.4, 0.6, 0.8, 1.0, 1.2, 1.4), binstep: float = 0.1) -> CountSlope:
+    """A3-pinned x: slope of the INTEGRAL counts N(<m) at the limit (the literal Ellis-Baldwin
+    object), x = 2.5 * dlog10 N(<m)/dm, Poisson-weighted over [mag_lim - width, mag_lim].
+
+    The integral-count slope is the quantity in the E-B formula and is far more window-stable
+    than the differential slope. The pinned central uses `pinned_width` (the standard 1 mag);
+    the systematic is the spread across `widths`.
+    """
+    mags = mags[mags <= mag_lim]
+
+    def slope_for(width):
+        ms = np.arange(mag_lim - width, mag_lim + 1e-9, binstep)
+        Ncum = np.array([np.count_nonzero(mags < m) for m in ms], float)
+        good = Ncum > 0
+        ms, Ncum = ms[good], Ncum[good]
+        y = np.log10(Ncum)
+        wts = (np.log(10) * np.sqrt(Ncum)) ** 2  # 1/sigma^2, sigma = 1/(ln10 sqrt N)
+        Sw = wts.sum(); Sx = (wts * ms).sum(); Sy = (wts * y).sum()
+        Sxx = (wts * ms * ms).sum(); Sxy = (wts * ms * y).sum()
+        den = Sw * Sxx - Sx**2
+        slope = (Sw * Sxy - Sx * Sy) / den
+        serr = np.sqrt(Sw / den)
+        return MAG_TO_X * slope, MAG_TO_X * serr
+
+    per = [(mag_lim - w, mag_lim, *slope_for(w)) for w in widths]
+    xs = np.array([p[2] for p in per])
+    cw = [p for p in per if abs((p[1] - p[0]) - pinned_width) < 1e-9][0]
+    x_central, x_stat = cw[2], cw[3]
+    x_syst = float(np.std(xs))
+    return CountSlope(
+        x_central=float(x_central), x_stat=float(x_stat), x_syst=x_syst,
+        x_total=float(np.hypot(x_stat, x_syst)), turnover_mag=float("nan"),
+        central_window=(cw[0], cw[1]), per_window=[(p[0], p[1], p[2], p[3]) for p in per],
+    )
+
+
 def measure_x(mags: np.ndarray, mag_lim: float, window_widths=(0.4, 0.6, 0.8, 1.0, 1.2),
               central_width: float = 0.8, binwidth: float = 0.1) -> CountSlope:
     """Measure x at mag_lim over a band of windows [mag_lim - width, mag_lim]."""
