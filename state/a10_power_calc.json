@@ -1,0 +1,397 @@
+{
+  "pinned_inputs": {
+    "RACS": {
+      "dec_range": [
+        -80.0,
+        30.0
+      ],
+      "b_cut": 10.0,
+      "N_grid": [
+        300000,
+        400000,
+        450000,
+        700000,
+        900000
+      ],
+      "x_forecast": 0.78,
+      "alpha": 0.75,
+      "D_kin_forecast": 0.004151064,
+      "f_sky": 0.62371826171875,
+      "source": "Hale+2021 PASA (DR1); Wagenveld+2023 A&A 675 A72 (S>15mJy counts, x); Oayda+2024 MNRAS 531:4545"
+    },
+    "shared_LSS": {
+      "sigma_S_grid": [
+        0.0,
+        0.0005,
+        0.001,
+        0.002,
+        0.003,
+        0.0043
+      ],
+      "post_excision_target": 0.001,
+      "kappa_IR_grid": [
+        0.2,
+        0.35,
+        0.5
+      ],
+      "source": "Cheng+ arXiv:2309.02490 (LCDM NVSS clustering dipole 2.0-4.3e-3); Tiwari&Nusser 2016 (z<0.1 dominance); Oayda+2024 (2MRS+NED excision -10-15%)"
+    },
+    "overdispersion": {
+      "f_od_grid": [
+        1.0,
+        1.69,
+        2.56
+      ],
+      "source": "arXiv:2509.16732 PRL (neg-binomial, up to +60% amp uncertainty)"
+    },
+    "match_fraction_overlap": 0.85
+  },
+  "anchors": {
+    "ir_sigma_raw_1e4cov": 5.264784776731204,
+    "ir_sigma_carried_1e4cov": 4.677655177787589,
+    "nvss_sigma": 2.235221447320053,
+    "joint_gls_raw_sigmaS0": 6.026279856589697,
+    "fable5_recorded": {
+      "ir_raw": 5.3,
+      "ir_carried": 4.71,
+      "joint_gls": 6.03
+    }
+  },
+  "radio_cov_forecast": {
+    "300000": {
+      "a2": 0.9869960361647082,
+      "rho_eff": 0.5529346795514568,
+      "sigma_D_racs": 0.006704276596508149
+    },
+    "400000": {
+      "a2": 1.0135779136921668,
+      "rho_eff": 0.5191001854978537,
+      "sigma_D_racs": 0.006103049412445593
+    },
+    "450000": {
+      "a2": 0.9994779447505494,
+      "rho_eff": 0.5052458503684556,
+      "sigma_D_racs": 0.0058076394002202535
+    },
+    "700000": {
+      "a2": 1.0153605799075804,
+      "rho_eff": 0.47005848071796613,
+      "sigma_D_racs": 0.005069925537065331
+    },
+    "900000": {
+      "a2": 0.9977750264938651,
+      "rho_eff": 0.43557960807332097,
+      "sigma_D_racs": 0.004540442909115099
+    }
+  },
+  "existing_data_sigma_vs_sigmaS": {
+    "0.0": {
+      "raw": 5.731621962833196,
+      "carried": 5.23546512273282
+    },
+    "0.0005": {
+      "raw": 5.715611840241965,
+      "carried": 5.219608232304466
+    },
+    "0.001": {
+      "raw": 5.668409672383359,
+      "carried": 5.172850437686056
+    },
+    "0.002": {
+      "raw": 5.4912422961699505,
+      "carried": 4.9972615331696675
+    },
+    "0.003": {
+      "raw": 5.232107896872446,
+      "carried": 4.740201413592474
+    },
+    "0.0043": {
+      "raw": 4.836683707634377,
+      "carried": 4.347173281357651
+    }
+  },
+  "power": {
+    "raw-central": {
+      "config": {
+        "ir": "raw",
+        "flavor": "intrinsic",
+        "sigma_S": 0.001,
+        "f_od": 1.0,
+        "N_RACS": 400000,
+        "kappa_IR": 0.35
+      },
+      "power_5sigma": 1.0,
+      "sigma_at_expectation": 6.153467694757462,
+      "sigma_median_over_draws": 6.162722167413279,
+      "T5": 0.009525810522726963,
+      "P_RACS_standalone_ge2sigma": 0.712,
+      "E_true_amp": 0.01141978858142096
+    },
+    "carried-central": {
+      "config": {
+        "ir": "carried",
+        "flavor": "intrinsic",
+        "sigma_S": 0.001,
+        "f_od": 1.69,
+        "N_RACS": 400000,
+        "kappa_IR": 0.35
+      },
+      "power_5sigma": 0.96425,
+      "sigma_at_expectation": 5.261158120835686,
+      "sigma_median_over_draws": 5.305302017732822,
+      "T5": 0.01005927113348492,
+      "P_RACS_standalone_ge2sigma": 0.2675,
+      "E_true_amp": 0.010570300076160067
+    },
+    "carried-velocity": {
+      "config": {
+        "ir": "carried",
+        "flavor": "velocity",
+        "sigma_S": 0.001,
+        "f_od": 1.69,
+        "N_RACS": 400000,
+        "kappa_IR": 0.35
+      },
+      "power_5sigma": 0.96505,
+      "sigma_at_expectation": 5.08250282962967,
+      "sigma_median_over_draws": 5.170538613897084,
+      "T5": 0.010598574787825317,
+      "P_RACS_standalone_ge2sigma": 0.1705,
+      "E_true_amp": 0.010903694869778827
+    },
+    "lower-edge": {
+      "config": {
+        "ir": "loweredge",
+        "flavor": "intrinsic",
+        "sigma_S": 0.002,
+        "f_od": 2.56,
+        "N_RACS": 400000,
+        "kappa_IR": 0.35
+      },
+      "power_5sigma": 0.0001,
+      "sigma_at_expectation": 4.4476333706376945,
+      "sigma_median_over_draws": 4.489328104566443,
+      "T5": 0.010640219499928837,
+      "P_RACS_standalone_ge2sigma": 0.0965,
+      "E_true_amp": 0.009719858357084629
+    },
+    "no-excision(4.3e-3)": {
+      "config": {
+        "ir": "carried",
+        "flavor": "intrinsic",
+        "sigma_S": 0.0043,
+        "f_od": 1.69,
+        "N_RACS": 400000,
+        "kappa_IR": 0.35
+      },
+      "power_5sigma": 0.0,
+      "sigma_at_expectation": 4.358146334127426,
+      "sigma_median_over_draws": 4.376538412008433,
+      "T5": 0.01170200450487293,
+      "P_RACS_standalone_ge2sigma": 0.3,
+      "E_true_amp": 0.010479451926276289
+    }
+  },
+  "power_strips": {
+    "sigma_S=5.0e-04": 0.9796,
+    "sigma_S=1.0e-03": 0.9625,
+    "sigma_S=2.0e-03": 0.7362,
+    "N_RACS=300000": 0.98145,
+    "N_RACS=400000": 0.9647,
+    "N_RACS=450000": 0.9439,
+    "N_RACS=700000": 0.9531,
+    "N_RACS=900000": 0.9609,
+    "f_od=1.0": 0.99975,
+    "f_od=1.69": 0.9674,
+    "f_od=2.56": 0.7416,
+    "kappa=0.2": 0.97725,
+    "kappa=0.35": 0.9655,
+    "kappa=0.5": 0.9406
+  },
+  "gateR": {
+    "H1_central(400k,od-mid)": {
+      "P_sig": {
+        "2.0": 0.466,
+        "2.5": 0.29335,
+        "3.0": 0.1543
+      },
+      "P_maha_consistent": 0.9447,
+      "P_gateR": {
+        "2.0": 0.42685,
+        "2.5": 0.25905,
+        "3.0": 0.12615
+      },
+      "sigma_at_expectation_radio_sector": 1.4771213771193907
+    },
+    "H1_no-od(400k)": {
+      "P_sig": {
+        "2.0": 0.7556,
+        "2.5": 0.5911,
+        "3.0": 0.40405
+      },
+      "P_maha_consistent": 0.94185,
+      "P_gateR": {
+        "2.0": 0.7101,
+        "2.5": 0.54975,
+        "3.0": 0.36755
+      },
+      "sigma_at_expectation_radio_sector": 2.43146302257842
+    },
+    "H1_deep(700k,od-mid)": {
+      "P_sig": {
+        "2.0": 0.60235,
+        "2.5": 0.4203,
+        "3.0": 0.24885
+      },
+      "P_maha_consistent": 0.9441,
+      "P_gateR": {
+        "2.0": 0.5604,
+        "2.5": 0.38315,
+        "3.0": 0.2167
+      },
+      "sigma_at_expectation_radio_sector": 1.9089329503080457
+    },
+    "H1_deep(900k,od-mid)": {
+      "P_sig": {
+        "2.0": 0.7042,
+        "2.5": 0.52965,
+        "3.0": 0.3433
+      },
+      "P_maha_consistent": 0.94345,
+      "P_gateR": {
+        "2.0": 0.66045,
+        "2.5": 0.4902,
+        "3.0": 0.3089
+      },
+      "sigma_at_expectation_radio_sector": 2.235707042785784
+    },
+    "FPR_IR-artifact+LSS-excised(1e-3)": {
+      "P_sig": {
+        "2.0": 0.02455,
+        "2.5": 0.00615,
+        "3.0": 0.0014
+      },
+      "P_maha_consistent": 0.4705,
+      "P_gateR": {
+        "2.0": 0.0073,
+        "2.5": 0.0014,
+        "3.0": 0.00015
+      },
+      "sigma_at_expectation_radio_sector": -2.6220056434349353
+    },
+    "FPR_IR-artifact+LSS-unexcised(4.3e-3)": {
+      "P_sig": {
+        "2.0": 0.0651,
+        "2.5": 0.0215,
+        "3.0": 0.0052
+      },
+      "P_maha_consistent": 0.64275,
+      "P_gateR": {
+        "2.0": 0.03205,
+        "2.5": 0.009,
+        "3.0": 0.00165
+      },
+      "sigma_at_expectation_radio_sector": -0.6906368853598965
+    }
+  },
+  "full_verdict_h1": {
+    "central(400k,od-mid)": {
+      "P_joint5": 0.9624,
+      "P_gateR_lockedNVSS": 0.38355,
+      "P_full_verdict": 0.3835,
+      "sector_bar": 2.0
+    },
+    "no-od(400k)": {
+      "P_joint5": 0.99995,
+      "P_gateR_lockedNVSS": 0.97325,
+      "P_full_verdict": 0.97325,
+      "sector_bar": 2.0
+    },
+    "deep(700k,od-mid)": {
+      "P_joint5": 0.95155,
+      "P_gateR_lockedNVSS": 0.6708,
+      "P_full_verdict": 0.67035,
+      "sector_bar": 2.0
+    },
+    "deep(900k,od-mid)": {
+      "P_joint5": 0.95985,
+      "P_gateR_lockedNVSS": 0.7992,
+      "P_full_verdict": 0.79795,
+      "sector_bar": 2.0
+    }
+  },
+  "fpr_shared_LSS": {
+    "A=1.0e-03": {
+      "marginalized": {
+        "FPR_5sigma": 2.5e-07,
+        "n_hit": 1,
+        "sigma_of_mean_shift": -2.5152165903353834,
+        "T5": 0.01005927113348492
+      },
+      "naive_independence": {
+        "FPR_5sigma": 5e-07,
+        "n_hit": 2,
+        "sigma_of_mean_shift": -2.4910135926586485,
+        "T5": 0.009944923184406476
+      }
+    },
+    "A=2.0e-03": {
+      "marginalized": {
+        "FPR_5sigma": 5e-07,
+        "n_hit": 2,
+        "sigma_of_mean_shift": -1.709163837982581,
+        "T5": 0.01005927113348492
+      },
+      "naive_independence": {
+        "FPR_5sigma": 2.5e-07,
+        "n_hit": 1,
+        "sigma_of_mean_shift": -1.6784389835113431,
+        "T5": 0.009944923184406476
+      }
+    },
+    "A=3.0e-03": {
+      "marginalized": {
+        "FPR_5sigma": 1e-06,
+        "n_hit": 4,
+        "sigma_of_mean_shift": -1.1269478860325328,
+        "T5": 0.01005927113348492
+      },
+      "naive_independence": {
+        "FPR_5sigma": 1e-06,
+        "n_hit": 4,
+        "sigma_of_mean_shift": -1.0904838180099508,
+        "T5": 0.009944923184406476
+      }
+    },
+    "A=4.3e-03": {
+      "marginalized": {
+        "FPR_5sigma": 2.5e-06,
+        "n_hit": 10,
+        "sigma_of_mean_shift": -0.5095245179024794,
+        "T5": 0.01005927113348492
+      },
+      "naive_independence": {
+        "FPR_5sigma": 4.5e-06,
+        "n_hit": 18,
+        "sigma_of_mean_shift": -0.46655723375100244,
+        "T5": 0.009944923184406476
+      }
+    }
+  },
+  "apex_err_deg": {
+    "NVSS_alone_locked_no_od": 20.5,
+    "RACS_alone_no_od_400000": 25.98654723844884,
+    "radio_combined_no_od_400000": 22.32578805772189,
+    "RACS_alone_no_od_700000": 21.740612296252554,
+    "radio_combined_no_od_700000": 19.76182067269304,
+    "RACS_alone_od_mid_400000": 33.185096276888366,
+    "radio_combined_od_mid_400000": 28.722571296708466,
+    "RACS_alone_od_mid_700000": 27.936269025405437,
+    "radio_combined_od_mid_700000": 25.528391970076147
+  },
+  "E_bias_from_LSS_4p3em3": {
+    "naive(sigma_S=0)": 0.0019235529312974326,
+    "marginalized(1e-3)": 0.0019068412819383484
+  },
+  "runtime_s": 116.63240766525269
+}
