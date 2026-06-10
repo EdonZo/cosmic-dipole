@@ -1,0 +1,73 @@
+{
+  "RACS_leakage": {
+    "name": "racs",
+    "beta_dec_residual": 0.009415485543872266,
+    "beta_gal_residual": -0.002099053474436139,
+    "L": 0.007311021892071609,
+    "D_leak_vec": [
+      0.0035849970698089,
+      -0.005556165548863398,
+      -0.0031189519889596607
+    ],
+    "dir_lb": [
+      302.8312659212374,
+      -25.25258727062831
+    ],
+    "sigma_D": 0.005843092974680723,
+    "D_kin": 0.004333828775168162,
+    "L_over_sigmaD": 1.2512246380045144,
+    "L_over_Dkin": 1.6869660227376948,
+    "L_over_0p1Dkin": 16.869660227376947
+  },
+  "NVSS_leakage": {
+    "name": "nvss",
+    "beta_dec_residual": -0.0004823174566991055,
+    "beta_gal_residual": 0.0015008347929067654,
+    "L": 0.00039951466953483877,
+    "D_leak_vec": [
+      0.00021081171330228026,
+      -0.0003249561903430636,
+      -9.78461397593755e-05
+    ],
+    "dir_lb": [
+      302.97304239451256,
+      -14.176663293138915
+    ],
+    "sigma_D": 0.006093164778859186,
+    "D_kin": 0.004431275019773304,
+    "L_over_sigmaD": 0.06556767854383208,
+    "L_over_Dkin": 0.09015794951839329,
+    "L_over_0p1Dkin": 0.9015794951839329
+  },
+  "frozen_A8_thresholds": {
+    "primary": "L < sigma_D",
+    "secondary": "L vs 0.1*D_kin",
+    "IR_reference_afc0a426": {
+      "L": 0.0023079,
+      "L_over_sigmaD": 0.75,
+      "L_over_0p1Dkin": 3.57,
+      "verdict": "A8 REJECTED"
+    }
+  },
+  "RACS_verdict_blind": {
+    "primary_L_lt_sigmaD": false,
+    "secondary_L_over_0p1Dkin": 16.869660227376947
+  },
+  "shared_with_NVSS": {
+    "celestial_NCP_dir_lb": [
+      122.93192525541662,
+      27.128252414968017
+    ],
+    "RACS_polar_axis_fraction": 0.9994629653654458,
+    "NVSS_polar_axis_fraction": 0.9745595624879348,
+    "angle_RACS_leak_to_NCP_deg": 178.1221616001142,
+    "angle_RACS_leak_to_CMB_apex_deg": 81.31691941868175,
+    "angle_RACS_leak_to_NVSS_leak_deg": 11.076724616499996,
+    "cos_RACS_NVSS": 0.9813707916197093,
+    "RACS_L_shared_on_NVSSdir": 0.00717482334177134,
+    "RACS_L_independent_perp": 0.0014046177845675543,
+    "note": "declination systematic axis = celestial poles (shared NVSS+RACS equatorial frame). polar_fraction~1 => pure dec systematic, maximally frame-shared. angle to NVSS leak small => RACS re-expresses the NVSS dec frame (low independence); large => independent."
+  },
+  "dipole_computed": false,
+  "joint_statistic_computed": false
+}
