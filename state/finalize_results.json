@@ -1,0 +1,149 @@
+{
+  "STEP1_ir_significance_band": {
+    "direct_mc": {
+      "n_mocks": 1000000,
+      "exceedances_raw": 0,
+      "exceedances_carried": 2,
+      "frac_raw": 0.0,
+      "frac_carried": 2e-06,
+      "sigma_floor_raw_95CL": 4.526389321393594,
+      "sigma_floor_carried_95CL": 4.326117898669923,
+      "max_null_T": 0.01148489219689215
+    },
+    "tail_band": {
+      "empirical_cov": {
+        "lam": [
+          1.4920658149940304e-06,
+          3.803108111174191e-06,
+          3.997924090953329e-06
+        ],
+        "t5": 0.010938783957793826,
+        "sigma_raw": 5.302419564614735,
+        "sigma_carried": 4.711817668956246
+      },
+      "analytic_cov": {
+        "lam": [
+          1.2674955201188347e-06,
+          3.4692704242131536e-06,
+          3.6508902561978905e-06
+        ],
+        "t5": 0.010443610595048617,
+        "sigma_raw": 5.593125639775201,
+        "sigma_carried": 4.978495087946236
+      },
+      "pot_crosscheck": {
+        "u": 0.005024888693679319,
+        "c": -0.08963129436756329,
+        "scale": 0.0007494841298571957,
+        "frac": 0.05,
+        "t5": 0.010552158200258718,
+        "sigma_raw": 5.8152229981849795,
+        "sigma_carried": 4.890336046477191
+      }
+    },
+    "gof": {
+      "ks_p_analytic_genchi": 0.0,
+      "ks_p_empirical_genchi": 0.6478179051350139,
+      "analytic_genchi_describes_nulls": false,
+      "empirical_genchi_describes_nulls": true,
+      "note": "empirical cov is the primary (includes clustering); analytic shot-noise is optimistic if it fails GoF (clustering inflates the null variance)."
+    },
+    "summary": {
+      "sigma_raw_band": [
+        5.302419564614735,
+        5.8152229981849795
+      ],
+      "sigma_carried_band": [
+        4.711817668956246,
+        4.978495087946236
+      ],
+      "tail_band_lower_edge_sigma": 4.711817668956246,
+      "direct_mc_floor_carried_95CL": 4.326117898669923,
+      "classify_sigma_lower_edge": "PRELIM",
+      "clip_floor_sigma_superseded": 4.264890793922825
+    }
+  },
+  "STEP2_M2_leakage_carried": {
+    "T_obs_raw": 0.01150155122897797,
+    "T_obs_carried": 0.0104054585668208,
+    "note": "significance now uses the leakage-carried statistic (M2); apex AND significance both carry L. Carried = lower edge of the band."
+  },
+  "STEP3_D1_poisson_ml": {
+    "ir": {
+      "quad_amp_raw": 0.01688811639561903,
+      "quad_apex_lb": [
+        243.2620246822685,
+        26.68085805360061
+      ],
+      "poisson_ml_amp": 0.016907670189644192,
+      "vec_diff": 0.00019817357868907154,
+      "tol": 0.0028961450586132385,
+      "sigma_mc": 0.0028961450586132385,
+      "apex_sep_deg": 0.6686731783183425,
+      "PASS": true,
+      "note": "frozen-spec plain-model D1 (templates are A5-A7, post-D1); tests estimator consistency on the same data/model."
+    },
+    "radio": {
+      "quad_amp_raw": 0.015297809569687222,
+      "quad_apex_lb": [
+        227.7259398423837,
+        32.81310205442313
+      ],
+      "poisson_ml_amp": 0.01533287940886813,
+      "vec_diff": 7.802385986368448e-05,
+      "tol": 0.005382869100771336,
+      "sigma_mc": 0.005382869100771336,
+      "apex_sep_deg": 0.2607459895878435,
+      "PASS": true,
+      "note": "frozen-spec plain-model D1 (templates are A5-A7, post-D1); tests estimator consistency on the same data/model."
+    }
+  },
+  "STEP4_radio_budget": {
+    "radio_sigma_recorded": 2.2603425352935886,
+    "overdispersion": {
+      "inflation_mid": 0.3,
+      "inflation_hi": 0.6,
+      "sigma_deflated_mid": 1.7387250271489143,
+      "sigma_deflated_hi": 1.412714084558493
+    },
+    "radio_sigma_budget_band": [
+      1.412714084558493,
+      2.2603425352935886
+    ],
+    "local_source_z_lt_0p1": {
+      "frac_of_NVSS_clustering_dipole": 0.6,
+      "source": "Tiwari & Nusser 2016",
+      "character": "fixed frame-independent ~CMB-ward dipole; shared with IR; the one alternative the cross-wavelength check structurally cannot reject",
+      "modeled": false,
+      "removal_arc": "A10 / RACS-low + 2MRS/RC3 cross-match"
+    },
+    "verdict": "radio sigma carried as a BAND ~1.41-2.26; shared local-clustering dipole un-rejected (bounded, not removed)"
+  },
+  "STEP5_crosscheck_power": {
+    "radius68_to_axis_factor": 1.5095921854516636,
+    "sigma_axis_ir_deg": 5.93565113110471,
+    "sigma_axis_radio_deg": 13.611862203148297,
+    "sigma_axis_combined_deg": 14.84973895351975,
+    "P_agree_given_real": 0.3996064736963487,
+    "P_agree_given_systematic_random": 0.017037086855465844,
+    "P_agree_given_systematic_with_kinematic_pull": 0.03407417371093169,
+    "direction_only_LR": 11.727547000447052,
+    "caveat": "LR is a UNIFORM-RANDOM-null bound; capped from below by the unmodeled radio shared-LSS/local-clustering budget (frame-independent, ~CMB-ward)."
+  },
+  "STEP5_amplitude": {
+    "excess_ir_debiased": 0.01113094894751902,
+    "excess_radio_debiased": 0.0104269038901261,
+    "ratio_debiased": 1.0675219667134004,
+    "ratio_raw": 0.9801586561345057,
+    "kinematic_pred_ratio": 1.460079379461032,
+    "note": "debiased ratio ~consistent with a COMMON ORIGIN (uninformative between velocity flavor pred=1.46 and intrinsic pred~1); NOT 'anti-kinematic'."
+  },
+  "STEP6_cosmetic": {
+    "a5dcab16_radio_excess_multiple_typo": {
+      "stated": "~3.5x D_kin",
+      "correct": "2.65x D_kin (excess/D_kin); 3.45x is D/D_kin"
+    },
+    "memory_date_drift": "S7b-S13 Brain dates say 2026-06-08; git timestamps 2026-06-09 (bookkeeping only). Documented cite-forward; prior memories not mutated (brain_update 404)."
+  },
+  "VERDICT": "PRELIM (UNCHANGED)"
+}
