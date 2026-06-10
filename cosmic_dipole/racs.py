@@ -109,7 +109,10 @@ def build_racs_geometry(nside: int = NSIDE, flux_min: float = FLUX_MIN_MJY,
     _, plat = hp.pix2ang(nside, np.arange(npix), lonlat=True)
     keep = (np.abs(plat) > b_cut) & (occ >= MIN_PIX_OCCUPANCY)
 
-    # per-pixel local rms (median Noise of ALL sources in pixel; flux-cut-independent proxy)
+    # per-pixel local rms (MEAN Noise of ALL sources in pixel; flux-cut-independent proxy).
+    # NOTE: the deep-cut gate (scripts/racs_deepcut_gate.py) uses the per-pixel MEDIAN Noise; each
+    # consumer is internally consistent (its data and its nulls share the same convention), so the
+    # mean-vs-median difference does not bias either. Comment corrected per A10 close-out review nit 1.
     rms_pix = np.full(npix, np.nan)
     sums = np.bincount(pix_all, weights=noise, minlength=npix)
     with np.errstate(invalid="ignore"):

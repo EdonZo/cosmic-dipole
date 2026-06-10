@@ -19,7 +19,9 @@ from cosmic_dipole.templates import orthogonalize_against_dipole
 import scripts.session_R3 as R3
 
 ROOT = Path(__file__).resolve().parent.parent
-N_NULLS = 1500
+N_NULLS = 1500          # cf session_R3 step5 uses 3000 nulls; the z_dec difference at 15 mJy
+                        # (4.898 here vs 4.917 in sR3_results.json) is pure MC null-batch scatter,
+                        # not a discrepancy (A10 close-out review nit 2). Both are FAIL (>3).
 X_CENTRAL = 0.8647
 
 
