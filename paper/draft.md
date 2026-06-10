@@ -1,5 +1,7 @@
 <!--
-  paper/draft.md — cosmic-dipole v0.1 DRAFT (PUBLISH session, 2026-06-10)
+  paper/draft.md — cosmic-dipole v0.2 DRAFT (PUBLISH session, 2026-06-10)
+  v0.2 = v0.1 (commit d65b3e8) + the FULL 13-item fix list of the independent adversarial
+  draft review (review/draft_review_v01.md): 6 required + 7 recommended, all closed.
   STATUS: LOCAL DRAFT ONLY. NOT submitted. Publication is the user's separate decision.
   Verdict governed by the frozen verdict table (0ac4f578 / A10 df1e02eb): PRELIM, never
   "discovery"; "consistent with", never "confirms".
@@ -10,16 +12,19 @@
   + A3 7e3ce420 + A4 (fitness) + A5 0074e6bf + A6 da351464 + A7 70fef592 + A8 b6a4d03b
   + A9 b6330667 + A10 df1e02eb. Locked terminal finding: f3ad0dc8 (reclassifying a5dcab16
   via 17213e5d). RACS: build 4b946ed1, leakage 97546feb, disqualification close-out 3e40f2a2.
+  Quaia arm disposition: S9 55e431c6 / S12 a0c26117 (+ state/fitness_s9.json, s12_fitness.json).
   Reviews: review/adversarial_review_A8.md, review/adversarial_review_joint.md,
-  review/racs_disqualification_review.md, review/state_audit.md, review/fable5_june_9.md.
-  Code at git HEAD 6801ebb; estimator core byte-identical S2 c751981 -> HEAD; 29/29 tests.
+  review/racs_disqualification_review.md, review/state_audit.md, review/fable5_june_9.md,
+  review/draft_review_v01.md (the v0.1->v0.2 fix list).
+  Analysis code at git 6801ebb (last analysis commit); estimator core byte-identical
+  S2 c751981 -> d65b3e8 (git diff = 0 lines, re-verified by the draft review); 29/29 tests.
 -->
 
 # A pre-registered, blind, cross-wavelength test of the cosmic matter dipole
 
 ### Preliminary result from CatWISE2020 (IR), NVSS and RACS-low (radio), under a frozen verdict table
 
-**Draft v0.1 — preliminary, not for distribution.** Working paper of the `cosmic-dipole`
+**Draft v0.2 — preliminary, not for distribution.** Working paper of the `cosmic-dipole`
 project. The headline classification is **PRELIM** throughout; this work neither claims a
 detection of cosmological-principle violation nor a null. It reports what a disciplined,
 pre-registered, blind re-analysis can and cannot establish with current data.
@@ -43,17 +48,25 @@ every correction by injection-recovery on isotropic mocks. On CatWISE we recover
 ~4.7σ leakage-carried** (lower edge of a goodness-of-fit-validated empirical generalized-χ
 tail, corroborated by 10⁶ direct mocks). The single-survey IR arm is nonetheless held
 **UNCLASSIFIED-by-unfitness**: its dominant systematics (ecliptic scan-depth, galactic
-extinction) are ℓ=1-degenerate with the signal, so any cleaning strong enough to remove them
-also removes a real dipole. A cross-wavelength check against NVSS radio finds apexes consistent
+extinction) are ℓ=1-degenerate with the signal, so any template-based cleaning strong enough to
+remove them also removes a real dipole. The Quaia arm — the field's strongest contrary IR
+dataset — fails its fitness gate outright against the published selection function (galactic
+residual z ≈ 286, no external templates available) and was never unblinded. A cross-wavelength
+check against NVSS radio finds apexes consistent
 (separation 8.0°, tolerance 15°) but the test is **underpowered** — the radio apex error
 (20.5°) exceeds the tolerance, so the shared-systematic hypothesis is neither rejected nor
 confirmed [P(agree | real common dipole) ≈ 0.40, direction-only likelihood ratio ≈ 11 against a
-uniform-random null]. A pre-registered attempt to upgrade to a ≥5σ three-arm joint statistic
-using RACS-low DR1 was terminated before unblinding: RACS failed its declination-frame fitness
+uniform-random null]; a frame-independent shared local-structure dipole is, in addition,
+structurally outside the reach of the cross-wavelength logic. A pre-registered attempt to
+upgrade to a ≥5σ three-arm joint statistic
+using RACS-low DR1 — frozen with two of the three arms (IR, NVSS) already seen, before the
+third was acquired — was terminated before unblinding: RACS failed its declination-frame fitness
 gate and carries a declination leakage of 1.69× `D_kin`, 98% co-linear with the NVSS axis, so
 it cannot serve as independent radio confirmation. The result stands at PRELIM. We discuss why
-current radio surveys cannot deliver an independent dipole confirmation, and identify
-redshift-resolved tracers (e.g. DESI quasars) as the clean discriminator.
+the radio surveys examined here (NVSS, RACS-low DR1) cannot deliver an independent dipole
+confirmation, and identify
+redshift-resolved tracers (e.g. DESI quasars) as the clean discriminator, with LoTSS-DR2 the
+pre-named, untested radio path.
 
 ---
 
@@ -122,10 +135,12 @@ rejector, and let a frozen verdict table — not the authors — assign the clas
 <!-- src: CLAUDE.md §3 gate; 0ac4f578 -->
 
 The honest endpoint of that discipline, reported here, is a **PRELIM**: the CatWISE excess
-survives as a high-significance single-survey measurement (~5σ-class) but cannot be certified
-clean single-survey, and the cross-wavelength confirmation that would promote it to a CP-tension
-result is — with current radio data — underpowered, while a third radio arm (RACS) is
-disqualified by an instrumental systematic. We regard both the surviving excess and the
+is measured at ~5σ-class raw significance but cannot be certified
+clean single-survey, the Quaia IR cross-check is blocked by its selection function and was
+never unblinded (§3.1), and the cross-wavelength confirmation that would promote the excess to
+a CP-tension
+result is — with the radio data examined here — underpowered, while a third radio arm (RACS) is
+disqualified by an instrumental systematic. We regard both the measured excess and the
 demonstrated *limits* of present data as the publishable results.
 
 ---
@@ -218,6 +233,15 @@ threshold, which is why the significance forecast is nearly flat across the plau
 (Fig. 1).
 <!-- src: x_alpha_dkin.json (pre-A3 x=1.755) vs x_alpha_dkin_a3.json (x=1.529); 0ac4f578 N1 freeze-guard ±0.05 -->
 
+One note on `α`. `D_kin` is linear in `α`, so the population-effective boost wants a
+(flux-weighted) **mean**, while the pinned central is the per-survey **median** (CatWISE 1.122
+vs mean 1.230 — both in the table's distribution column). Adopting the mean would raise the
+CatWISE `D_kin` by ~3.2% and lower the excess significance by ≲ 0.1σ; the pinned median is
+therefore mildly *anti-conservative*. It was frozen before unblinding and is kept — re-pinning
+a nuisance after unblinding is precisely what the anti-nudging discipline forbids — but the
+direction and size of the sensitivity are stated here so the reader can apply it.
+<!-- src: review/fable5_june_9.md §1 (mean-vs-median α, +3.2% D_kin, ≲0.1σ); x_alpha_dkin_a3.json catwise.alpha (median 1.122, mean 1.2301); draft_review_v01.md C3 -->
+
 ### 2.4 Signal-safety machinery — dipole-protected corrections
 
 A systematic-correction template that has a non-zero ℓ=1 projection cannot remove the
@@ -273,8 +297,10 @@ but cross-wavelength not yet confirming. **KINEMATIC-CONSISTENT [NULL]**, **SYST
 DOMINATED / INVALID**, and **UNCLASSIFIED** (the mandatory escape hatch — never invent a
 category at classification time) complete the table. Blinding was hard: no dipole was computed
 on any arm until that arm passed fitness (or its A8 impact analysis cleared review), and RACS
-was kept unblinded-last by construction.
-<!-- src: 0ac4f578 FROZEN VERDICT TABLE; CLAUDE.md §3.3/§3.7 -->
+was kept unblinded-last by construction. (In the event, the "≥2 surveys" cross-check rests on
+CatWISE + NVSS alone: Quaia and RACS are both held UNCLASSIFIED with their dipoles never
+computed — §3.1, §5.)
+<!-- src: 0ac4f578 FROZEN VERDICT TABLE; CLAUDE.md §3.3/§3.7; draft_review_v01.md C1 -->
 
 **Figure 1** (`state/figures/fig_significance_vs_x.png`) shows the blind significance-vs-`x`
 forecast (flat at 4.4–4.9σ across `x ∈ [1.5, 2.0]`) and the measured IR band at the operative
@@ -297,14 +323,26 @@ of the trap:
 2. **Correct gently and you leave the contamination.** Dipole-protected (orthogonalized)
    deprojection cannot bias ℓ=1, and is signal-safe by injection-recovery — but it leaves the
    systematic's own ℓ=1 component in the data, and the residual ℓ≥2 structure still trips the
-   raw fitness gate at 15–17σ (`a0c26117`). Using the *data-derived* ecliptic profile as the
+   raw fitness gate at 15–17σ (`a0c26117`). The independent A8 review further found the
+   residual field to be multi-mode coherent beyond the gate's P₂ basis (P₄(galactic) z = 19.1),
+   while the leakage budget itself is basis-robust (`L` = 0.30–0.36 `D_kin` under P₂→P₂+P₄).
+   Using the *data-derived* ecliptic profile as the
    template would make fitness trivially circular (deproject exactly what fitness measures) and
    was rejected on principle.
 
-The consequence is unambiguous and was reached before unblinding: **a clean single-survey IR
-cosmic-dipole certification is not achievable** under honest, non-circular systematic handling.
-This is not a defect of our pipeline; it is the physical reason the field's single-survey IR
-results are contestable. It also dictates the only escapes: (i) a cross-*wavelength* arm, where
+The consequence was reached before unblinding: **a clean single-survey IR cosmic-dipole
+certification is not achievable by template-based cleaning** under honest, non-circular
+systematic handling — full deprojection eats signal, dipole-protected deprojection leaves the
+contamination, and data-derived templates are circular. One method class remains untested here:
+a *forward model* of the selection function (per-source detection probability built from
+external depth/extinction maps and the measured flux distribution, Wagenveld-2023-style — the
+same path §6.4 prescribes for the radio sector). Whether it can pin the IR systematic's ℓ=1
+amplitude without circularity — the Eddington-bias residual the external templates do not trace
+is the hard part — is an open question, not a demonstrated impossibility.
+This degeneracy is not a defect of our pipeline; it is the physical reason the field's
+single-survey IR
+results are contestable. Within this arc the operative escapes are: (i) a cross-*wavelength*
+arm, where
 an optical/IR selection systematic physically cannot reproduce in radio (§4); and (ii) the
 ℓ≥2→ℓ=1 **leakage-budget** method (A8/S13), which asks not "is there ℓ≥2 structure?" but "how
 much of it leaks into the dipole?" For CatWISE the leakage is `L = 2.31×10⁻³` toward
@@ -318,7 +356,31 @@ The independent adversarial review of A8 ruled that even a sub-`σ_D` coherent l
 can move a marginal excess by ~1σ — so **CatWISE remains UNCLASSIFIED-by-unfitness as a single
 survey** (`301af494`). The IR excess is real and large, but the single-survey verdict is, and
 remains, withheld. Promotion requires the cross-wavelength arm.
-<!-- src: adversarial_review_A8.md / 301af494 A8-REJECT outcome -->
+<!-- src: adversarial_review_A8.md / 301af494 A8-REJECT outcome; C4 numbers: adversarial_review_A8.md (P4(gal) z=19.1; basis range L=0.30–0.36 D_kin) -->
+
+### 3.1 The Quaia arm — UNCLASSIFIED-by-unfitness; never unblinded
+
+The same structural lesson disposed of the IR cross-check arm, in harsher form. Quaia (§1.2)
+was pinned, its `x` and `α` measured (§2.3), and its real-mask, selection-function-weighted
+nulls built and GoF-validated (§2.6) — and it never got further. Against the published
+selection function, with the frozen `z > 1.0` cut applied (361,552 sources) and the
+clustering-aware nulls of Session 9, the fitness pre-check fails catastrophically in *both*
+frames: residual P₂ slopes at `z_ecl = 52.5` and `z_gal = 286` (uncorrected: 61 / 328) — one to
+two orders of magnitude over the 3σ threshold. The frozen plan's depth correction is specified
+for CatWISE's ecliptic profile only, and no external templates exist for the dominant Gaia
+scanning-law footprint (the analog of WISE's `w1cov` or `E(B−V)` maps), so the A6/A7
+dipole-protected machinery cannot even be attempted, and the data-derived alternative is
+circular (item 2 above). Quaia is therefore **UNCLASSIFIED-by-unfitness**, and — symmetrically
+with RACS (§5) — **its dipole was never computed**: the arm remains blind for any future
+pre-registered selection-function-nuisance (forward-model) re-engagement.
+<!-- src: fitness_s9.json quaia (z_ecl 52.47, z_gal 286.27, n_sources 361552); fitness_a4.json quaia (61.42/328.00); s12_fitness.json ("UNCLASSIFIED-no-external-templates"); 55e431c6 (S9) / a0c26117 (S12); draft_review_v01.md C1 -->
+
+The consequence for §1.2's framing must be stated plainly: **this analysis does not arbitrate
+the CatWISE-vs-Quaia split.** The published Quaia-consistent-with-kinematic results (Mittal,
+Oayda & Lewis 2024) rest on a Bayesian selection-function treatment of exactly the kind this
+arc's hard fitness gate does not admit; the field's strongest contrary IR dataset is left
+unexamined here, and the cross-check of §4 rests on CatWISE + NVSS alone.
+<!-- src: 55e431c6 honest-interpretation block; review/fable5_june_9.md §6.4 (Quaia "abandoned rather than resolved") -->
 
 ---
 
@@ -331,7 +393,7 @@ finalized with the full significance machinery (`f3ad0dc8`).
 
 ### 4.1 The IR dipole and its significance
 
-CatWISE2020 yields a dipole `D = 0.01689` with raw apex `(l, b) = (243.3°, 26.7°)` — 4.9° from
+CatWISE2020 yields a dipole `D = 0.01689` with raw apex `(l, b) = (243.3°, 26.7°)` — 5.0° from
 the Secrest-2021 apex `(238.2°, 28.8°)` and 8.7% larger than the Secrest-2021 literature
 amplitude `D_ref ≈ 0.01554` — and excess `T = 0.01150 ≈ 1.78 D_kin`. The
 <!-- src: joint_unblind_results.json ir_apex_raw; Secrest apex (238.2,28.8) frozen INJECTION_DIRECTIONS_LB / a5dcab16; literature D_ref=0.01554 recorded in 7b1add21 (0.01689/0.01554=1.087) -->
@@ -339,7 +401,7 @@ A9 leakage-corrected apex is `(237.0°, 31.2°)` (a 7.1° shift *toward* the rad
 leakage was frozen pre-radio, so this could not be tuned to the answer).
 <!-- src: joint_unblind_results.json ir/ir_apex_raw/ir_apex_leakage_corrected; f3ad0dc8 STEP3 -->
 
-The terminal unblinding originally floored the IR significance at 4.27σ — a `norm.isf(10⁻⁵)`
+The terminal unblinding originally floored the IR significance at 4.26σ — a `norm.isf(10⁻⁵)`
 **clip floor**, not a measurement, because the excess beat all 10⁴ nulls. The state audit
 (§7) flagged that the frozen tail machinery and escalation clause had never been invoked at the
 one real measurement. The finalization wired them in (`f3ad0dc8`): with the escalation triggered
@@ -370,12 +432,17 @@ systematic.
 ### 4.2 The NVSS radio cross-check
 
 NVSS (`S₁.₄ > 15 mJy`, `|b| > 10°`, dipole-protected declination correction,
-fitness-PASSED in both declination and galactic frames, `z_dec = 0.21`, `z_gal = 0.37`) yields
+fitness-PASSED in both declination and galactic frames, `z_dec = 0.21`, `z_gal = 0.37` — the
+declination-frame statistic is partly circular, the dec template being derived from the dec
+profile, so the galactic frame is the independent test) yields
 `D = 0.01530` at apex `(227.7°, 32.8°)`, with `D_kin = 0.00443`, excess `0.01173 ≈ 2.65 D_kin`,
 significant at only **2.26σ** (`p = 0.012`) — the radio arm is weak-power (`N ≈ 345k`), and its
 apex error is **20.5°** (68% containment radius). The Poisson-ML cross-estimator agrees
-(`0.01530` vs `0.01533`, apex 0.26°).
-<!-- src: joint_unblind_results.json radio; sR2_results.json step5_fitness (z_dec 0.214, z_gal 0.371); finalize_results.json STEP3.radio PASS -->
+(`0.01530` vs `0.01533`, apex 0.26°). By construction the dipole-protected design leaves NVSS's
+*direct* declination ℓ=1 in the data; a model-free reviewer estimate puts it at ~0.3 `D_kin`
+(~1.3×10⁻³ — a ≤ 5° apex pull at the measured amplitude, within the 20.5° error, and carried
+inside the §6.2 radio systematics budget).
+<!-- src: joint_unblind_results.json radio; sR2_results.json step5_fitness (z_dec 0.214, z_gal 0.371 + note_dec_circularity); finalize_results.json STEP3.radio PASS; racs_disqualification_review.md §2 (NVSS direct dec-profile ℓ=1 ~0.3 D_kin, model-free) -->
 
 The cross-wavelength comparison:
 <!-- src: joint_unblind_results.json sep_*; finalize_results.json STEP5 -->
@@ -447,8 +514,11 @@ declination-systematic axis (separation 11.1°; polar-axis fraction 0.9995); the
 NVSS-independent component is only `1.40×10⁻³` (0.24 `σ_D` / 0.32 `D_kin`). Physically, a
 declination systematic in a declination-bounded survey is the structural worst case: the
 asymmetric footprint makes `P₂(sin dec)` couple into ℓ=1 maximally through the cut-sky mask
-(leak/β ≈ 0.75 here vs ~0.1 for a dec-symmetric mask like the IR `|b|>30` cut).
-<!-- src: 97546feb; racs_leakage.json (L=7.311e-3, L/σ_D=1.251, L/D_kin=1.687, angle_to_NCP=178.1, angle_to_NVSS=11.08, indep_perp=1.405e-3); A10_closeout_note.md "precise leakage numbers" -->
+(leak/β ≈ 0.78 here vs ~0.06–0.11 for a dec-symmetric mask like the IR `|b|>30` cut). `L` is
+moreover a *lower bound* on the polar contamination: the dipole-protected design deliberately
+leaves the declination family's *direct* ℓ=1 in the data (the disqualification review's
+model-dependent diagnostic puts the in-data polar term at order 6.5 `D_kin`).
+<!-- src: 97546feb; racs_leakage.json (L=7.311e-3 / beta_dec 9.415e-3 = 0.776; L/σ_D=1.251, L/D_kin=1.687, angle_to_NCP=178.1, angle_to_NVSS=11.08, indep_perp=1.405e-3); racs_disqualification_review.md §1b (lower bound; direct-ℓ=1 ~6.5 D_kin model-dependent; IR leak/β 0.06–0.11); A10_closeout_note.md "precise leakage numbers" -->
 
 **Figure 3** (`fig_leakage_budget.png`) compares the IR and RACS leakages against the frozen A8
 thresholds and shows the RACS shared-with-NVSS decomposition.
@@ -502,11 +572,15 @@ IR+NVSS PRELIM stands.
 > selection-function-level modeling, a more uniform data release, a northern complement, or a
 > redshift-resolved tracer.
 
-In plain terms: **current wide-area radio surveys cannot deliver an independent dipole
+In plain terms: **the wide-area radio surveys examined here — NVSS and RACS-low DR1 — cannot
+deliver an independent dipole
 confirmation of the IR excess.** NVSS is too shallow to power the apex test; RACS-low DR1 is
 deep enough but its instrumental declination systematic is, by footprint geometry, maximally
-degenerate with the very ℓ=1 mode the test measures and is frame-shared with NVSS. This is a
-substantive, reusable result about the *data*, independent of whether the matter dipole is real.
+degenerate with the very ℓ=1 mode the test measures and is frame-shared with NVSS. LoTSS-DR2 —
+the project's pre-named A11 escalation (§6.4) — remains untested by this pipeline; a published
+joint radio dipole using it exists (arXiv:2509.16732). This is a
+substantive, reusable result about the *data examined*, independent of whether the matter
+dipole is real.
 
 ---
 
@@ -516,8 +590,9 @@ substantive, reusable result about the *data*, independent of whether the matter
 
 **Does:** CatWISE2020 carries a count dipole roughly 1.8× kinematic, at ~5σ-class raw
 significance, reproduced here under a *pre-registered, blind* pipeline with `x` measured at the
-true limit and a GoF-validated tail — independent corroboration of the Secrest / Dam-Lewis-
-Brewer excess camp, at the disciplined level. The two estimators agree; the excess survives
+true limit and a GoF-validated tail — a **methodologically independent re-analysis**
+corroborating the Secrest / Dam-Lewis-Brewer excess camp (same catalog and mask, independent
+pre-registered pipeline), at the disciplined level. The two estimators agree; the excess survives
 10⁶ direct mocks; the NVSS apex is consistent to 8°; the debiased amplitudes match to ~7%.
 
 **Does not:** establish a violation of the Cosmological Principle. The single-survey IR arm is
@@ -535,10 +610,22 @@ null as implemented omits local-source excision and component overdispersion: Ti
 (2016) attribute ~60% of the NVSS clustering dipole to `z < 0.1`, a fixed contribution shared
 with IR that the cross-wavelength check structurally cannot reject; and the pinned NVSS count is
 the *component* count, so multi-component sources inflate the radio significance (the radio σ is
-carried as a band 1.41–2.26 under overdispersion). This is the single largest un-killed
+carried as a band 1.41–2.26 under overdispersion; arXiv:2509.16732). This is the single largest
+un-killed
 alternative to a kinematic-excess interpretation, and we state it as such rather than absorbing
 it.
-<!-- src: state_audit.md Dispute 3; finalize_results.json STEP4_radio_budget (sigma band 1.41-2.26; Tiwari&Nusser 60%) -->
+<!-- src: state_audit.md Dispute 3; finalize_results.json STEP4_radio_budget (sigma band 1.41-2.26 per arXiv:2509.16732 neg-binomial; Tiwari&Nusser 60%) -->
+
+A related, IR-side sensitivity must be stated with the headline band. The IR null pins the
+clustering term at a fixed Gaussian `C₁ = 0.91×10⁻⁶` (Tiwari et al. 2024) with a random
+orientation per mock; neither the `C₁` uncertainty nor an intrinsic clustering-dipole
+*orientation* nuisance is marginalized. A published fuller CatWISE error budget
+(arXiv:2511.00822) pulls ~4.9σ-class results to 3–4σ under realistic scenarios; the independent
+verification review estimated that the same widening applied to this pipeline would move the
+5.30σ raw central toward ~4.3–4.8σ. This does not change the verdict — the leakage-carried
+lower edge is already below 5σ and PRELIM already governs — but the headline band should be
+read with this known, published sensitivity attached.
+<!-- src: review/fable5_june_9.md §5b (2511.00822-grade budget → ~4.3–4.8σ); 55e431c6 (pinned C₁=0.91e-6, Tiwari+2024); draft_review_v01.md C2 -->
 
 ### 6.3 Disclosure: two of three arms were pre-seen
 
@@ -560,9 +647,12 @@ statistically. DESI quasars (spectroscopic redshifts, large sky, high `z`) are t
 candidate; a more uniform radio release (RACS DR2+), a northern ASKAP-class complement, or
 selection-function-level modeling of the RACS local-rms field (Wagenveld-2023-style per-source
 detection probability) would rehabilitate the radio sector. The project pre-named an A11
-LoTSS-DR2 escalation for the 4.5–5σ regime. All such paths inherit a still-blind RACS dipole,
-deliberately preserved.
-<!-- src: A10_closeout_note.md "Future rehabilitation paths"; df1e02eb sign-off #5 (LoTSS A11) -->
+LoTSS-DR2 escalation for the 4.5–5σ regime. On the IR side, a pre-registered
+selection-function-nuisance (Bayesian) amendment could re-engage the Quaia arm — the field's
+strongest contrary IR dataset, held UNCLASSIFIED here (§3.1) — and finally arbitrate the
+CatWISE-vs-Quaia split under a shared discipline. All such paths inherit still-blind Quaia and
+RACS dipoles, deliberately preserved.
+<!-- src: A10_closeout_note.md "Future rehabilitation paths"; df1e02eb sign-off #5 (LoTSS A11); review/fable5_june_9.md §7.3 (Quaia re-engagement); draft_review_v01.md C1 -->
 
 ---
 
@@ -575,21 +665,26 @@ deliberately preserved.
 | Survey | Release | File | SHA256 (prefix) | N (selection) |
 |---|---|---|---|---|
 | CatWISE2020 AGN | Zenodo 8303800 (v3); DOI 10.5281/zenodo.4431089 | `catwise_agns_masked_final_w1lt16p5_alpha.fits` | `1fc8bcfc…14605d` | 1,355,352 (W1<16.4); 1,351,499 masked, f_sky 0.493 |
-| Quaia G<20.0 | Zenodo 10403370 (v1.0.0) | `quaia_G20.0.fits` | `efeda9ae…2acb0` | 755,850; 493,549 (z>1, sel-fn), f_sky 0.685 |
+| Quaia G<20.0 | Zenodo 10403370 (v1.0.0) | `quaia_G20.0.fits` | `efeda9ae…2acb0` | 755,850; 493,549 (sel-fn masked); 361,552 (z>1), f_sky 0.685 |
 | NVSS | VizieR VIII/65 (Condon+ 1998) | `nvss.dat.gz` | `360e2c7e…29fe5d3` | 1,773,484 comp.; 345,187 (S>15 mJy, \|b\|>10) |
 | RACS-low DR1 | VizieR J/other/PASA/38.58 (Hale+ 2021) | `galcut.dat.gz` | `1764a934…df4173` | 2,123,638; 435,048 (S>15, \|b\|>10); 424,733 excised |
 
 The CatWISE mask is reconstructed bit-for-bit from the 292-row exclusion table
 (`MASKS_exclude_master_final.fits`, SHA `fcacb23a…`); Quaia uses the published `Nside=64`
-selection function (SHA `f6668499…`) as the per-pixel completeness. All five primary dataset
-SHA256s were independently re-verified against the manifests by the state audit.
-<!-- src: data/catwise2020_agn/MANIFEST.yaml; data/quaia/MANIFEST.yaml; state_audit.md PART A "ALL 5 MATCH" -->
+selection function (SHA `f6668499…`) as the per-pixel completeness. Checksum provenance: the
+state audit (run before RACS existed) independently re-verified the five pre-RACS files
+(CatWISE catalog + mask, Quaia catalog + selection function, NVSS) against their manifests; the
+RACS checksum was recorded at acquisition (`state/racs_acquire_integrity.json`) and re-verified
+against its manifest at this revision (v0.2).
+<!-- src: data/*/MANIFEST.yaml; state_audit.md PART A "ALL 5 MATCH" (pre-RACS, HEAD 87f3cf1); racs_acquire_integrity.json sha256 1764a934…; re-hash at v0.2 (shasum match); draft_review_v01.md F2 -->
 
 ### 7.2 Frozen-constant provenance, code, seeds
 
 The estimator core (`cosmic_dipole/estimator.py`, `constants.py`, `sky.py`, `nulls.py`) is
-**byte-identical from session 2 (`c751981`) to HEAD (`6801ebb`)** — verified by `git diff`
-returning 0 lines on all four files — and the test suite passes **29/29**. Every constant in
+**byte-identical from session 2 (`c751981`) through the last analysis commit (`6801ebb`) and
+the v0.1 draft commit (`d65b3e8`)** — verified by `git diff`
+returning 0 lines on all four files (the state audit through `87f3cf1`; the draft review
+through `d65b3e8`) — and the test suite passes **29/29**. Every constant in
 `constants.py` is invoked by the code path that produces a reported number (checked by the state
 audit). Frozen anchors: `BETA = 0.0012336`, CMB apex `(264.021°, 48.253°)`, `Nside = 64`,
 5σ-global RESULT bar. Seeds: real-mask nulls 60001/60002/60003; joint unblinding 700001 (radio)
@@ -600,20 +695,29 @@ regenerable from seed + fiducial dipole + the real mask.
 
 ### 7.3 The review and audit trail
 
-The result passed, in order, **three independent adversarial reviews** and one **state audit**,
+The result passed **four independent adversarial reviews**, one **independent verification
+review**, and one **state audit** —
 each in fresh, isolated, read-only context (self-review forbidden):
-<!-- src: review/ directory; CLAUDE.md §3.9/§3.10 -->
+<!-- src: review/ directory; CLAUDE.md §3.9/§3.10; ordering per file dates -->
 
-1. `review/adversarial_review_A8.md` — ruled the A8 impact analysis cannot rescue the
-   single-survey IR arm; CatWISE stays UNCLASSIFIED-by-unfitness.
-2. `review/adversarial_review_joint.md` — downgraded the joint unblinding's overclaims
-   ("shared-systematic REJECTED", "genuine CP-tension") to "underpowered consistency"
-   (`17213e5d`).
-3. `review/racs_disqualification_review.md` — upheld the RACS disqualification (§5).
-4. `review/state_audit.md` — §3.10 mechanical re-derivation: all five SHA256s match, the frozen
-   core never moved, 29/29 tests, every headline number bit-reproduces; and it caught the two
+1. `review/adversarial_review_A8.md` (2026-06-08) — ruled the A8 impact analysis cannot rescue
+   the single-survey IR arm; CatWISE stays UNCLASSIFIED-by-unfitness.
+2. `review/adversarial_review_joint.md` (2026-06-09) — downgraded the joint unblinding's
+   overclaims ("shared-systematic REJECTED", "genuine CP-tension") to "underpowered
+   consistency" (`17213e5d`).
+3. `review/fable5_june_9.md` (2026-06-09) — independent verification of the entire arc:
+   bit-reproduced every terminal number, and found the clip-floor significance (M1), the
+   asymmetric leakage treatment (M2), and the cross-check power mis-calibration (M3).
+4. `review/state_audit.md` (2026-06-09) — §3.10 mechanical re-derivation, adjudicating the
+   prior reviews' disputes: the five pre-RACS SHA256s match, the frozen core never moved, 29/29
+   tests, every headline number bit-reproduces; it independently confirmed the two
    declared-but-uninvoked code paths (the clip-floor significance) that the finalization then
-   wired in. An independent verification (`review/fable5_june_9.md`) cross-checked the same.
+   wired in.
+5. `review/racs_disqualification_review.md` (2026-06-10) — upheld the RACS disqualification
+   (§5).
+6. `review/draft_review_v01.md` (2026-06-10) — adversarial review of the v0.1 paper draft
+   itself: verified 40+ numbers exact against the record and the figures bit-reproducible; its
+   13-item fix list produced this revision (v0.2).
 
 The state audit's net finding bears repeating because it is the kind of error this discipline
 exists to catch: the project was **understating its own result** — the headline IR σ was a
@@ -627,7 +731,8 @@ finalization (`f3ad0dc8`), and the PRELIM classification survived every correcti
 
 Twenty-plus sessions, **retraction-free**, additive-only (no frozen path mutated through any
 amendment), with every dipole computed only after its arm passed fitness or cleared adversarial
-review. Code at git HEAD `6801ebb`. The terminal locked finding is Brain memory `f3ad0dc8`,
+review. Analysis code at git `6801ebb` (subsequent commits are paper-only). The terminal locked
+finding is Brain memory `f3ad0dc8`,
 reclassifying `a5dcab16` via `17213e5d`, with the RACS close-out at `3e40f2a2`.
 
 ---
@@ -676,6 +781,14 @@ on any A10-related claim.
    bias and apex error vs injected amplitude, with the frozen acceptance bands. Script:
    `scripts/render_injection.py`.
 
+Reproducibility note: `state/figures/` is not tracked in git, so the repository ships the
+render scripts, not the PNGs. Figures 1–4 regenerate **bit-identically** from the committed
+state JSONs alone (verified by SHA256 comparison in `review/draft_review_v01.md` §5); Figure 5
+additionally reads the injection logs under `state/logs/` (untracked) — from a clean checkout
+those are first regenerable from the recorded seeds via `scripts/injection_run.py`, then
+rendered.
+<!-- src: .gitignore (state/figures/); draft_review_v01.md §5 (bit-identical hashes; Fig-5 log dependence) -->
+
 ---
 
 ## References
@@ -695,10 +808,17 @@ on any A10-related claim.
 - Mittal, V., Oayda, O. T. & Lewis, G. F. 2024, MNRAS (arXiv:2311.14938; + Jun-2024 erratum).
 - Cheng, Y.-T., et al. 2023 (arXiv:2309.02490).
 - Tiwari, P., et al. 2024 (arXiv:2510.23769).
+- arXiv:2509.16732, 2025 (PRL; negative-binomial overdispersion treatment of radio catalog
+  dipoles; NVSS + RACS-low + LoTSS-DR2 joint dipole).
+- arXiv:2511.00822, 2025 (extended CatWISE dipole error budget: clustering-dipole
+  orientation / cosmic-variance nuisances).
 
 ---
 
-*Draft v0.1, `cosmic-dipole` project, 2026-06-10. Local working document; not submitted.
-Provenance for every quantitative claim is recorded in the source comments of this file and in
+*Draft v0.2, `cosmic-dipole` project, 2026-06-10. Local working document; not submitted.
+v0.2 closes the full 13-item fix list (6 required + 7 recommended) of the independent
+adversarial draft review (`review/draft_review_v01.md`); no number, verdict, or claim was
+strengthened in the process. Provenance for every quantitative claim is recorded in the source
+comments of this file and in
 the Brain memory chain rooted at `0ac4f578` (frozen pre-registration) and `f3ad0dc8` (locked
 terminal finding). Publication is a separate decision.*
