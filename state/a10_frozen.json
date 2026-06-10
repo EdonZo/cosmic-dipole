@@ -1,0 +1,46 @@
+{
+  "_comment": "A10 FROZEN pre-registration pins (signed off). Cite-forward from c45eb278 (draft), f3ad0dc8 (locked PRELIM), 0ac4f578 (frozen pre-reg). Blind: no RACS, no dipole. Baseline HEAD 2513d52; additive-only; estimator core byte-identical. See state/A10_PREREGISTRATION_FROZEN.md.",
+  "status": "FROZEN",
+  "blind": true,
+  "shared_LSS_prior": {
+    "sigma_S_primary": 0.001,
+    "sigma_S_robustness_mandatory": 0.002,
+    "derivation": "Cheng+ arXiv:2309.02490 LCDM clustering dipole 2.0-4.3e-3 for NVSS-class radio, ~80% from z<0.05-0.2; 2MRS+NED 5arcsec excision removes ~80% -> residual ~0.4-0.86e-3 -> pin 1.0e-3 (conservative). Robustness 2.0e-3 must survive the 4sigma floor (power 0.74). No excision (4.3e-3) -> power 0 (excision mandatory).",
+    "prior_form": "S ~ N(0, sigma_S^2/3 * I3)"
+  },
+  "kappa_IR": {
+    "central": 0.35,
+    "robustness_grid": [0.2, 0.35, 0.5],
+    "derivation": "IR-vs-radio local-LSS response. Local dipole dominated by z<~0.2 (Cheng+); CatWISE W1-W2>0.8 AGN median z~1.4 -> suppressed. Clustering-C1 ratio sqrt(0.91e-6 / 1e-5)=0.30 (IR Tiwari+2024 arXiv:2510.23769 vs NVSS-class radio); pinned 0.35 conservative round-up. Power 0.94-0.98 across grid; load-bearing (radio-only cannot separate E from S).",
+    "response_vector_w": ["kappa_IR", 1.0, 1.0]
+  },
+  "estimator": {
+    "type": "GLS common-excess 3-vector",
+    "residual": "y_i = D_i - D_kin,i*c_CMB - L_i",
+    "flavor_primary": "intrinsic B=(1,1,1)",
+    "flavor_secondary": "velocity B_i = D_kin,i/D_kin,IR",
+    "leakage_M2": "L carried symmetrically into apex AND significance (IR only)",
+    "cross_estimator_M5": "joint Poisson-ML at unblinding, frozen D1 tolerance",
+    "escalation_M1": "wired in: >=1e6 direct mocks if within 0.5sigma of the bar",
+    "calibration": ">=1e4 single-sky joint mocks (NVSS-RACS rho~0.5) + frozen gen-chi tail (D4 byte-identical)"
+  },
+  "sign_off_decisions": {
+    "racs_flux_cut": "deepest of {15,12,10} mJy passing a pre-set rms-uniformity gate, blind at build; fallback 15 mJy",
+    "gate_R": "2.0 sigma radio-sector-only common excess AND Mahalanobis vector-consistency p>=0.05",
+    "lower_edge_protocol": "tail-method band lower edge + 4.0sigma robustness floor (NOT worst-everything stack)",
+    "lotss_dr2": "deferred to A11 escalation (only if result lands 4.5-5 sigma)"
+  },
+  "verdict_table": {
+    "RESULT_CP_TENSION": "T_A10 (carried, intrinsic) >= 5sigma at GoF-validated tail-method band lower edge AND Gate R AND RACS fitness+injrec PASS AND 4.0sigma robustness floor (incl sigma_S=2e-3)",
+    "PRELIM": "joint >= 5sigma at band lower edge but Gate R fails (radio underpowered)",
+    "UNCLASSIFIED": "mandatory escape hatch; never invent a category",
+    "mandatory_disclosure": "Two of three arms (IR, NVSS) were pre-seen; the combined statistic was frozen before the third arm (RACS) was acquired."
+  },
+  "systematics_frozen_pre_unblinding": {
+    "local_source_excision": "2MRS+NED 5arcsec cross-match on NVSS AND RACS; S<1000 mJy cap; 0.3deg exclusion around >2.5 Jy sources; list frozen pre-unblinding",
+    "overdispersion": "negative-binomial per-pixel dispersion measured blind on both radio arms; covariances inflated by measured factor; robustness: ~1arcmin component grouping",
+    "racs_instrument": "per-tile/scan + dec-rms templates, orthogonalized vs [1,x,y,z], deproject ell>=2 only (A6/A7); injrec with corrections in loop (A1/D7); fitness in dec+galactic frames (A4)"
+  },
+  "cites": ["c45eb278", "f3ad0dc8", "0ac4f578", "fda03001", "c1c207a5", "b6330667"],
+  "next_session": "acquire RACS-low DR1 (unblinded-last), pin SHA256+VERSION, build radio arm under this frozen discipline"
+}
