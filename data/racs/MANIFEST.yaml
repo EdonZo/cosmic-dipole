@@ -1,0 +1,84 @@
+name: racs
+description: >
+  RACS-low DR1, the Rapid ASKAP Continuum Survey Stokes-I source catalogue at 887.5 MHz
+  (Hale, McConnell, Thomson, Lenc, Heald, Hotan, et al. 2021, PASA 38, e058). The SECOND
+  independent-wavelength radio arm of the matter-dipole test and the SOUTHERN-sky complement
+  to NVSS: ASKAP observes the south (dec < +30), where NVSS (VLA) has no coverage below
+  dec ~ -40. RACS is the UNBLINDED-LAST arm (frozen A10 joint-statistic amendment df1e02eb):
+  IR (CatWISE) and NVSS were pre-seen; the combined statistic was frozen BEFORE RACS was
+  acquired. The dominant RACS systematic (ASKAP per-tile / declination / local-rms variation)
+  lives in the EQUATORIAL frame -- like NVSS, orthogonal to WISE's ecliptic/galactic frames.
+release: "VizieR J/other/PASA/38.58 (Hale+ 2021)"
+source_catalog_ref: "Hale et al. 2021, PASA 38, e058 (arXiv:2109.00956)"
+vizier: "https://cdsarc.cds.unistra.fr/ftp/J/other/PASA/38.58/"
+casda: "https://data.csiro.au/domain/casdaObservation (RACS-low DR1; CASDA project AS110)"
+date_downloaded: "2026-06-10"
+download_method: "curl -C - https://cdsarc.cds.unistra.fr/ftp/J/other/PASA/38.58/galcut.dat.gz"
+column_metadata_source: >
+  VizieR TAP FIELD definitions for J/other/PASA/38.58/galcut (the WAF blocks the raw ReadMe
+  over FTP; the TAP sync VOTable header gives the ordered 34-column schema). The .dat is
+  pipe('|')-delimited with 33 fields = the TAP schema minus the service-added 'recno'. Field
+  order + names verified against TAP; GLON/GLAT cross-checked vs astropy (max residual 4e-6 deg).
+
+files:
+  - filename: galcut.dat.gz
+    url: "https://cdsarc.cds.unistra.fr/ftp/J/other/PASA/38.58/galcut.dat.gz"
+    bytes: 179165027
+    sha256: 1764a934a084b12e411c32c426f04d5029c223541096253468d8343a60df4173
+    format: >
+      VizieR pipe-delimited ASCII (gzip), 33 fields. Key science cols (1-indexed in file):
+      Tile(3) SBID(4) Ng(6) RAJ2000(7,deg) DEJ2000(8,deg) Ftot(11,mJy total flux density)
+      Fpk(14,mJy/beam) Mult(28) Noise(30,mJy/beam per-source local rms) GLON(31) GLAT(32)
+      Flag(33).
+
+selection_frozen: >
+  Headline radio sample inherits the FROZEN A10 deep-cut rule (sign-off #1, memory df1e02eb):
+  the deepest of {15,12,10} mJy whose density-vs-local-rms residual slope passes the pre-set
+  rms-uniformity gate, decided BLIND at build time (fallback 15 mJy). Galactic mask |b|>10.
+  RACS footprint -84.7 < dec < +29.1. Local-source excision (2MRS+NED 5" + S<1000 mJy cap +
+  0.3deg around >2.5 Jy) frozen pre-unblinding. Cuts applied at analysis time, NOT here.
+
+preprocessing_applied_this_session: "NONE (download + checksum + parse + integrity counts only)"
+
+integrity_checks:
+  n_total_sources: 2123638
+  published_hale2021_galcut: 2123638
+  count_match: true
+  bad_lines: 0
+  dec_min_deg: -84.680754
+  dec_max_deg: 29.127128
+  glat_abs_min_deg: 5.000002          # galcut = |b|>5 confirmed
+  glat_abs_max_deg: 89.981173
+  glon_glat_vs_astropy_max_resid_deg: 4.1e-06
+  Ftot_median_mJy: 5.316
+  noise_median_mJybeam: 0.312          # RACS-low rms scale (p05-p95: 0.207-0.607)
+  n_unique_tiles: 784
+  n_Ftot_gt_15mJy: 476594              # cf Wagenveld+2023 451k / Oayda+2024 459k (mask-dependent)
+  n_Ftot_gt_15mJy_and_b_gt_10: 435048
+  n_Ftot_gt_12mJy_and_b_gt_10: 520468
+  n_Ftot_gt_10mJy_and_b_gt_10: 600775
+  dipole_computed: false               # HARD BLINDING (unblinded-last arm)
+
+related_files:
+  - "gausscut.dat.gz (194M, VizieR J/other/PASA/38.58) -- Gaussian COMPONENT catalogue; NOT"
+  - "downloaded this session. Needed only for the frozen ~1-arcmin component-grouping"
+  - "overdispersion ROBUSTNESS variation (A10 systematics); the PRIMARY arm uses this source"
+  - "catalogue. Acquire on demand if that robustness row is exercised at joint unblinding."
+
+local_source_excision_inputs:
+  - filename: twomrs_table3.csv
+    description: "2MRS (2MASS Redshift Survey) galaxy positions+cz (Huchra+2012, ApJS 199:26)"
+    url: "VizieR TAP J/ApJS/199/26/table3 (RAJ2000,DEJ2000,cz); MAXREC=100000"
+    n_rows: 44599
+    sha256: e0b3829692460793d54d1b0c23ce633441ceda89f513a510a8396c9e4f82f63f
+    use: "5-arcsec cross-match -> excise RACS sources coincident with known local galaxies"
+  - note: >
+      Frozen excision (A10 df1e02eb): 2MRS 5" + Ftot>1000 mJy flux cap + 0.3deg around >2.5 Jy.
+      LIMITATION: the frozen spec names '2MRS+NED'; full NED cross-match of 2.1M positions is
+      infeasible in-session. 2MRS removes the dominant z<0.1 local population (Oayda-2024
+      convention); the residual local-source contribution is bounded by the radio systematics
+      budget (finalization session). NED augmentation deferred to / completed-before the joint
+      unblinding session (still pre-dipole). Documented honestly, not silently dropped.
+
+known_systematics_caveat: "see Brain caveat memory (RACS ASKAP tile / declination / local-rms)"
+parsed_cache: "state/racs_parsed.npz (gitignored; regenerate via scripts/racs_acquire.py)"

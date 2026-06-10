@@ -1,0 +1,50 @@
+{
+  "gate_metric": "fractional source-density swing across p05-p95 local-rms, from OLS slope of relative density vs relative rms; cut passes if |swing| < bound",
+  "gate_bound_precommitted": 0.05,
+  "gate_bound_strict_reference": 0.03,
+  "min_pixel_occupancy": 20,
+  "b_cut_deg": 10.0,
+  "nside": 64,
+  "n_footprint_pixels": 30296,
+  "rms_pix_median_mJybeam": 0.3305,
+  "rms_relspan_p05_p95": 1.285930408472012,
+  "cuts": {
+    "15mJy": {
+      "flux_mJy": 15.0,
+      "n_sources_in_mask": 432906,
+      "n_pixels": 30296,
+      "ols_slope_reldens_vs_relrms": 0.0696917754158933,
+      "ols_slope_err": 0.003418751597148075,
+      "rms_driven_density_swing_p05_p95": 0.0896187732276994,
+      "abs_swing": 0.0896187732276994,
+      "pass_bound_0.05": false,
+      "pass_bound_strict_0.03": false
+    },
+    "12mJy": {
+      "flux_mJy": 12.0,
+      "n_sources_in_mask": 518096,
+      "n_pixels": 30296,
+      "ols_slope_reldens_vs_relrms": 0.060926341116909984,
+      "ols_slope_err": 0.003144076401603881,
+      "rms_driven_density_swing_p05_p95": 0.07834703471917319,
+      "abs_swing": 0.07834703471917319,
+      "pass_bound_0.05": false,
+      "pass_bound_strict_0.03": false
+    },
+    "10mJy": {
+      "flux_mJy": 10.0,
+      "n_sources_in_mask": 598245,
+      "n_pixels": 30296,
+      "ols_slope_reldens_vs_relrms": 0.051442411589964224,
+      "ols_slope_err": 0.0029461217285647375,
+      "rms_driven_density_swing_p05_p95": 0.06615136134866806,
+      "abs_swing": 0.06615136134866806,
+      "pass_bound_0.05": false,
+      "pass_bound_strict_0.03": false
+    }
+  },
+  "deepest_passing_cut_mJy": null,
+  "fallback_mJy": 15.0,
+  "ADOPTED_FLUX_CUT_MJY": 15.0,
+  "dipole_computed": false
+}

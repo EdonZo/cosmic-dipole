@@ -1,0 +1,84 @@
+{
+  "step1_x": {
+    "x_central": 0.8646819395671913,
+    "x_stat": 0.0018342131633155374,
+    "x_syst": 0.017419696956340255,
+    "x_total": 0.017515997829961327,
+    "per_window_x": [
+      0.8363,
+      0.845,
+      0.8547,
+      0.8647,
+      0.8758,
+      0.8871
+    ],
+    "alpha_adopted_median": 0.75,
+    "alpha_adopted_std": 0.2,
+    "D_kin": 0.004332898767695475,
+    "D_kin_std": 0.00021608547668676347,
+    "overlap_alpha": {
+      "n_overlap_matched": 222287,
+      "match_radius_arcsec": 15.0,
+      "alpha_median": 0.9323256150162766,
+      "alpha_mean": 0.8811596278234878,
+      "alpha_std": 0.41888968256235587,
+      "alpha_p16": 0.6297078343209062,
+      "alpha_p84": 1.174454706296498,
+      "note": "flux-limited both bands -> mild selection bias on alpha; reported as a cross-check/improvement, NOT swapped for the pre-registered N(0.75,0.20) at D_kin"
+    }
+  },
+  "step2_geometry": {
+    "f_sky": 0.6163736979166666,
+    "n_unmasked": 30296,
+    "N_sources": 424733,
+    "n_tiles": 784,
+    "flux_cut_mJy": 15.0,
+    "excision": {
+      "n_input": 2123638,
+      "n_excised_2mrs_5arcsec": 11431,
+      "n_excised_fluxcap_1000mJy": 2928,
+      "n_excised_bright_halo_0p3deg": 6349,
+      "n_bright_gt_2p5Jy": 610,
+      "n_kept": 2103059,
+      "frac_excised": 0.009690446300169797
+    },
+    "n_templates": 3,
+    "templates": [
+      "declination",
+      "per_tile",
+      "dec_rms"
+    ]
+  },
+  "step3_injrec": {
+    "worst_vector_z": 2.2141631197561815,
+    "worst_mag_bias_at_Dkin": 0.07311427448169974,
+    "worst_apex_deg": 2.969809128303467,
+    "sigma_D": 0.0032646268929974764,
+    "snr_at_Dkin": 1.3275112033366172,
+    "PASS_vector_apex": true,
+    "thresholds": {
+      "vector_z_max": 4.0,
+      "apex_max_deg": 5.0,
+      "mag_bias_max_ref": 0.05
+    },
+    "note": "A1 (44c663e2): vector gate + apex is the signal-safety test; the magnitude gate is S/N-floor-limited at amp=D_kin (S/N<1, like NVSS R2). Two tile+rms templates orthogonalized vs [1,x,y,z] -> deproject ell>=2 only, cannot bias the ell=1 subspace by construction (A6/A7)."
+  },
+  "step4_overdispersion": {
+    "mean_count": 14.01944151043042,
+    "f_od_var_over_mean": 1.0828825984276087,
+    "neg_binom_r": 169.1481900470975,
+    "power_calc_od_band": [
+      1.0,
+      2.56
+    ],
+    "note": "var/mean of the post-template residual; UPPER bound on overdispersion (includes residual radio clustering). Feeds the A10 covariance inflation at unblinding."
+  },
+  "step5_fitness": {
+    "z_dec_P2": 4.917042389274203,
+    "z_gal_P2": 0.8952102628673552,
+    "PASS": false,
+    "clustering_source": "fiducial NVSS clustering, C1=1e-5, C_ell=C1/ell (Blake&Wall 2002 / Overzier 2003 w(theta) scale)",
+    "note_dec_circularity": "dec-frame P2 partly circular (tile/rms templates correlate with dec); the GALACTIC-frame P2 is the independent fitness test"
+  },
+  "dipole_computed": false
+}
