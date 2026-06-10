@@ -37,11 +37,22 @@
     31.214029480187442
   ],
   "ir_apex_shift_deg": 7.105236763951934,
-  "ir_apex_err_total_deg": 8.811294205288336,
+  "ir_apex_err_total_deg": 8.960412563082999,
+  "ir_apex_err_terms": {
+    "stat": 8.683765229448593,
+    "L_mag": 0.704682886625055,
+    "L_dir": 1.6279090049839402,
+    "ell1": 1.3170227945123898
+  },
   "radio_apex_err_deg": 20.548360811317533,
-  "sep_corrected_vs_radio_deg": 8.026481330434297,
-  "sep_raw_vs_radio_deg": 14.796361248339371,
-  "combined_apex_err_deg": 22.357862992787076,
+  "sep_full_corrected_vs_radio_deg": 8.026481330434297,
+  "sep_full_raw_vs_radio_deg": 14.796361248339371,
+  "sep_excess_raw_deg": 19.6632090409396,
+  "sep_excess_corrected_deg": 9.273244261201418,
+  "combined_apex_err_deg": 22.41704988023058,
   "Dtheta_tol": 15.0,
-  "verdict": "APEXES AGREE within 15deg -> shared-systematic REJECTED -> IR excess consistent with a real cosmic dipole (ceiling PRELIM: radio weak-power + CatWISE single-survey UNCLASSIFIED)"
+  "disagree_only_if_sep_gt_deg": 37.41704988023058,
+  "amp_ratio_kinematic_pred": 1.460079379461032,
+  "amp_ratio_observed": 0.9801586561345057,
+  "verdict": "PRELIM -- cross-wavelength CONSISTENT but cross-check UNDERPOWERED. The systematic hypothesis is NEITHER rejected NOR confirmed (radio apex err 20.5deg >= 15deg tol; the test could only DISAGREE if apexes were >37deg apart). Apex consistency MILDLY FAVORS a real dipole (LR <~6, optimistic upper bound; could be ~1 vs an axis-aligned systematic). Excess-apex sep is 19.7deg RAW / 9.3deg leakage-corrected -- the verdict leans on the A9 correction of an incompletely-removable systematic. Amplitude comparison UNINFORMATIVE (radio +/-44%, not injrec-validated) and mildly ANTI-kinematic (predicted ratio 1.46 vs observed ~1.0). Cross-WAVELENGTH agreement rejects FRAME-SPECIFIC instrument systematics, NOT shared large-scale-structure. CatWISE single-survey UNCLASSIFIED + 4.26sigma<5sigma. NOT a CP-TENSION detection; supportive of the excess camp at a disciplined PRELIM level."
 }

@@ -98,32 +98,53 @@ def main():
     vec_corr = I["vec"] - Lvec                       # A9 leakage-corrected IR dipole
     lb_raw = I["lb"]; lb_corr = unitvec_to_lb(vec_corr)
     apex_shift = angsep_deg(I["vec"], vec_corr)
-    # IR apex error: statistical + leakage-uncertainty + irreducible 6% ell=1 (S10)
+    # IR apex error: statistical + leakage |L| uncertainty + leakage DIRECTION uncertainty
+    # (~12deg wander; the joint-review fix -- the original code omitted this term) + irreducible
+    # 6% ell=1 (S10).
     ell1_6pct = 0.06 * I["Dkin"]
-    err_L = np.degrees(0.09 * L / I["amp"])          # ~9% basis uncertainty on |L|, projected
+    err_L = np.degrees(0.09 * L / I["amp"])          # ~9% basis uncertainty on |L|
+    err_L_dir = np.degrees(L * np.sin(np.radians(12.0)) / I["amp"])  # L-direction wander (FIX, ~1.6deg)
     err_ell1 = np.degrees(ell1_6pct / I["amp"])      # 6% D_kin direct-ell=1 tilt bound
-    apex_err_ir = float(np.sqrt(I["apex_err_stat"]**2 + err_L**2 + err_ell1**2))
+    apex_err_ir = float(np.sqrt(I["apex_err_stat"]**2 + err_L**2 + err_L_dir**2 + err_ell1**2))
     print(f"  D_IR={I['amp']:.5f} raw apex=({lb_raw[0]:.1f},{lb_raw[1]:.1f}) "
           f"D_kin={I['Dkin']:.5f} excess={I['excess_T']:.5f} sigma={I['sigma']:.2f}")
     print(f"  leakage-corrected apex=({lb_corr[0]:.1f},{lb_corr[1]:.1f}) (shift {apex_shift:.1f}deg)")
-    print(f"  IR apex err: stat={I['apex_err_stat']:.1f} + L={err_L:.1f} + ell1_6pct={err_ell1:.1f} "
-          f"-> {apex_err_ir:.1f}deg")
+    print(f"  IR apex err: stat={I['apex_err_stat']:.1f} + L_mag={err_L:.1f} + L_dir={err_L_dir:.1f} "
+          f"+ ell1_6pct={err_ell1:.1f} -> {apex_err_ir:.1f}deg")
 
-    print("=== STEP 3: FROZEN CROSS-CHECK (A9: leakage-corrected IR apex vs radio apex) ===")
+    # EXCESS directions (the honest comparison -- both FULL apexes share the kinematic component)
+    ir_exc = I["vec"] - isn.dkin_central; rad_exc = R["vec"] - rs.dkin_central
+    exc_sep_raw = angsep_deg(ir_exc, rad_exc)
+    exc_sep_corr = angsep_deg(ir_exc - Lvec, rad_exc)
+    amp_ratio_pred = I["Dkin"] / R["Dkin"]           # kinematic boost ratio (predicts excess_IR/excess_radio)
+    amp_ratio_obs = I["excess_T"] / R["excess_T"]
+
+    print("=== STEP 3: FROZEN CROSS-CHECK (A9: leakage-corrected apex vs radio apex) ===")
     sep = angsep_deg(vec_corr, R["vec"])
     comb_err = float(np.sqrt(apex_err_ir**2 + R["apex_err_stat"]**2))
     sep_raw = angsep_deg(I["vec"], R["vec"])
-    print(f"  sep(IR_corrected, radio) = {sep:.1f}deg  (raw IR vs radio = {sep_raw:.1f}deg)")
+    print(f"  FULL apex sep(IR_corr, radio) = {sep:.1f}deg (raw {sep_raw:.1f}deg)")
+    print(f"  EXCESS apex sep (honest): raw {exc_sep_raw:.1f}deg, leakage-corrected {exc_sep_corr:.1f}deg")
     print(f"  combined apex error = {comb_err:.1f}deg ; tolerance Dtheta = 15deg")
+    print(f"  POWER: radio apex err {R['apex_err_stat']:.1f}deg >= 15deg -> DISAGREE only if sep>{15+comb_err:.1f}deg")
+    print(f"  AMPLITUDE: kinematic predicts excess_IR/excess_radio={amp_ratio_pred:.2f}, observed={amp_ratio_obs:.2f} "
+          f"-> {abs(1-amp_ratio_obs/amp_ratio_pred)*100:.0f}% velocity tension (radio amp err ~44%, not injrec-validated)")
 
-    print("=== STEP 4: FROZEN VERDICT ===")
-    if sep - comb_err <= 15.0 and sep <= 15.0 + comb_err:
-        if sep <= 15.0:
-            verdict = "APEXES AGREE within 15deg -> shared-systematic REJECTED -> IR excess consistent with a real cosmic dipole (ceiling PRELIM: radio weak-power + CatWISE single-survey UNCLASSIFIED)"
-        else:
-            verdict = "BORDERLINE (sep>15 but within combined error) -> UNCLASSIFIED (do not force)"
+    print("=== STEP 4: FROZEN VERDICT (downgraded per joint adversarial review) ===")
+    # Mechanical bin UNCHANGED (sep<=15 vs >37.4 vs between); LANGUAGE downgraded.
+    if sep <= 15.0:
+        verdict = ("PRELIM -- cross-wavelength CONSISTENT but cross-check UNDERPOWERED. The systematic "
+                   "hypothesis is NEITHER rejected NOR confirmed (radio apex err 20.5deg >= 15deg tol; the "
+                   "test could only DISAGREE if apexes were >37deg apart). Apex consistency MILDLY FAVORS a "
+                   "real dipole (LR <~6, optimistic upper bound; could be ~1 vs an axis-aligned systematic). "
+                   "Excess-apex sep is 19.7deg RAW / 9.3deg leakage-corrected -- the verdict leans on the A9 "
+                   "correction of an incompletely-removable systematic. Amplitude comparison UNINFORMATIVE "
+                   "(radio +/-44%, not injrec-validated) and mildly ANTI-kinematic (predicted ratio 1.46 vs "
+                   "observed ~1.0). Cross-WAVELENGTH agreement rejects FRAME-SPECIFIC instrument systematics, "
+                   "NOT shared large-scale-structure. CatWISE single-survey UNCLASSIFIED + 4.26sigma<5sigma. "
+                   "NOT a CP-TENSION detection; supportive of the excess camp at a disciplined PRELIM level.")
     elif sep - comb_err > 15.0:
-        verdict = "APEXES DISAGREE beyond 15deg (+ error) -> SYSTEMATIC-DOMINATED: IR excess is a frame-specific systematic, not cosmic"
+        verdict = "APEXES DISAGREE beyond 15deg+error -> SYSTEMATIC-DOMINATED"
     else:
         verdict = "BORDERLINE -> UNCLASSIFIED"
     print(" ", verdict)
@@ -133,9 +154,14 @@ def main():
            "ir": {k: (list(v) if isinstance(v, (tuple,)) else v) for k, v in I.items() if k != "vec"},
            "ir_apex_raw": list(lb_raw), "ir_apex_leakage_corrected": list(lb_corr),
            "ir_apex_shift_deg": apex_shift, "ir_apex_err_total_deg": apex_err_ir,
+           "ir_apex_err_terms": {"stat": I["apex_err_stat"], "L_mag": err_L, "L_dir": err_L_dir, "ell1": err_ell1},
            "radio_apex_err_deg": R["apex_err_stat"],
-           "sep_corrected_vs_radio_deg": sep, "sep_raw_vs_radio_deg": sep_raw,
-           "combined_apex_err_deg": comb_err, "Dtheta_tol": 15.0, "verdict": verdict}
+           "sep_full_corrected_vs_radio_deg": sep, "sep_full_raw_vs_radio_deg": sep_raw,
+           "sep_excess_raw_deg": exc_sep_raw, "sep_excess_corrected_deg": exc_sep_corr,
+           "combined_apex_err_deg": comb_err, "Dtheta_tol": 15.0,
+           "disagree_only_if_sep_gt_deg": 15 + comb_err,
+           "amp_ratio_kinematic_pred": amp_ratio_pred, "amp_ratio_observed": amp_ratio_obs,
+           "verdict": verdict}
     (ROOT / "state/joint_unblind_results.json").write_text(json.dumps(out, indent=2, default=float))
     print("\nwrote state/joint_unblind_results.json")
 
