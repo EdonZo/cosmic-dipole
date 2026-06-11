@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "test": "WEIGHT_SYS signal-safety injection-recovery (mocks only)",
+    "n_mock": 200,
+    "seed": 230601,
+    "amps": [
+      0.0,
+      0.0029065033373535873,
+      0.005813006674707175,
+      0.010570300076160067,
+      0.015
+    ],
+    "dirs": {
+      "CMB": [
+        264.021,
+        48.253
+      ],
+      "e_lock": [
+        224.75019056101777,
+        19.164941979431873
+      ],
+      "NGP": [
+        0.0,
+        90.0
+      ],
+      "off-axis": [
+        330.0,
+        -60.0
+      ]
+    },
+    "wsys_clip": [
+      0.5,
+      2.0
+    ],
+    "templates": [
+      "EBV",
+      "PSFDEPTH_W1",
+      "STARDENS",
+      "PSFDEPTH_R",
+      "GALDEPTH_G"
+    ],
+    "method": "faithful linear DESI imaging-weight: comp-weighted regression of pixel density contrast on the 5 standardized imaging templates, w=1/(1+model), clipped; un-protected (real DESI) vs dipole-protected (ell>=2-only) vs none. Recovery via the D3 A6/A7 templated estimator. FIDELITY CAVEAT: real DESI DR1 QSO used SYSNet/regressis (nonlinear, more templates); a nonlinear method on un-protected templates absorbs AT LEAST as much ell=1 -> this linear reconstruction is a LOWER BOUND on the absorption.",
+    "cites": [
+      "D3 finding 76062485 caveat-1/8",
+      "A11 0d7db6a7",
+      "A12 bf1c0c10",
+      "D2 a95dfc80",
+      "S10 signal-safety 6227378d",
+      "S12 A6/A7-safe a0c26117"
+    ]
+  },
+  "grid": {
+    "CMB|amp=0.00000": {
+      "inj_amp": 0.0,
+      "inj_lb": null,
+      "none_amp": 0.00029865737325889035,
+      "none_amp_frac": 0.00029865737325889035,
+      "none_apex_deg": NaN,
+      "none_proj_frac": 0.0037967292151964297,
+      "unprot_amp": 0.00016133666652626597,
+      "unprot_amp_frac": 0.00016133666652626597,
+      "unprot_apex_deg": NaN,
+      "unprot_proj_frac": 0.0037412767217583492,
+      "prot_amp": 0.00029803239482896265,
+      "prot_amp_frac": 0.00029803239482896265,
+      "prot_apex_deg": NaN,
+      "prot_proj_frac": 0.003801375379566764,
+      "n_mock": 200
+    },
+    "CMB|amp=0.00291": {
+      "inj_amp": 0.0029065033373535873,
+      "inj_lb": [
+        264.021,
+        48.25300000000001
+      ],
+      "none_amp": 0.0028955283350131323,
+      "none_amp_frac": 0.9962239842633561,
+      "none_apex_deg": 6.366932406075782,
+      "none_proj_frac": 1.0096574645686376,
+      "unprot_amp": 0.002184471220489625,
+      "unprot_amp_frac": 0.751580496198094,
+      "unprot_apex_deg": 11.674034137466393,
+      "unprot_proj_frac": 0.7618143645718624,
+      "prot_amp": 0.002892902838182517,
+      "prot_amp_frac": 0.9953206662465237,
+      "prot_apex_deg": 6.350479484993384,
+      "prot_proj_frac": 1.0091565048013822,
+      "n_mock": 200
+    },
+    "CMB|amp=0.00581": {
+      "inj_amp": 0.005813006674707175,
+      "inj_lb": [
+        264.021,
+        48.25300000000001
+      ],
+      "none_amp": 0.005948577711921871,
+      "none_amp_frac": 1.023322016436791,
+      "none_apex_deg": 3.7996027569716353,
+      "none_proj_frac": 1.0178866127471295,
+      "unprot_amp": 0.004540897651638145,
+      "unprot_amp_frac": 0.7811616097734635,
+      "unprot_apex_deg": 17.199678678775662,
+      "unprot_proj_frac": 0.7179213219213849,
+      "prot_amp": 0.005958847037520041,
+      "prot_amp_frac": 1.025088628135837,
+      "prot_apex_deg": 3.830049888917094,
+      "prot_proj_frac": 1.017077424091519,
+      "n_mock": 200
+    },
+    "CMB|amp=0.01057": {
+      "inj_amp": 0.010570300076160067,
+      "inj_lb": [
+        264.021,
+        48.253
+      ],
+      "none_amp": 0.010498357899977228,
+      "none_amp_frac": 0.9931939324650683,
+      "none_apex_deg": 0.9776376247597808,
+      "none_proj_frac": 1.0060804850842242,
+      "unprot_amp": 0.007963286662222251,
+      "unprot_amp_frac": 0.753364294754735,
+      "unprot_apex_deg": 18.56104117805405,
+      "unprot_proj_frac": 0.7251437760188695,
+      "prot_amp": 0.010501584868813054,
+      "prot_amp_frac": 0.9934992188630489,
+      "prot_apex_deg": 0.9650535598576239,
+      "prot_proj_frac": 1.0058618680323352,
+      "n_mock": 200
+    },
+    "CMB|amp=0.01500": {
+      "inj_amp": 0.015,
+      "inj_lb": [
+        264.021,
+        48.253
+      ],
+      "none_amp": 0.015055542420550055,
+      "none_amp_frac": 1.0037028280366704,
+      "none_apex_deg": 1.1396757681246987,
+      "none_proj_frac": 0.9998652924058831,
+      "unprot_amp": 0.011833612028259007,
+      "unprot_amp_frac": 0.7889074685506005,
+      "unprot_apex_deg": 16.191331038060884,
+      "unprot_proj_frac": 0.7471772727618929,
+      "prot_amp": 0.01504922564663012,
+      "prot_amp_frac": 1.0032817097753415,
+      "prot_apex_deg": 1.1288923249861822,
+      "prot_proj_frac": 0.9995264205114989,
+      "n_mock": 200
+    },
+    "e_lock|amp=0.00000": {
+      "inj_amp": 0.0,
+      "inj_lb": null,
+      "none_amp": 0.0005454988164103766,
+      "none_amp_frac": 0.0005454988164103766,
+      "none_apex_deg": NaN,
+      "none_proj_frac": 0.004055161992915414,
+      "unprot_amp": 0.0006800839883524748,
+      "unprot_amp_frac": 0.0006800839883524748,
+      "unprot_apex_deg": NaN,
+      "unprot_proj_frac": 0.0038183990262309663,
+      "prot_amp": 0.0005456818889218166,
+      "prot_amp_frac": 0.0005456818889218166,
+      "prot_apex_deg": NaN,
+      "prot_proj_frac": 0.004054816212543055,
+      "n_mock": 200
+    },
+    "e_lock|amp=0.00291": {
+      "inj_amp": 0.0029065033373535873,
+      "inj_lb": [
+        224.75019056101777,
+        19.164941979431873
+      ],
+      "none_amp": 0.002932035295267055,
+      "none_amp_frac": 1.0087844240828276,
+      "none_apex_deg": 5.051431717248972,
+      "none_proj_frac": 0.9958869151001328,
+      "unprot_amp": 0.0023211790849986544,
+      "unprot_amp_frac": 0.798615661357582,
+      "unprot_apex_deg": 19.994307355082647,
+      "unprot_proj_frac": 0.7489576823147195,
+      "prot_amp": 0.002935425114608404,
+      "prot_amp_frac": 1.0099507118684923,
+      "prot_apex_deg": 5.017536013696648,
+      "prot_proj_frac": 0.996210136222313,
+      "n_mock": 200
+    },
+    "e_lock|amp=0.00581": {
+      "inj_amp": 0.005813006674707175,
+      "inj_lb": [
+        224.75019056101777,
+        19.164941979431873
+      ],
+      "none_amp": 0.005774406935138719,
+      "none_amp_frac": 0.9933597634187475,
+      "none_apex_deg": 5.95470724434411,
+      "none_proj_frac": 1.0022416741126232,
+      "unprot_amp": 0.004405469259892613,
+      "unprot_amp_frac": 0.7578641323535956,
+      "unprot_apex_deg": 18.18391696743797,
+      "unprot_proj_frac": 0.7038352407063454,
+      "prot_amp": 0.0057680906889951665,
+      "prot_amp_frac": 0.9922731921318032,
+      "prot_apex_deg": 5.947482442191124,
+      "prot_proj_frac": 1.0023254583306156,
+      "n_mock": 200
+    },
+    "e_lock|amp=0.01057": {
+      "inj_amp": 0.010570300076160067,
+      "inj_lb": [
+        224.75019056101777,
+        19.164941979431873
+      ],
+      "none_amp": 0.010335852659271205,
+      "none_amp_frac": 0.9778201739591454,
+      "none_apex_deg": 0.2592143125467967,
+      "none_proj_frac": 0.9825049025100367,
+      "unprot_amp": 0.0073419233502687855,
+      "unprot_amp_frac": 0.6945804090110493,
+      "unprot_apex_deg": 12.741770771498604,
+      "unprot_proj_frac": 0.689564830698017,
+      "prot_amp": 0.01033359587158739,
+      "prot_amp_frac": 0.9776066712517905,
+      "prot_apex_deg": 0.29299269901794023,
+      "prot_proj_frac": 0.9825473123929996,
+      "n_mock": 200
+    },
+    "e_lock|amp=0.01500": {
+      "inj_amp": 0.015,
+      "inj_lb": [
+        224.75019056101777,
+        19.164941979431873
+      ],
+      "none_amp": 0.014596781203998151,
+      "none_amp_frac": 0.9731187469332101,
+      "none_apex_deg": 1.1809732714188073,
+      "none_proj_frac": 0.9719294956900495,
+      "unprot_amp": 0.010537569604447246,
+      "unprot_amp_frac": 0.7025046402964831,
+      "unprot_apex_deg": 10.30934968103474,
+      "unprot_proj_frac": 0.6962870131112247,
+      "prot_amp": 0.014589882712344984,
+      "prot_amp_frac": 0.9726588474896656,
+      "prot_apex_deg": 1.1750298483341457,
+      "prot_proj_frac": 0.9714547142141429,
+      "n_mock": 200
+    },
+    "NGP|amp=0.00000": {
+      "inj_amp": 0.0,
+      "inj_lb": null,
+      "none_amp": 0.00025145651163183504,
+      "none_amp_frac": 0.00025145651163183504,
+      "none_apex_deg": NaN,
+      "none_proj_frac": 0.003861106886882725,
+      "unprot_amp": 0.0003764109235398397,
+      "unprot_amp_frac": 0.0003764109235398397,
+      "unprot_apex_deg": NaN,
+      "unprot_proj_frac": 0.0035798724905638946,
+      "prot_amp": 0.00025052971608235307,
+      "prot_amp_frac": 0.00025052971608235307,
+      "prot_apex_deg": NaN,
+      "prot_proj_frac": 0.003862875279555438,
+      "n_mock": 200
+    },
+    "NGP|amp=0.00291": {
+      "inj_amp": 0.0029065033373535873,
+      "inj_lb": [
+        0.0,
+        90.0
+      ],
+      "none_amp": 0.0031301672962994005,
+      "none_amp_frac": 1.0769529338127175,
+      "none_apex_deg": 10.297122082800085,
+      "none_proj_frac": 1.0596075490005779,
+      "unprot_amp": 0.0031934500446481736,
+      "unprot_amp_frac": 1.0987257449894605,
+      "unprot_apex_deg": 19.064967417545706,
+      "unprot_proj_frac": 1.0384593277880605,
+      "prot_amp": 0.0031296022844341,
+      "prot_amp_frac": 1.0767585380733289,
+      "prot_apex_deg": 10.36814726457825,
+      "prot_proj_frac": 1.0591768755200803,
+      "n_mock": 200
+    },
+    "NGP|amp=0.00581": {
+      "inj_amp": 0.005813006674707175,
+      "inj_lb": [
+        0.0,
+        90.0
+      ],
+      "none_amp": 0.005431282520083683,
+      "none_amp_frac": 0.9343327513652441,
+      "none_apex_deg": 5.770054401119796,
+      "none_proj_frac": 0.9295988516544379,
+      "unprot_amp": 0.0054914262922892325,
+      "unprot_amp_frac": 0.9446791651182576,
+      "unprot_apex_deg": 13.235726656843248,
+      "unprot_proj_frac": 0.9195850156771128,
+      "prot_amp": 0.005427838040225487,
+      "prot_amp_frac": 0.9337402043321944,
+      "prot_apex_deg": 5.794941312579341,
+      "prot_proj_frac": 0.9289684438714157,
+      "n_mock": 200
+    },
+    "NGP|amp=0.01057": {
+      "inj_amp": 0.010570300076160067,
+      "inj_lb": [
+        0.0,
+        90.0
+      ],
+      "none_amp": 0.01048583030240603,
+      "none_amp_frac": 0.9920087629352597,
+      "none_apex_deg": 2.8032744903044837,
+      "none_proj_frac": 0.9908216696125411,
+      "unprot_amp": 0.010450456534705704,
+      "unprot_amp_frac": 0.9886622384803763,
+      "unprot_apex_deg": 11.33165045609977,
+      "unprot_proj_frac": 0.9693895211415653,
+      "prot_amp": 0.010485518111109864,
+      "prot_amp_frac": 0.9919792281733403,
+      "prot_apex_deg": 2.7647986615788964,
+      "prot_proj_frac": 0.9908245257827859,
+      "n_mock": 200
+    },
+    "NGP|amp=0.01500": {
+      "inj_amp": 0.015,
+      "inj_lb": [
+        0.0,
+        90.0
+      ],
+      "none_amp": 0.014877624739741453,
+      "none_amp_frac": 0.9918416493160969,
+      "none_apex_deg": 1.1717798948303246,
+      "none_proj_frac": 0.9916342324693133,
+      "unprot_amp": 0.01493728773845919,
+      "unprot_amp_frac": 0.9958191825639461,
+      "unprot_apex_deg": 13.070786412425242,
+      "unprot_proj_frac": 0.9700189057924462,
+      "prot_amp": 0.0148764101226105,
+      "prot_amp_frac": 0.9917606748407,
+      "prot_apex_deg": 1.1987688411278568,
+      "prot_proj_frac": 0.9915436114050792,
+      "n_mock": 200
+    },
+    "off-axis|amp=0.00000": {
+      "inj_amp": 0.0,
+      "inj_lb": null,
+      "none_amp": 0.00029249232579058347,
+      "none_amp_frac": 0.00029249232579058347,
+      "none_apex_deg": NaN,
+      "none_proj_frac": 0.003931756814064271,
+      "unprot_amp": 0.0003259898273368362,
+      "unprot_amp_frac": 0.0003259898273368362,
+      "unprot_apex_deg": NaN,
+      "unprot_proj_frac": 0.0036605834777973974,
+      "prot_amp": 0.00028947957153560507,
+      "prot_amp_frac": 0.00028947957153560507,
+      "prot_apex_deg": NaN,
+      "prot_proj_frac": 0.00392895958448782,
+      "n_mock": 200
+    },
+    "off-axis|amp=0.00291": {
+      "inj_amp": 0.0029065033373535873,
+      "inj_lb": [
+        330.0,
+        -59.99999999999997
+      ],
+      "none_amp": 0.0030372298515283737,
+      "none_amp_frac": 1.0449772455082795,
+      "none_apex_deg": 2.322131332115558,
+      "none_proj_frac": 1.1151863722176152,
+      "unprot_amp": 0.003012412037213937,
+      "unprot_amp_frac": 1.0364385268371243,
+      "unprot_apex_deg": 11.460036458607352,
+      "unprot_proj_frac": 1.0712883157938584,
+      "prot_amp": 0.0030357088242033837,
+      "prot_amp_frac": 1.0444539268850246,
+      "prot_apex_deg": 2.363715367115831,
+      "prot_proj_frac": 1.114667438452166,
+      "n_mock": 200
+    },
+    "off-axis|amp=0.00581": {
+      "inj_amp": 0.005813006674707175,
+      "inj_lb": [
+        330.0,
+        -59.99999999999997
+      ],
+      "none_amp": 0.005767093731556938,
+      "none_amp_frac": 0.9921016875225678,
+      "none_apex_deg": 0.7905111414797023,
+      "none_proj_frac": 1.0003732705787354,
+      "unprot_amp": 0.0056787794511285,
+      "unprot_amp_frac": 0.9769091571556752,
+      "unprot_apex_deg": 8.044939800745318,
+      "unprot_proj_frac": 0.9762548904485532,
+      "prot_amp": 0.0057674791059277785,
+      "prot_amp_frac": 0.992167982710653,
+      "prot_apex_deg": 0.8274972838840121,
+      "prot_proj_frac": 1.0002084966829647,
+      "n_mock": 200
+    },
+    "off-axis|amp=0.01057": {
+      "inj_amp": 0.010570300076160067,
+      "inj_lb": [
+        330.0,
+        -60.0
+      ],
+      "none_amp": 0.01081131707936661,
+      "none_amp_frac": 1.0228013397415392,
+      "none_apex_deg": 1.0735440377840992,
+      "none_proj_frac": 1.0255486164865706,
+      "unprot_amp": 0.011088719376322843,
+      "unprot_amp_frac": 1.0490448990499335,
+      "unprot_apex_deg": 9.626868949838649,
+      "unprot_proj_frac": 1.0272508566893332,
+      "prot_amp": 0.010809737684884576,
+      "prot_amp_frac": 1.0226519216104877,
+      "prot_apex_deg": 1.073293963025937,
+      "prot_proj_frac": 1.0254136750775202,
+      "n_mock": 200
+    },
+    "off-axis|amp=0.01500": {
+      "inj_amp": 0.015,
+      "inj_lb": [
+        330.0,
+        -59.99999999999997
+      ],
+      "none_amp": 0.014892830990306088,
+      "none_amp_frac": 0.9928553993537392,
+      "none_apex_deg": 0.9112127183303433,
+      "none_proj_frac": 0.9873749793673662,
+      "unprot_amp": 0.015035648866347668,
+      "unprot_amp_frac": 1.0023765910898446,
+      "unprot_apex_deg": 8.440585295993705,
+      "unprot_proj_frac": 0.9977850135250377,
+      "prot_amp": 0.01489055382358399,
+      "prot_amp_frac": 0.9927035882389327,
+      "prot_apex_deg": 0.9097177011823918,
+      "prot_proj_frac": 0.9875290834298458,
+      "n_mock": 200
+    }
+  },
+  "VERDICT": {
+    "at_D_kin": {
+      "unprot_proj_frac_mean": 0.9051299226171252,
+      "unprot_absorption_pct_mean": 9.487007738287478,
+      "prot_proj_frac_mean": 1.0448027387489853,
+      "none_proj_frac_mean": 1.045084575221741,
+      "unprot_apex_deg_mean": 15.548336342175524
+    },
+    "at_excess": {
+      "unprot_proj_frac_mean": 0.8528372461369462,
+      "unprot_absorption_pct_mean": 14.716275386305377,
+      "prot_proj_frac_mean": 1.0011618453214104,
+      "none_proj_frac_mean": 1.0012389184233432,
+      "unprot_apex_deg_mean": 13.06533283887277
+    },
+    "e_lock_excess_decisive": {
+      "unprot_proj_frac": 0.689564830698017,
+      "unprot_absorption_pct": 31.0435169301983,
+      "unprot_apex_deg": 12.741770771498604,
+      "prot_proj_frac": 0.9825473123929996,
+      "interpretation": "if a real e_lock-aligned excess dipole had been present in DESI, the un-protected WEIGHT_SYS would retain only this fraction -- the rest is eaten, leaving a residual that mimics a refutation."
+    },
+    "signal_safe": "NOT-SIGNAL-SAFE (WEIGHT_SYS absorbs ell=1)",
+    "summary": "un-protected WEIGHT_SYS absorbs 15% of an excess-amplitude dipole on average (31% toward e_lock); dipole-protected version retains 100%. WEIGHT_SYS is NOT dipole-protected and demonstrably eats ell=1 -> the D3 refutation is confounded; route the NOT-CONFIRMED-vs-UNCLASSIFIED disposition to independent review."
+  }
+}
