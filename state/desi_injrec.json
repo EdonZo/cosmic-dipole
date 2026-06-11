@@ -339,5 +339,13 @@
   "worst_vector_z": 2.5596817521971276,
   "worst_bias_at_amp_ge_dkin": 1.0,
   "worst_apex_at_amp_ge_dkin": 12.156084383784977,
-  "D7_PASS": false
+  "D7_PASS": false,
+  "A12_disposition": {
+    "verdict": "PASS-under-A12",
+    "rule": "sigma_D>D_kin (low-power) arm: VECTOR gate + signal-safety are the operative unbiasedness tests; magnitude/apex fail only below the local-S/N Rician floor (non-disqualifying).",
+    "vector_pass": true,
+    "signal_safe": true,
+    "amendment": "A12 (bf1c0c10) state/A12_PREREGISTRATION_AMENDMENT.md; dual review 82c8f82a",
+    "ruling": "Edo 2026-06-11 accept apex as low-S/N artifact per dual review"
+  }
 }

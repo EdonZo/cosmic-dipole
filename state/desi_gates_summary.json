@@ -34,7 +34,7 @@
     "worst_bias_amp_ge_Dkin": 1.0,
     "worst_apex_amp_ge_Dkin": 12.156084383784977,
     "D7_PASS_mechanical": false,
-    "disposition": "UNCLASSIFIED-by-low-power; arc HELD pending USER ruling on the APEX sub-gate scope (per adversarial review).",
+    "disposition": "PASS-under-A12 (DESI ELIGIBLE) -- VECTOR + signal-safety operative for sigma_D>D_kin; magnitude/apex non-disqualifying below the Rician floor.",
     "mechanism": "magnitude/apex failure is QUANTITATIVELY the shot-noise Rician floor (sigma_D>D_kin_DESI -> S/N~0.62 at D_kin); reproduced by pure-shot-noise control + closed-form analytic Rician (review). VECTOR unbiased + corrections signal-safe. NOT a systematic/defect.",
     "precedent": "NVSS R2 hit the identical sigma_D>D_kin regime and applied vector+(tolerant) practice, not mechanical d7_passes (review/desi_gate_c_review_prosecution.md).",
     "open_call": "APEX: DESI fails apex (worst 12.2deg post-n_eff-fix; 5.08deg at on-grid 3xD_kin) -- the one extension beyond R2 (which PASSED apex 3.06deg). Hold apex inviolable -> DISQUALIFY; accept as low-local-S/N artifact -> ELIGIBLE-TO-PROCEED. USER's gate-scope call."
@@ -71,5 +71,22 @@
     "GateD_computed": false,
     "joint_T_A11_computed": false,
     "RACS_blind": true
+  },
+  "FINAL_DISPOSITION": {
+    "DESI": "ELIGIBLE -> proceeds to D3 (single-shot joint unblinding under the frozen beta table)",
+    "amendment": "A12 (bf1c0c10): D7 low-power scope, dual-review-certified, Edo-signed 2026-06-11",
+    "gates": {
+      "a_cWISE": "PASS (full-vector Gate-D)",
+      "b_fitness": "PASS",
+      "c_injrec": "PASS-under-A12",
+      "d_leakage": "PRIMARY PASS + carried-M2"
+    },
+    "D3_config": {
+      "GateD_form": "full-vector",
+      "leakage": "carried-M2 (L=1.19e-3)",
+      "DESI_role": "low-power vector arm (GLS Ehat only)",
+      "x_carried": "0.225+/-0.249, D_kin 0.00291+/-0.00057"
+    },
+    "blind": "no DESI dipole/Gate-D/joint computed; RACS blind; blind spent only at D3"
   }
 }
