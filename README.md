@@ -20,7 +20,7 @@ kinematic expectation `D_kin` of about **1.78 × D_kin**, significant at **~5.3�
 ~4.7σ (leakage-carried)** — the lower edge of a goodness-of-fit–validated generalized-χ tail,
 corroborated by 10⁶ direct mocks. Because the lower edge sits **below 5σ**, and because the
 single-survey IR arm's dominant systematics (ecliptic scan-depth, galactic extinction) are
-**ℓ=1-degenerate** with the signal — any template cleaning strong enough to remove them also
+**ℓ=1-degenerate** with the signal — any template-based cleaning strong enough to remove them also
 removes a real dipole — the IR arm is held **UNCLASSIFIED-by-unfitness**. The **Quaia** arm,
 the field's strongest contrary IR dataset, **fails its fitness gate** against the published
 selection function and was **never unblinded**. A cross-wavelength check against **NVSS** radio
@@ -114,6 +114,7 @@ Every external-facing claim passed independent adversarial review and an empiric
 - [`review/state_audit_v02.md`](review/state_audit_v02.md) — v0.2 state audit.
 - [`review/fable5_june_9.md`](review/fable5_june_9.md) — independent full-arc verification.
 - [`review/draft_review_v01.md`](review/draft_review_v01.md) — v0.1→v0.2 draft review (13-item fix list, all closed).
+- [`review/release_review.md`](review/release_review.md) — release-files review of the public artifacts (README, CITATION, LICENSE; CLEAR TO PUSH).
 
 ---
 
