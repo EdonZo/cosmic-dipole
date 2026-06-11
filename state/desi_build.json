@@ -1,0 +1,165 @@
+{
+  "step": "D2-STEP2-build",
+  "blind": true,
+  "xalpha_dkin": {
+    "x_integral_A3": {
+      "x_central": 0.3455021055786437,
+      "x_stat": 0.0010293471792913545,
+      "x_syst": 0.06006723809872019,
+      "x_total": 0.0600760571977211,
+      "central_window": [
+        22.0,
+        23.0
+      ],
+      "per_window": [
+        [
+          22.5,
+          23.0,
+          0.2605,
+          0.0025
+        ],
+        [
+          22.25,
+          23.0,
+          0.3114,
+          0.0016
+        ],
+        [
+          22.0,
+          23.0,
+          0.3455,
+          0.001
+        ],
+        [
+          21.75,
+          23.0,
+          0.3973,
+          0.0008
+        ],
+        [
+          21.5,
+          23.0,
+          0.4293,
+          0.0006
+        ]
+      ]
+    },
+    "x_boosted_catalog": {
+      "x": 0.10352442198509892,
+      "n0": 1176051,
+      "n_up": 1176539,
+      "n_dn": 1171669,
+      "x_up": 0.02074739956005045,
+      "x_dn": 0.1863014444101474
+    },
+    "x_method_disagreement": 0.24197768359354477,
+    "x_adopted_midpoint": 0.2245132637818713,
+    "x_total_honest_unc": 0.2493237493816454,
+    "alpha_opt": {
+      "median": 0.6107042133808136,
+      "mean": 0.7193892710728222,
+      "std": 0.5110030898013121,
+      "p16": 0.2642941415309906,
+      "p84": 1.2057759952545155,
+      "n": 1175964
+    },
+    "D_kin_central": {
+      "D_kin": 0.0029065033373535873,
+      "D_kin_std": 0.0005686544894573575,
+      "D_kin_16_84": [
+        0.0024202836370993915,
+        0.003463820465658509
+      ]
+    },
+    "D_kin_at_boosted_x": {
+      "D_kin": 0.0026713392786577445,
+      "D_kin_std": 0.00014800620256012753,
+      "D_kin_16_84": [
+        0.002551430221398438,
+        0.002822452737214061
+      ]
+    },
+    "D_kin_x_envelope_at_median_alpha": {
+      "x=0.4": 0.003261950815577212,
+      "x=0.65": 0.003758686654235712,
+      "x=0.9": 0.004255422492894212
+    },
+    "rmag_limit": 23.0,
+    "n_sources": 1176570,
+    "x_caveat": "DESI QSO is NOT a sharp flux-limited sample (Chaussidon+2023 RF on grz+W1W2). The integral-count slope at r<23 (0.346) and the boosted-catalog count-response (0.104) disagree by 0.242 because the faint boundary is soft -> x is the \u00a79.3 crux for DESI. Adopted x = midpoint 0.225 +/- 0.249; the measured range sits at/below the frozen robustness-floor envelope {0.4,0.65,0.9}. D3 should carry the measured x range.",
+    "note": "x at the QSO selection faint limit r<23; optical alpha from dereddened g,r,z; D_kin=[2+x(1+alpha)]*beta"
+  },
+  "geometry": {
+    "n_pix_kept": 8930,
+    "f_sky_kept": 0.18168131510416666,
+    "eff_area_kept_deg2": 7494.89225173572,
+    "abs_area_deg2_from_randoms_STEP1": 7249.1,
+    "n_sources_footprint": 1015248,
+    "n_eff_shotnoise": 1076051.5833840668,
+    "nbar_per_pix": 146.53438350306433,
+    "sigma_D_vec": 0.004490927998588788,
+    "sigma_apex_axis": 0.0015472845458659656,
+    "sqrt_eigs": [
+      0.0013475770509008258,
+      0.0017981285143947414,
+      0.0038883420922180565
+    ],
+    "powercalc_geomA_forecast_sigma_D_vec": 0.004528205815345585,
+    "imaging_systematics_weight_WEIGHT_SYS": {
+      "median": 0.9742369474563745,
+      "mean": 0.9771451861640965,
+      "p16": 0.9207963084370345,
+      "p84": 1.033700771060881,
+      "min": 0.6243856889125945,
+      "max": 1.5944592718524744
+    },
+    "templates": {
+      "PSFDEPTH_W1": {
+        "std": 1.0,
+        "ell1_amp": 1.0839692651441357,
+        "ell1_lb": [
+          264.86369439187956,
+          7.694878735003229
+        ]
+      },
+      "EBV": {
+        "std": 1.0,
+        "ell1_amp": 0.718533208260607,
+        "ell1_lb": [
+          287.3826474305558,
+          6.1337541425793205
+        ]
+      },
+      "STARDENS": {
+        "std": 1.0,
+        "ell1_amp": 1.1048372801302992,
+        "ell1_lb": [
+          279.5323940091308,
+          3.0325907517433848
+        ]
+      },
+      "PSFDEPTH_R": {
+        "std": 0.9999999999999999,
+        "ell1_amp": 0.7563065292023492,
+        "ell1_lb": [
+          255.38316828521178,
+          12.579519759360267
+        ]
+      },
+      "GALDEPTH_G": {
+        "std": 0.9999999999999999,
+        "ell1_amp": 0.7651625009571841,
+        "ell1_lb": [
+          259.8932831979538,
+          11.770549481098314
+        ]
+      }
+    },
+    "cap_axis_lb_realPHOTSYS": [
+      124.99841164479065,
+      29.473329173775554
+    ],
+    "completeness_median": 0.7861037399015676
+  },
+  "clustering_null": "see scripts/desi_nulls_run.py + desi_nulls_recover.py"
+}

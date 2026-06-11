@@ -1,0 +1,110 @@
+name: desi
+description: >
+  DESI DR1 (Iron) QSO Large-Scale-Structure clustering catalogues, LSScats v1.5 -- the THIRD
+  arm of the Ellis-Baldwin matter-dipole test (frozen A11 amendment, Brain memory 0d7db6a7 /
+  state/A11_PREREGISTRATION_FROZEN.md). Spectroscopic-optical quasars, z>0.8 by construction
+  (excises the local-LSS dipole the cross-wavelength logic cannot reject). UNBLINDED-LAST.
+release: "DESI DR1 (Iron), LSScats v1.5 (public 2025-03-19)"
+portal: "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/"
+papers:
+  - "DESI 2024 II (arXiv:2411.12020) -- 856,652 good-z QSO @ 0.8<z<2.1, 7,249 deg^2, 87.6% comp"
+  - "arXiv:2606.00551 -- DR1 QSO redshift-boost dipole; 1,176,570 @ 0.8<z<3.0 (the A11 sample); 3.45sigma y-component residual (PRE-SEEN; A11 decision-12 mandatory disclosure)"
+  - "Chaussidon+2023 (arXiv:2208.08511) -- QSO target selection (RF on grz+W1W2; WISE INSIDE the selection -> IRxDESI correlated, rho grid {0,0.1,0.2})"
+date_downloaded: "2026-06-11"
+download_method: "curl -sL <portal>/<file>  (public, no auth)"
+
+# Frozen analysis sample (A11 decision 1)
+sample_frozen: >
+  PRIMARY = QSO_{NGC,SGC}_clustering.dat.fits, 0.8 < z < 3.0, LSS-weighted (WEIGHT =
+  WEIGHT_COMP * WEIGHT_SYS * WEIGHT_ZFAIL * WEIGHT_RF), N = 1,176,570 (= published EXACTLY).
+  Per-object imaging properties joined from QSO_full_HPmapcut.dat.fits by TARGETID. Imaging-
+  systematics templates (incl. PSFDEPTH_W1 = the unWISE W1-depth c_max regressor) from the
+  hpmaps nside256 N/S maps. NO DESI dipole / ell=1 moment / Gate-D / joint computed (HARD BLIND).
+
+files:
+  - filename: QSO_NGC_clustering.dat.fits
+    url: "<portal>/QSO_NGC_clustering.dat.fits"
+    bytes: 83298240
+    sha256: 9d01efdc6dc3c2a403369e5a8e0f7129a8ff08b5e503d9b0c6b91b7bc589f784   # MATCHES DESI official
+    rows: 793219
+    role: "NGC clustering data (LSS-weighted; cols incl WEIGHT,WEIGHT_SYS,WEIGHT_COMP,WEIGHT_ZFAIL,WEIGHT_RF,WEIGHT_FKP,Z,PHOTSYS)"
+  - filename: QSO_SGC_clustering.dat.fits
+    url: "<portal>/QSO_SGC_clustering.dat.fits"
+    bytes: 45178560
+    sha256: 875c67fe9ef5c03c1daf9fe5606f254b3ab6e91c4fb01ef304f6fa9a7a2c1bc4   # MATCHES DESI official
+    rows: 430172
+    role: "SGC clustering data (LSS-weighted)"
+  - filename: QSO_full_HPmapcut.dat.fits
+    url: "<portal>/QSO_full_HPmapcut.dat.fits"
+    bytes: 1953555840
+    sha256: 46a4685e8b44f974e0e43f6a52911d0aabff66a9ad019f63f2a5b725af7d7953   # MATCHES DESI official
+    rows: 2248020
+    role: "full per-object catalogue (Z_not4clus + imaging: EBV,FLUX_G/R/Z/W1/W2,PSFDEPTH_*,PHOTSYS) for systematics + c_WISE join by TARGETID"
+  - filename: QSO_NGC_0_clustering.ran.fits
+    url: "<portal>/QSO_NGC_0_clustering.ran.fits"
+    bytes: 1312021440
+    sha256: 2e14a4d112deada4f41f2c1768048184d5c2b97d2874844e2cc12adbab8964ce   # MATCHES DESI official
+    rows: 11610722
+    role: "NGC angular selection (1 of 18 randoms; 2500/deg^2; matched to clustering sample)"
+  - filename: QSO_SGC_0_clustering.ran.fits
+    url: "<portal>/QSO_SGC_0_clustering.ran.fits"
+    bytes: 735863040
+    sha256: 2965a952b3a59902f0de84f91e95f4106c3f63a2b32e9f539450b3ed73d9d9c9   # MATCHES DESI official
+    rows: 6511977
+    role: "SGC angular selection (1 of 18 randoms; 2500/deg^2)"
+  - filename: QSO_mapprops_healpix_nested_nside256_N.fits
+    url: "<portal>/hpmaps/QSO_mapprops_healpix_nested_nside256_N.fits"
+    bytes: 103821120
+    sha256: 44db4c2f758785038ceaf03ae911afd8d4c89bed80c849241d13556eb0438ab6   # MATCHES DESI official (hpmaps sums)
+    role: "imaging-systematics property maps, North photometric region (PSFDEPTH_W1,EBV,STARDENS,PSFDEPTH/GALDEPTH g/r/z,PSFSIZE...)"
+  - filename: QSO_mapprops_healpix_nested_nside256_S.fits
+    url: "<portal>/hpmaps/QSO_mapprops_healpix_nested_nside256_S.fits"
+    bytes: 103821120
+    sha256: 8ba9e7db78e864ea47191d99691ce60085f9dcc48b82e2465ee9617c85b167bc   # MATCHES DESI official (hpmaps sums)
+    role: "imaging-systematics property maps, South photometric region"
+  - filename: QSO_NGC_nz.txt
+    bytes: 11808
+    sha256: 853fa9c56bbfdd659373d216bc1c9fc2ce4365fa9babddd3850ee4135c529505   # MATCHES DESI official
+    role: "NGC n(z)"
+  - filename: QSO_SGC_nz.txt
+    bytes: 11832
+    sha256: 80608da63516ac0afbf704a1e073611c2c5bb75232785ea13f67d369a0e3b357   # MATCHES DESI official
+    role: "SGC n(z)"
+
+# Provenance files (kept locally; gitignored)
+provenance_checksums:
+  - dr1_LSScats_v1.5.sha256sum    # DESI official sums for the LSScats dir (all 7 main files verified MATCH)
+  - hpmaps_sha.txt                # DESI official sums for hpmaps (both QSO maps verified MATCH)
+
+deliberately_not_downloaded:
+  full_HPmapcut_randoms: >
+    QSO_{0..17}_full_HPmapcut.ran.fits are ~7.4 GB EACH (>130 GB for the set) -- IMPRACTICAL and
+    UNNECESSARY for an Nside=64 ell=1 count-dipole. The angular selection of the frozen sample is
+    fully captured by ONE clustering random per cap (2500/deg^2; the angular footprint is
+    redshift-independent, so the clustering randoms' angular selection matches the 0.8<z<3.0
+    sample). Documented scoping decision, NOT a silent truncation (frozen STEP-1 "random catalogs"
+    requirement satisfied by the clustering randoms + the hpmaps systematics templates).
+  extra_randoms: "randoms 1..17 per cap (one realization per cap suffices for the angular mask at Nside=64; more would only reduce already-negligible per-pixel random shot noise)"
+
+preprocessing_applied_this_session: "NONE (download + SHA256 verification + integrity counts/footprint/columns only)"
+
+integrity_checks:   # see state/desi_acquire_integrity.json (scripts/desi_acquire.py)
+  sha256_all_match_official: true
+  clustering_N_0.8_3.0: 1176570         # = published arXiv:2606.00551 EXACTLY (diff 0)
+  clustering_N_0.8_2.1: 856831          # vs DESI-2024-II 856,652 (diff +179, 0.02%; v1.5 reprocessing)
+  full_Znot4clus_N_0.8_3.0: 1176580     # full catalogue cross-check (+10 vs clustering)
+  eff_area_deg2_from_randoms: 7249.1    # = published 7249 (N_random / 2500 per deg^2)
+  eff_fsky: 0.17572                     # = published 0.17572
+  photsys_split_full: {N: 439071, S: 1808949}
+  data_weights_present: [WEIGHT, WEIGHT_SYS, WEIGHT_COMP, WEIGHT_ZFAIL, WEIGHT_RF, WEIGHT_FKP]
+  random_cols_present: [RA, DEC, Z, WEIGHT, WEIGHT_SYS, WEIGHT_COMP, PHOTSYS]
+  hpmap_cwise_regressor_present: [PSFDEPTH_W1, EBV]
+  dipole_computed: false                # HARD BLINDING -- no science this session
+
+known_systematics_caveat: >
+  see Brain caveat memory [DESI DR1 QSO imaging-systematics / NGC-SGC cap / WISE-coupling]:
+  imaging depth (grz N/S cameras + unWISE ecliptic), galactic extinction, DR1 rosette
+  fiber-assignment incompleteness, NGC/SGC two-cap calibration offset (sigma_cap=5e-3 frozen
+  prior), and the WISE-inside-the-RF-selection coupling to CatWISE (c_WISE blind gate +
+  rho_IR-DESI in {0,0.1,0.2}). arXiv:2606.00551's 3.45sigma y-component residual is the
+  empirical warning.

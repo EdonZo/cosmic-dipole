@@ -1,0 +1,30 @@
+{
+  "n_nulls": 10000,
+  "sigma_D_empirical": 0.004707226713996997,
+  "sigma_D_analytic": 0.004490927998588788,
+  "powercalc_geomA_forecast_sigma_D_vec": 0.004528205815345585,
+  "sqrt_eigs_empirical": [
+    0.001543391421464997,
+    0.0019257681372128203,
+    0.004008409078276703
+  ],
+  "T_mean": 0.0041879376687328,
+  "T_max": 0.0161778273,
+  "genchi_KS": [
+    0.005796666666666672,
+    0.8991506750659883
+  ],
+  "genchi_pass": true,
+  "pot": {
+    "u": 0.008254167702499997,
+    "c": -0.1280049742888716,
+    "scale": 0.0016675458557993434,
+    "n_exc": 500,
+    "frac": 0.05
+  },
+  "t5_genchi": 0.02078188432962512,
+  "t5_pot": 0.0185023025760985,
+  "t5_spread": 0.002279581753526619,
+  "D_kin_DESI": 0.0029065033373535873,
+  "note": "DESI clustering-aware null tail; sigma_D for the leakage-gate threshold L<sigma_D; blind (mocks only)"
+}

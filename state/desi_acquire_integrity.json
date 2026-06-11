@@ -1,0 +1,220 @@
+{
+  "step": "D2-STEP1-acquire-integrity",
+  "blind": true,
+  "sample_frozen": "DESI DR1 QSO LSS, 0.8<z<3.0 (A11 decision 1)",
+  "sha256": {
+    "QSO_full_HPmapcut.dat.fits": {
+      "sha256": "46a4685e8b44f974e0e43f6a52911d0aabff66a9ad019f63f2a5b725af7d7953",
+      "official": "46a4685e8b44f974e0e43f6a52911d0aabff66a9ad019f63f2a5b725af7d7953",
+      "bytes": 1953555840,
+      "match": true
+    },
+    "QSO_NGC_clustering.dat.fits": {
+      "sha256": "9d01efdc6dc3c2a403369e5a8e0f7129a8ff08b5e503d9b0c6b91b7bc589f784",
+      "official": "9d01efdc6dc3c2a403369e5a8e0f7129a8ff08b5e503d9b0c6b91b7bc589f784",
+      "bytes": 83298240,
+      "match": true
+    },
+    "QSO_SGC_clustering.dat.fits": {
+      "sha256": "875c67fe9ef5c03c1daf9fe5606f254b3ab6e91c4fb01ef304f6fa9a7a2c1bc4",
+      "official": "875c67fe9ef5c03c1daf9fe5606f254b3ab6e91c4fb01ef304f6fa9a7a2c1bc4",
+      "bytes": 45178560,
+      "match": true
+    },
+    "QSO_NGC_0_clustering.ran.fits": {
+      "sha256": "2e14a4d112deada4f41f2c1768048184d5c2b97d2874844e2cc12adbab8964ce",
+      "official": "2e14a4d112deada4f41f2c1768048184d5c2b97d2874844e2cc12adbab8964ce",
+      "bytes": 1312021440,
+      "match": true
+    },
+    "QSO_SGC_0_clustering.ran.fits": {
+      "sha256": "2965a952b3a59902f0de84f91e95f4106c3f63a2b32e9f539450b3ed73d9d9c9",
+      "official": "2965a952b3a59902f0de84f91e95f4106c3f63a2b32e9f539450b3ed73d9d9c9",
+      "bytes": 735863040,
+      "match": true
+    },
+    "QSO_NGC_nz.txt": {
+      "sha256": "853fa9c56bbfdd659373d216bc1c9fc2ce4365fa9babddd3850ee4135c529505",
+      "official": "853fa9c56bbfdd659373d216bc1c9fc2ce4365fa9babddd3850ee4135c529505",
+      "bytes": 11808,
+      "match": true
+    },
+    "QSO_SGC_nz.txt": {
+      "sha256": "80608da63516ac0afbf704a1e073611c2c5bb75232785ea13f67d369a0e3b357",
+      "official": "80608da63516ac0afbf704a1e073611c2c5bb75232785ea13f67d369a0e3b357",
+      "bytes": 11832,
+      "match": true
+    },
+    "QSO_mapprops_healpix_nested_nside256_N.fits": {
+      "sha256": "44db4c2f758785038ceaf03ae911afd8d4c89bed80c849241d13556eb0438ab6",
+      "official": "44db4c2f758785038ceaf03ae911afd8d4c89bed80c849241d13556eb0438ab6",
+      "bytes": 103821120,
+      "match": true
+    },
+    "QSO_mapprops_healpix_nested_nside256_S.fits": {
+      "sha256": "8ba9e7db78e864ea47191d99691ce60085f9dcc48b82e2465ee9617c85b167bc",
+      "official": "8ba9e7db78e864ea47191d99691ce60085f9dcc48b82e2465ee9617c85b167bc",
+      "bytes": 103821120,
+      "match": true
+    }
+  },
+  "sha256_all_match_official": true,
+  "counts": {
+    "clustering": {
+      "NGC": {
+        "nrows": 793219,
+        "zmin": 0.800005467908201,
+        "zmax": 3.4999978020237714,
+        "n_0.8_2.1": 555913,
+        "n_0.8_3.0": 762962
+      },
+      "SGC": {
+        "nrows": 430172,
+        "zmin": 0.8000081757730048,
+        "zmax": 3.499863054768398,
+        "n_0.8_2.1": 300918,
+        "n_0.8_3.0": 413608
+      },
+      "TOTAL_0.8_2.1": 856831,
+      "TOTAL_0.8_3.0": 1176570
+    },
+    "full_HPmapcut": {
+      "nrows": 2248020,
+      "n_0.8_2.1_Znot4clus": 856839,
+      "n_0.8_3.0_Znot4clus": 1176580,
+      "PHOTSYS": {
+        "N": 439071,
+        "S": 1808949
+      }
+    },
+    "published": {
+      "N_0.8_2.1": 856652,
+      "N_0.8_3.0": 1176570
+    },
+    "diff_clustering_vs_published": {
+      "0.8_2.1": 179,
+      "0.8_3.0": 0
+    }
+  },
+  "footprint": {
+    "random_density_per_deg2": 2500.0,
+    "per_cap": {
+      "NGC": {
+        "n_random": 11610722,
+        "eff_area_deg2": 4644.2888
+      },
+      "SGC": {
+        "n_random": 6511977,
+        "eff_area_deg2": 2604.7908
+      }
+    },
+    "eff_area_deg2_from_randoms": 7249.079600000001,
+    "eff_fsky_from_randoms": 0.17572264827660217,
+    "published_area_deg2": 7249.0,
+    "published_fsky": 0.17572,
+    "area_diff_deg2": 0.07960000000093714,
+    "n_nside64_pix_touched": 13363,
+    "n_nside64_pix_touched_note": "boundary-inflated over-estimate; effective area uses N_random/2500",
+    "median_randoms_per_touched_pix": 1532.0
+  },
+  "columns": {
+    "clustering_data_cols": [
+      "TARGETID",
+      "NTILE",
+      "RA",
+      "DEC",
+      "PHOTSYS",
+      "Z",
+      "FRAC_TLOBS_TILES",
+      "WEIGHT_ZFAIL",
+      "WEIGHT_RF",
+      "WEIGHT_SYS",
+      "WEIGHT",
+      "WEIGHT_COMP",
+      "NX",
+      "WEIGHT_FKP"
+    ],
+    "data_weights_present": {
+      "WEIGHT": true,
+      "WEIGHT_SYS": true,
+      "WEIGHT_COMP": true,
+      "WEIGHT_ZFAIL": true,
+      "WEIGHT_RF": true,
+      "WEIGHT_FKP": true
+    },
+    "random_cols": [
+      "TARGETID",
+      "RA",
+      "DEC",
+      "NTILE",
+      "PHOTSYS",
+      "FRAC_TLOBS_TILES",
+      "Z",
+      "WEIGHT",
+      "WEIGHT_SYS",
+      "WEIGHT_COMP",
+      "WEIGHT_ZFAIL",
+      "WEIGHT_RF",
+      "TARGETID_DATA",
+      "NX",
+      "WEIGHT_FKP"
+    ],
+    "random_required_present": {
+      "RA": true,
+      "DEC": true,
+      "Z": true,
+      "WEIGHT": true,
+      "WEIGHT_SYS": true,
+      "WEIGHT_COMP": true,
+      "PHOTSYS": true
+    },
+    "full_imaging_present": {
+      "EBV": true,
+      "FLUX_W1": true,
+      "FLUX_R": true,
+      "FLUX_G": true,
+      "FLUX_Z": true,
+      "PSFDEPTH_R": true,
+      "GALDEPTH_G": true
+    },
+    "hpmap_cols": [
+      "EBV_CHIANG_SFDcorr",
+      "STARDENS",
+      "HALPHA",
+      "HALPHA_ERROR",
+      "CALIB_G",
+      "CALIB_R",
+      "CALIB_Z",
+      "EBV_MPF_Mean_FW15",
+      "EBV_MPF_Mean_ZptCorr_FW15",
+      "EBV_MPF_Var_FW15",
+      "EBV_MPF_VarCorr_FW15",
+      "EBV_MPF_Mean_FW6P1",
+      "EBV_MPF_Mean_ZptCorr_FW6P1",
+      "EBV_MPF_Var_FW6P1",
+      "EBV_MPF_VarCorr_FW6P1",
+      "EBV_SGF14",
+      "BETA_ML",
+      "BETA_MEAN",
+      "BETA_RMS",
+      "HI",
+      "KAPPA_PLANCK",
+      "EBV",
+      "PSFDEPTH_G",
+      "PSFDEPTH_R",
+      "PSFDEPTH_Z",
+      "GALDEPTH_G",
+      "GALDEPTH_R",
+      "GALDEPTH_Z",
+      "PSFDEPTH_W1",
+      "PSFDEPTH_W2",
+      "PSFSIZE_G",
+      "PSFSIZE_R",
+      "PSFSIZE_Z"
+    ],
+    "hpmap_cwise_regressor_present": {
+      "PSFDEPTH_W1": true,
+      "EBV": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "gate": "d-leakage_budget",
+  "blind": true,
+  "sys_templates": [
+    "EBV",
+    "PSFDEPTH_W1",
+    "STARDENS",
+    "PSFDEPTH_R",
+    "GALDEPTH_G"
+  ],
+  "beta_ecl_residual": -0.0014413792706128535,
+  "beta_dec_residual": 0.003674396051387272,
+  "beta_gal_residual": 0.003971080535287283,
+  "L": 0.0011925914874407679,
+  "L_dir_lb": [
+    133.6392665257825,
+    36.91051511601457
+  ],
+  "sigma_D": 0.004654009993682193,
+  "sigma_D_clustering_null_empirical": 0.004707,
+  "D_kin_DESI": 0.0029065033373535873,
+  "L_over_sigmaD": 0.2562503065226993,
+  "L_over_Dkin": 0.4103182928138797,
+  "L_over_0p1Dkin": 4.103182928138797,
+  "primary_L_lt_sigmaD": true,
+  "secondary_L_lt_0p1Dkin": false,
+  "verdict": "PRIMARY PASS, SECONDARY FAIL (L>=0.1 D_kin) -> carried-leakage M2 treatment + review (NOT auto-disqualification)",
+  "IR_A8_reference_afc0a426": {
+    "L_over_sigmaD": 0.75,
+    "L_over_0p1Dkin": 3.57,
+    "outcome": "A8 REJECTED (single-survey)"
+  },
+  "RACS_reference_97546feb": {
+    "L_over_sigmaD": 1.25,
+    "L_over_0p1Dkin": 16.87,
+    "outcome": "DISQUALIFIED"
+  },
+  "dipole_computed": false,
+  "joint_statistic_computed": false
+}

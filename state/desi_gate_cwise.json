@@ -1,0 +1,83 @@
+{
+  "gate": "a-c_WISE",
+  "blind": true,
+  "primary_weighted": {
+    "weighted": true,
+    "c_hat": 0.22081773922612244,
+    "induced_ell1_amp": 0.00253975730948317,
+    "induced_ell1_lb": [
+      90.9127758028114,
+      4.259213686180161
+    ],
+    "denominator_yIRraw": 0.0115016,
+    "regressors": [
+      "unWISE_W1depth",
+      "catwise_ebv",
+      "catwise_w1cov"
+    ],
+    "per_template": {
+      "unWISE_W1depth": {
+        "beta": -0.00035905570801051734,
+        "induced_ell1_amp": 0.00046040754160998085,
+        "induced_c": 0.04002986902778577
+      },
+      "catwise_ebv": {
+        "beta": 0.0015712118186476044,
+        "induced_ell1_amp": 0.0015741901529273596,
+        "induced_c": 0.13686705788128256
+      },
+      "catwise_w1cov": {
+        "beta": 0.0017756344706001776,
+        "induced_ell1_amp": 0.0031412402294073707,
+        "induced_c": 0.27311332592051285
+      }
+    },
+    "gate_thresholds": {
+      "projected_le": 0.1,
+      "fullvec_le": 0.25
+    },
+    "decision": "PASS-fallback-full-vector-GateD",
+    "gateD_form_in_force": "full-vector",
+    "hard_fail": false
+  },
+  "sensitivity_raw_unweighted": {
+    "weighted": false,
+    "c_hat": 2.059433131295253,
+    "induced_ell1_amp": 0.023686776102905486,
+    "induced_ell1_lb": [
+      113.08179019721265,
+      34.50787423599997
+    ],
+    "denominator_yIRraw": 0.0115016,
+    "regressors": [
+      "unWISE_W1depth",
+      "catwise_ebv",
+      "catwise_w1cov"
+    ],
+    "per_template": {
+      "unWISE_W1depth": {
+        "beta": -0.004184472816531984,
+        "induced_ell1_amp": 0.005368075721211726,
+        "induced_c": 0.4667242575999622
+      },
+      "catwise_ebv": {
+        "beta": -0.011109913355343165,
+        "induced_ell1_amp": 0.01116526331986081,
+        "induced_c": 0.9707574006973646
+      },
+      "catwise_w1cov": {
+        "beta": 0.00579864062125405,
+        "induced_ell1_amp": 0.01027348738231254,
+        "induced_c": 0.8932224544682948
+      }
+    },
+    "gate_thresholds": {
+      "projected_le": 0.1,
+      "fullvec_le": 0.25
+    },
+    "decision": "HARD-FAIL-DESI-never-unblinded",
+    "gateD_form_in_force": "none",
+    "hard_fail": true
+  },
+  "note": "blind WISE-transfer bound; DESI dipole NOT computed; selects the Gate-D form for D3"
+}

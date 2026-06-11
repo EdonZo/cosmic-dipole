@@ -1,0 +1,29 @@
+{
+  "gate": "b-three_frame_fitness",
+  "blind": true,
+  "n_null": 3000,
+  "nsigma_threshold": 3.0,
+  "frames": {
+    "ecliptic": {
+      "slope": 0.00021984332697224467,
+      "sigma_null": 0.0022048756121467302,
+      "z": 0.09970781379281478,
+      "pass": true
+    },
+    "equatorial_cap": {
+      "slope": 0.0020591688163576582,
+      "sigma_null": 0.0019789096722446385,
+      "z": 1.0405572549564546,
+      "pass": true
+    },
+    "galactic": {
+      "slope": 0.004937630574339951,
+      "sigma_null": 0.0029362435183210413,
+      "z": 1.6816148059692653,
+      "pass": true
+    }
+  },
+  "verdict": "PASS",
+  "all_pass": true,
+  "note": "best-fit dipole removed+discarded (gate-internal); P2 slopes are ell=2 (non-directional)"
+}

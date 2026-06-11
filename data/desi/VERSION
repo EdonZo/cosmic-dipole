@@ -1,0 +1,10 @@
+DESI DR1 (Iron reduction) QSO Large-Scale-Structure clustering catalogues, LSScats v1.5.
+Source: https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/
+Public release 2025-03-19 (DESI Data Release 1). Frozen A11 sample (memory 0d7db6a7,
+decision 1): QSO_{NGC,SGC}_clustering, 0.8 < z < 3.0 LSS-weighted, N = 1,176,570
+(= arXiv:2606.00551 exactly). Effective area 7,249 deg^2, f_sky 0.17572 (= arXiv:2411.12020).
+Per-object imaging properties: QSO_full_HPmapcut.dat.fits (Z_not4clus 0.8<z<3.0 = 1,176,580).
+Imaging-systematics templates: hpmaps QSO_mapprops_healpix_nested_nside256_{N,S}.fits.
+Papers: DESI 2024 II arXiv:2411.12020 (856,652 @ 0.8<z<2.1); arXiv:2606.00551 (DR1 QSO
+redshift-boost dipole; 1,176,570 @ 0.8<z<3.0; 3.45sigma y-component residual -- PRE-SEEN,
+mandatory disclosure A11 decision 12). UNBLINDED-LAST: no DESI dipole computed at acquisition.

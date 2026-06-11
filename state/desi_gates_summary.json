@@ -1,0 +1,86 @@
+{
+  "session": "D2 (acquire+build+gates; BLIND; no DESI dipole/Gate-D/joint)",
+  "build": {
+    "N_0.8_z_3.0": 1176570,
+    "f_sky_kept": 0.1817,
+    "sigma_D": 0.004707,
+    "x_integral": 0.3455021055786437,
+    "x_boosted": 0.10352442198509892,
+    "x_adopted": 0.2245132637818713,
+    "x_unc": 0.2493237493816454,
+    "alpha_opt_median": 0.6107042133808136,
+    "D_kin_DESI": 0.0029065033373535873,
+    "D_kin_unc": 0.0005686544894573575
+  },
+  "gate_a_cWISE": {
+    "c_hat": 0.22081773922612244,
+    "decision": "PASS-fallback-full-vector-GateD",
+    "gateD_form": "full-vector",
+    "raw_sensitivity": 2.059433131295253
+  },
+  "gate_b_fitness": {
+    "ecliptic": {
+      "z": 0.09970781379281478,
+      "pass": true
+    },
+    "equatorial_cap": {
+      "z": 1.0405572549564546,
+      "pass": true
+    },
+    "galactic": {
+      "z": 1.6816148059692653,
+      "pass": true
+    },
+    "verdict": "PASS"
+  },
+  "gate_c_injrec": {
+    "vector_pass": true,
+    "worst_vector_z": 2.95017172720484,
+    "signal_safe_templated_minus_plain": 7.153944231978661e-06,
+    "worst_bias_amp_ge_Dkin": 0.6954384383338961,
+    "worst_apex_amp_ge_Dkin": 10.372215596921665,
+    "D7_PASS_mechanical": false,
+    "characterization_CMBdir": {
+      "note": "recovery vs amplitude (supplementary, NOT verdict)",
+      "1xDkin_SN0.62": {
+        "bias": 0.408,
+        "apex": 1.73
+      },
+      "2xDkin_SN1.23": {
+        "bias": 0.053,
+        "apex": 0.61
+      },
+      "3xDkin_SN1.85": {
+        "bias": 0.022,
+        "apex": 1.31
+      },
+      "excess_3.65xDkin_SN2.25": {
+        "bias": 0.021,
+        "apex": 3.27
+      },
+      "4xDkin_SN2.47": {
+        "bias": 0.004,
+        "apex": 0.51
+      },
+      "5xDkin_SN3.09": {
+        "bias": 0.005,
+        "apex": 0.58
+      }
+    },
+    "interpretation": "VECTOR gate + signal-safety PASS; magnitude/apex FAIL only at S/N<~1.5 (sub-signal Rician floor, A1-documented, because sigma_D>D_kin_DESI); CLEAN recovery at the science amplitude E~0.0106 (3.65x D_kin, bias 2%, apex 3deg). Mechanical D7 fails; the failure is a low-power artifact, NOT a systematic/estimator defect."
+  },
+  "gate_d_leakage": {
+    "L": 0.0011925914874407679,
+    "L_over_sigmaD": 0.2562503065226993,
+    "primary_pass": true,
+    "L_over_0p1Dkin": 4.103182928138797,
+    "secondary_pass": false,
+    "verdict": "PRIMARY PASS, SECONDARY FAIL (L>=0.1 D_kin) -> carried-leakage M2 treatment + review (NOT auto-disqualification)"
+  },
+  "FORK": "GATE (c) mechanical D7 fail (magnitude/apex at amp>=D_kin) -- but a low-power (sigma_D>D_kin) noise-floor artifact, not a systematic. Decides arc closure. ROUTED TO USER + adversarial review.",
+  "blind_preserved": {
+    "DESI_dipole_computed": false,
+    "GateD_computed": false,
+    "joint_T_A11_computed": false
+  }
+}
