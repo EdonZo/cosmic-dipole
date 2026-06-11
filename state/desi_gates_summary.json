@@ -2,8 +2,10 @@
   "session": "D2 (acquire+build+gates; BLIND; no DESI dipole/Gate-D/joint)",
   "build": {
     "N_0.8_z_3.0": 1176570,
-    "f_sky_kept": 0.1817,
-    "sigma_D": 0.004707,
+    "f_sky_kept": 0.18168131510416666,
+    "n_eff_footprint": 939146.9521634127,
+    "sigma_D_analytic": 0.004490927998588788,
+    "sigma_D_clustering_null": 0.004707,
     "x_integral": 0.3455021055786437,
     "x_boosted": 0.10352442198509892,
     "x_adopted": 0.2245132637818713,
@@ -16,71 +18,58 @@
     "c_hat": 0.22081773922612244,
     "decision": "PASS-fallback-full-vector-GateD",
     "gateD_form": "full-vector",
-    "raw_sensitivity": 2.059433131295253
+    "raw_sensitivity": 2.059433131295253,
+    "verdict": "PASS (full-vector Gate-D)"
   },
   "gate_b_fitness": {
-    "ecliptic": {
-      "z": 0.09970781379281478,
-      "pass": true
-    },
-    "equatorial_cap": {
-      "z": 1.0405572549564546,
-      "pass": true
-    },
-    "galactic": {
-      "z": 1.6816148059692653,
-      "pass": true
-    },
+    "ecliptic": 0.1,
+    "equatorial_cap": 1.04,
+    "galactic": 1.68,
     "verdict": "PASS"
   },
   "gate_c_injrec": {
     "vector_pass": true,
-    "worst_vector_z": 2.95017172720484,
-    "signal_safe_templated_minus_plain": 7.153944231978661e-06,
-    "worst_bias_amp_ge_Dkin": 0.6954384383338961,
-    "worst_apex_amp_ge_Dkin": 10.372215596921665,
+    "worst_vector_z": 2.5596817521971276,
+    "signal_safe_templated_minus_plain": 3.647334331743059e-06,
+    "worst_bias_amp_ge_Dkin": 1.0,
+    "worst_apex_amp_ge_Dkin": 12.156084383784977,
     "D7_PASS_mechanical": false,
-    "characterization_CMBdir": {
-      "note": "recovery vs amplitude (supplementary, NOT verdict)",
-      "1xDkin_SN0.62": {
-        "bias": 0.408,
-        "apex": 1.73
-      },
-      "2xDkin_SN1.23": {
-        "bias": 0.053,
-        "apex": 0.61
-      },
-      "3xDkin_SN1.85": {
-        "bias": 0.022,
-        "apex": 1.31
-      },
-      "excess_3.65xDkin_SN2.25": {
-        "bias": 0.021,
-        "apex": 3.27
-      },
-      "4xDkin_SN2.47": {
-        "bias": 0.004,
-        "apex": 0.51
-      },
-      "5xDkin_SN3.09": {
-        "bias": 0.005,
-        "apex": 0.58
-      }
-    },
-    "interpretation": "VECTOR gate + signal-safety PASS; magnitude/apex FAIL only at S/N<~1.5 (sub-signal Rician floor, A1-documented, because sigma_D>D_kin_DESI); CLEAN recovery at the science amplitude E~0.0106 (3.65x D_kin, bias 2%, apex 3deg). Mechanical D7 fails; the failure is a low-power artifact, NOT a systematic/estimator defect."
+    "disposition": "UNCLASSIFIED-by-low-power; arc HELD pending USER ruling on the APEX sub-gate scope (per adversarial review).",
+    "mechanism": "magnitude/apex failure is QUANTITATIVELY the shot-noise Rician floor (sigma_D>D_kin_DESI -> S/N~0.62 at D_kin); reproduced by pure-shot-noise control + closed-form analytic Rician (review). VECTOR unbiased + corrections signal-safe. NOT a systematic/defect.",
+    "precedent": "NVSS R2 hit the identical sigma_D>D_kin regime and applied vector+(tolerant) practice, not mechanical d7_passes (review/desi_gate_c_review_prosecution.md).",
+    "open_call": "APEX: DESI fails apex (worst 12.2deg post-n_eff-fix; 5.08deg at on-grid 3xD_kin) -- the one extension beyond R2 (which PASSED apex 3.06deg). Hold apex inviolable -> DISQUALIFY; accept as low-local-S/N artifact -> ELIGIBLE-TO-PROCEED. USER's gate-scope call."
   },
   "gate_d_leakage": {
     "L": 0.0011925914874407679,
-    "L_over_sigmaD": 0.2562503065226993,
+    "L_over_sigmaD": 0.256,
     "primary_pass": true,
-    "L_over_0p1Dkin": 4.103182928138797,
+    "L_over_0p1Dkin": 4.1,
     "secondary_pass": false,
     "verdict": "PRIMARY PASS, SECONDARY FAIL (L>=0.1 D_kin) -> carried-leakage M2 treatment + review (NOT auto-disqualification)"
   },
-  "FORK": "GATE (c) mechanical D7 fail (magnitude/apex at amp>=D_kin) -- but a low-power (sigma_D>D_kin) noise-floor artifact, not a systematic. Decides arc closure. ROUTED TO USER + adversarial review.",
+  "adversarial_review": {
+    "reviewer_A_prosecution": {
+      "verdict": "ELIGIBLE-TO-PROCEED (pending user apex ruling)",
+      "confidence": "HIGH",
+      "systematic_or_bug": "none found (excluded 4 ways)",
+      "file": "review/desi_gate_c_review_prosecution.md"
+    },
+    "reviewer_B_audit": {
+      "verdict": "ESTIMATOR-VALIDATED-FOR-D3",
+      "confidence": "HIGH",
+      "shot_noise_fully_explains": true,
+      "blinding_leak": "none",
+      "estimator_byte_identical": true,
+      "tests": "29/29",
+      "file": "review/desi_gate_c_review_audit.md"
+    },
+    "convergence": "both HIGH-confidence: no systematic/defect/leak; magnitude/apex = pure shot-noise floor; estimator validated; the sole open call is APEX sub-gate scope (user)."
+  },
+  "review_fix_applied": "n_eff now footprint-only (939,147 vs 1,076,052) -- injrec nbar was ~6% optimistic; fix LOWERS S/N -> reinforces the noise-floor conclusion; gate outcome unchanged (D7 fail, vector pass, signal-safe).",
   "blind_preserved": {
     "DESI_dipole_computed": false,
     "GateD_computed": false,
-    "joint_T_A11_computed": false
+    "joint_T_A11_computed": false,
+    "RACS_blind": true
   }
 }

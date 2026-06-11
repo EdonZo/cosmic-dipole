@@ -182,7 +182,9 @@ def build_desi_geometry(nside: int = NSIDE, force: bool = False) -> DesiGeometry
     pl, pb = hp.pix2ang(nside, ipix, lonlat=True)
     pdec = SkyCoord(pl * u.deg, pb * u.deg, frame="galactic").icrs.dec.deg
 
-    w = d["w"]
+    # effective N for shot noise over the FOOTPRINT sources only (kept pixels), not the full
+    # pre-footprint sample (review fix: the all-source n_eff made the injrec nbar ~6% optimistic).
+    w = d["w"][keep[dpix]]
     n_eff = float(w.sum() ** 2 / np.sum(w ** 2))
     return DesiGeometry(
         geom=geom, keep=keep, completeness=comp,
