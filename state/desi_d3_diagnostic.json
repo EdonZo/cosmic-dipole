@@ -1,0 +1,152 @@
+{
+  "weight_stats": {
+    "WEIGHT_median": 0.9321236637224799,
+    "WEIGHT_mean": 0.9926148555267151,
+    "WEIGHT_SYS_median": 0.9742369474563745,
+    "WEIGHT_SYS_mean": 0.9771451861640965,
+    "WEIGHT_SYS_min": 0.6243856889125945,
+    "WEIGHT_SYS_max": 1.5944592718524744,
+    "WEIGHT_COMP_median": 1.0,
+    "WEIGHT_COMP_mean": 1.1152638602038127
+  },
+  "dipole_matrix": {
+    "raw_plain": {
+      "amp": 0.010112587248245352,
+      "apex_lb": [
+        213.77045722260354,
+        6.009689469691892
+      ],
+      "ang_to_Elock_deg": 16.94968842954152,
+      "ang_to_CMB_deg": 59.89843679036958
+    },
+    "raw_templated": {
+      "amp": 0.010526341954984628,
+      "apex_lb": [
+        216.95253285008556,
+        4.639769821674548
+      ],
+      "ang_to_Elock_deg": 16.3963362696692,
+      "ang_to_CMB_deg": 59.17703498961543
+    },
+    "WEIGHTfull_plain": {
+      "amp": 0.0036548141029361667,
+      "apex_lb": [
+        289.6884171113196,
+        -30.100567184655844
+      ],
+      "ang_to_Elock_deg": 79.5418149959326,
+      "ang_to_CMB_deg": 81.66104329221739
+    },
+    "WEIGHTfull_templated_HEADLINE": {
+      "amp": 0.0036818661460613694,
+      "apex_lb": [
+        289.0520947401483,
+        -30.295647025971476
+      ],
+      "ang_to_Elock_deg": 79.16098727742735,
+      "ang_to_CMB_deg": 81.68940203183412
+    },
+    "WEIGHT_SYS_only_plain": {
+      "amp": 0.01587942424614949,
+      "apex_lb": [
+        157.6016769956492,
+        14.187045237695557
+      ],
+      "ang_to_Elock_deg": 64.14515210772629,
+      "ang_to_CMB_deg": 89.97775308253084
+    },
+    "WEIGHT_SYS_only_templated": {
+      "amp": 0.015853702436827682,
+      "apex_lb": [
+        158.1358125776782,
+        14.184626173929303
+      ],
+      "ang_to_Elock_deg": 63.644794461614204,
+      "ang_to_CMB_deg": 89.6484175689338
+    },
+    "WEIGHT_COMP_only_plain": {
+      "amp": 0.09273743728743421,
+      "apex_lb": [
+        124.70186372929535,
+        3.2721671317747933
+      ],
+      "ang_to_Elock_deg": 98.38370065194542,
+      "ang_to_CMB_deg": 117.48611634400656
+    },
+    "WEIGHT_COMP_only_templated": {
+      "amp": 0.09164361753271955,
+      "apex_lb": [
+        125.10666597870988,
+        3.0681600886777147
+      ],
+      "ang_to_Elock_deg": 98.07303776921141,
+      "ang_to_CMB_deg": 117.46527481091601
+    }
+  },
+  "poisson_ml_convergence": {
+    "quad_plain": {
+      "amp": 0.0036548141029361667,
+      "apex_lb": [
+        289.6884171113196,
+        -30.100567184655844
+      ],
+      "ang_to_Elock_deg": 79.5418149959326,
+      "ang_to_CMB_deg": 81.66104329221739
+    },
+    "quad_templated_HEADLINE": {
+      "amp": 0.0036818661460613694,
+      "apex_lb": [
+        289.0520947401483,
+        -30.295647025971476
+      ],
+      "ang_to_Elock_deg": 79.16098727742735,
+      "ang_to_CMB_deg": 81.68940203183412
+    },
+    "ML_plain_LBFGS": {
+      "amp": 0.001929131305975054,
+      "apex_lb": [
+        289.88582319442344,
+        -32.11434795502451
+      ],
+      "ang_to_Elock_deg": 80.68425183720065,
+      "ang_to_CMB_deg": 83.63647607069585
+    },
+    "ML_plain_NelderMead": {
+      "amp": 0.001665953224357902,
+      "apex_lb": [
+        283.8652729052538,
+        -33.459992602711296
+      ],
+      "ang_to_Elock_deg": 77.0849453445734,
+      "ang_to_CMB_deg": 83.61862266543602
+    },
+    "ML_templated_NelderMead": {
+      "amp": 0.0009871306186149081,
+      "apex_lb": [
+        206.48385793130333,
+        -17.221163344228827
+      ],
+      "ang_to_Elock_deg": 40.573334934400464,
+      "ang_to_CMB_deg": 83.08008603869592
+    },
+    "apex_quad_vs_ML_plain_lbfgs": 2.0208597853203845,
+    "apex_quadT_vs_MLT_nm": 75.16562025394558
+  },
+  "weight_sys_removal": {
+    "raw_templated_proj_on_Elock": 0.010098256961047289,
+    "weighted_templated_proj_on_Elock": 0.0006923753372206355,
+    "removed_vec": [
+      -0.009422118920267062,
+      -0.00330230047235069,
+      0.0027088457067956893
+    ],
+    "removed_amp": 0.010345016115046297,
+    "removed_proj_on_Elock": 0.009405881623826651,
+    "removed_apex_lb": [
+      199.31473942561422,
+      15.179881535126299
+    ],
+    "removed_ang_to_Elock_deg": 24.602402408121453,
+    "note": "WEIGHT (incl WEIGHT_SYS imaging) removes a dipole of this amplitude/direction; if it aligns with E_lock the imaging weights are EATING the candidate signal."
+  }
+}

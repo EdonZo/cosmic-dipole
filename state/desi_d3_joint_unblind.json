@@ -1,0 +1,303 @@
+{
+  "session": "D3 -- THE JOINT UNBLINDING (terminal)",
+  "frozen_config": {
+    "A11": "0d7db6a7",
+    "A12": "bf1c0c10",
+    "D2_build_gates": "a95dfc80",
+    "locked_PRELIM": "f3ad0dc8",
+    "w_response": [
+      0.35,
+      1.0,
+      0.05
+    ],
+    "sigma_S_primary": 0.001,
+    "f_od_nvss": 1.69,
+    "rho_central": 0.1,
+    "GateD_form": "full-vector",
+    "c_WISE_hat": 0.22081773922612244,
+    "L_DESI": 0.0011925914874407679,
+    "L_DESI_lb": [
+      133.6392665257825,
+      36.91051511601457
+    ],
+    "D_kin_DESI": 0.0029065033373535873,
+    "master_seed": 230301
+  },
+  "step0_locked_anchors": {
+    "IR_sigma_raw_1e4cov": 5.264784776731204,
+    "IR_sigma_carried_1e4cov": 4.677655177787589,
+    "NVSS_sigma": 2.235221447320053,
+    "joint2_raw_sigmaS0": 6.026279856589697,
+    "joint2_carried": 5.172850437686056,
+    "e_lock_amp_recomputed": 0.010570300076160067,
+    "e_lock_amp_frozen": 0.010570300076160067,
+    "e_lock_bitmatch_absdiff": 0.0,
+    "e_lock_apex_lb": [
+      224.75019056101777,
+      19.164941979431873
+    ],
+    "y_ir_carried": [
+      -0.0068991288765401755,
+      -0.007032671815469914,
+      0.0033491963015937097
+    ],
+    "y_nvss": [
+      -0.00834123452202985,
+      -0.00657885307613967,
+      0.004983784038361883
+    ]
+  },
+  "step1_DESI_dipole": {
+    "BLIND_SPEND": true,
+    "n_pix": 8930,
+    "n_sources": 1015248,
+    "n_eff": 939146.9521634127,
+    "estimator": "templated A6/A7 (EBV,PSFDEPTH_W1,STARDENS,PSFDEPTH_R,GALDEPTH_G)",
+    "D_DESI_vec": [
+      0.0010377293439711892,
+      -0.0030049066197547873,
+      -0.0018573616591089045
+    ],
+    "D_DESI_amp": 0.0036818661460613694,
+    "D_DESI_apex_lb": [
+      289.0520947401483,
+      -30.295647025971476
+    ],
+    "D_DESI_vec_weights_off": [
+      -0.008384389576295873,
+      -0.006307207092105477,
+      0.0008514840476867851
+    ],
+    "D_kin_DESI": 0.0029065033373535873,
+    "L_DESI_vec": [
+      -0.0006580706313141692,
+      0.0006900946051841826,
+      0.000716231063284497
+    ],
+    "y_DESI_excess_vec": [
+      0.0018973857229769631,
+      -0.001770255098935854,
+      -0.004742112306536269
+    ],
+    "y_DESI_excess_amp": 0.00540569189141112,
+    "y_DESI_excess_apex_lb": [
+      316.9852361171326,
+      -61.31170884346446
+    ],
+    "sigma_D_clustering_null": 0.004707226713996997,
+    "sqrt_eigs_C_DESI": [
+      0.001543391421464997,
+      0.0019257681372128203,
+      0.004008409078276703
+    ],
+    "excess_over_sigmaD": 1.1483814610707463,
+    "D_kin_DESI_amp_ratio": 1.266768249925273
+  },
+  "step2_joint_T_A11": {
+    "headline": {
+      "label": "carried-central",
+      "T_A11": 0.005435063806973396,
+      "Ehat": [
+        -0.004308343463606394,
+        -0.0030629208904384476,
+        0.0012635706566662393
+      ],
+      "apex_lb": [
+        215.410076906781,
+        13.443416709298603
+      ],
+      "sigma_genchi": 2.6957384167402574,
+      "sigma_pot": 2.684251565177854,
+      "lower_edge_sigma": 2.684251565177854,
+      "genchi_KS_p": 0.41538042565668437,
+      "pot_KS_p": 0.7039134730356578,
+      "genchi_pass": true,
+      "pot_pass": true,
+      "n_mocks": 10000,
+      "T_null_max": 0.007490404882365116,
+      "lam_A": [
+        1.031833718275029e-06,
+        1.97704555220868e-06,
+        2.882608162658123e-06
+      ]
+    },
+    "escalated_1e6": null
+  },
+  "step3_gateD": {
+    "form": "full-vector",
+    "c_WISE_hat": 0.22081773922612244,
+    "DESI_sector_sigma": 0.7113214401599972,
+    "sig_bar_2.5_pass": false,
+    "mahalanobis_chi2_3": 47.91212723904478,
+    "mahalanobis_p": 2.223170828536072e-10,
+    "consistency_p_ge_0.05": false,
+    "GateD_PASS": false,
+    "refuted_p_lt_0.0027": true,
+    "E_lock_vec": [
+      -0.007090798905596995,
+      -0.007029235206124827,
+      0.003470110516601634
+    ],
+    "d_resid_vec": [
+      0.008988184628573958,
+      0.005258980107188973,
+      -0.008212222823137903
+    ]
+  },
+  "step4_D1_poisson_ml": {
+    "recipe": "frozen finalize plain-model D1 (L-BFGS + analytic jac); tol=max(0.15*amp,sigma_mc), apex<=10",
+    "quad_amp_raw": 0.0036548141029361667,
+    "quad_vec": [
+      0.0010652763462005671,
+      -0.002977097705221157,
+      -0.0018329598159298492
+    ],
+    "poisson_ml_vec": [
+      0.000555893580711446,
+      -0.0015365317637202162,
+      -0.0010253344426459292
+    ],
+    "poisson_ml_amp": 0.0019290563115869348,
+    "vec_diff": 0.001728282319866123,
+    "tol": 0.0044909279985887885,
+    "sigma_mc": 0.0044909279985887885,
+    "apex_sep_deg": 2.015086741197117,
+    "AGREE": true,
+    "templated_LBFGS_apex_sep_deg": 8.533240616517725,
+    "nelder_mead_artifact_note": "the 77deg apex split first seen was scipy NM in 9-D (scipy-nelder-mead-high-dim-unreliable); L-BFGS plain=2.0deg / templated=8.5deg, both within the 10deg tol",
+    "quad_eq_headline_D_DESI_templated": 7.464332506953102e-15
+  },
+  "step5_robustness": {
+    "sigma_S=2e-3": {
+      "T_A11": 0.005211829362052645,
+      "lower_edge_sigma": 2.463831960159575,
+      "sigma_genchi": 2.463831960159575,
+      "sigma_pot": 2.5167464560631734
+    },
+    "f_temp=1.69": {
+      "T_A11": 0.007054655359528752,
+      "lower_edge_sigma": 3.389636334173983,
+      "sigma_genchi": 3.5234707299914416,
+      "sigma_pot": 3.389636334173983
+    },
+    "rho->0_deoverlap": {
+      "T_A11": 0.00533985966066936,
+      "lower_edge_sigma": 2.7676869313190746,
+      "sigma_genchi": 2.7676869313190746,
+      "sigma_pot": 2.8906040086456697
+    },
+    "rho=0.2": {
+      "T_A11": 0.005532194876401197,
+      "lower_edge_sigma": 2.6347979979072234,
+      "sigma_genchi": 2.6347979979072234,
+      "sigma_pot": 2.6788227998326155
+    },
+    "x=0.4": {
+      "T_A11": 0.005350956328070887,
+      "lower_edge_sigma": 2.5386043872412305,
+      "sigma_genchi": 2.6378527078060516,
+      "sigma_pot": 2.5386043872412305
+    },
+    "x=0.65": {
+      "T_A11": 0.0052385312582362694,
+      "lower_edge_sigma": 2.5362400333490176,
+      "sigma_genchi": 2.5600426524926525,
+      "sigma_pot": 2.5362400333490176
+    },
+    "x=0.9": {
+      "T_A11": 0.005132422189637224,
+      "lower_edge_sigma": 2.4861221122752193,
+      "sigma_genchi": 2.4861221122752193,
+      "sigma_pot": 2.5216770234699206
+    },
+    "weights-off": {
+      "T_A11": 0.00980585848943189,
+      "lower_edge_sigma": 4.712690491861951,
+      "sigma_genchi": 5.499728043801386,
+      "sigma_pot": 4.712690491861951
+    },
+    "MINIMUM": {
+      "variation": "sigma_S=2e-3",
+      "lower_edge_sigma": 2.463831960159575
+    }
+  },
+  "step6_tomography_DIAGNOSTIC": {
+    "shells": {
+      "0.8-1.3": {
+        "frac_N": 0.23041714609106365,
+        "D_amp": 0.11151529550945974,
+        "apex_lb": [
+          302.59450626655257,
+          -23.883282295165117
+        ],
+        "excess_amp": 0.1122009174132655
+      },
+      "1.3-1.8": {
+        "frac_N": 0.3253694148058057,
+        "D_amp": 0.07188546337901769,
+        "apex_lb": [
+          126.7353486075799,
+          29.294124640802416
+        ],
+        "excess_amp": 0.07095609407151204
+      },
+      "1.8-2.6": {
+        "frac_N": 0.36670090115045745,
+        "D_amp": 0.015211600746914277,
+        "apex_lb": [
+          127.2236567404974,
+          22.979596584281282
+        ],
+        "excess_amp": 0.01485549558244522
+      },
+      "2.6-3.0": {
+        "frac_N": 0.07751253795267314,
+        "D_amp": 0.08127139874704935,
+        "apex_lb": [
+          317.3697612654308,
+          -46.829388117011575
+        ],
+        "excess_amp": 0.08327632849959064
+      }
+    },
+    "common_E_vec": [
+      0.0013799134740755795,
+      -0.001042245816353874,
+      -0.004260462596368711
+    ],
+    "common_E_amp": 0.00459804078632403,
+    "chi2": 364.4593915788127,
+    "dof": 9,
+    "p_value": 5.1706702111595994e-73,
+    "note": "FROZEN DIAGNOSTIC ONLY -- excluded from the robustness floor (A11 dec.9 / confirm-3)"
+  },
+  "step7_VERDICT": {
+    "VERDICT": "NOT-CONFIRMED / SYSTEMATIC-FAVORED",
+    "reasons": [
+      "DESI Mahalanobis vs E_lock chi2_3=47.91 p=0.0000 < 0.0027 (>=3sigma inconsistent)"
+    ],
+    "T_A11": 0.005435063806973396,
+    "sigma_genchi": 2.6957384167402574,
+    "sigma_pot": 2.684251565177854,
+    "sigma_lower_edge": 2.684251565177854,
+    "escalated_1e6": false,
+    "GateD_PASS": false,
+    "robustness_min_sigma": 2.463831960159575,
+    "robustness_min_at": "sigma_S=2e-3",
+    "refuted": true,
+    "tomography_p": 5.1706702111595994e-73,
+    "no_detection_headline": "joint T_A11 = 2.68sigma lower-edge -- NO detection; collapsed from the locked 2-arm IR+NVSS 5.17sigma; the clean redshift-resolved arm pulls the common excess DOWN, not up.",
+    "mandatory_disclosure": "Two of three arms (IR, NVSS) were pre-seen; everything was frozen before DESI acquisition; arXiv:2606.00551 was pre-seen at the field level.",
+    "mandatory_caveats": [
+      "(1) WEIGHTING-CONSISTENCY (resolved by independent audit): the apparent weights-off 'confirmation' (raw DESI 0.0105@(214,6), 16deg from e_lock) is a DOUBLE-CORRECTION artifact -- it pairs RAW data with WEIGHTED randoms (the randoms carry WEIGHT; ran_w median 0.938 max 7.09). With data+randoms weighting CONSISTENT, the DESI dipole is 75-79deg from e_lock for EVERY weight subset (full WEIGHT / SYS / COMP). The headline weighted estimator is the methodologically sound one; the refutation is robust.",
+      "(2) D1 cross-estimator: the first-recorded 77deg quad-vs-ML split was a scipy-nelder-mead-high-dim-unreliable (9-D) artifact; the frozen finalize plain-model D1 (L-BFGS) AGREES at 2.0deg (templated L-BFGS 8.5deg), within the 10deg tol. D1 = AGREE.",
+      "(3) DESI is a low-power arm (sigma_D=0.0047 > D_kin=0.0029); its standalone dipole is shot-noise-limited (DESI-sector sigma 0.71). The refutation is a VECTOR-consistency statement (y_DESI inconsistent with e_lock), not a standalone-amplitude claim.",
+      "(4) Carried-leakage M2 implemented as directional subtraction (IR-arm treatment, A11 sec.1) with no covariance inflation -- differs from desi_power_calc.py desi_cov (+L^2/3 I3); audit-verified the refutation fires under subtraction, inflation, OR both.",
+      "(5) Verdict-table precedence: both the refutation branch (Mahalanobis p<0.0027) and PRELIM (robustness var <4sigma) fire; NOT-CONFIRMED (the specific >=3sigma refutation) is given precedence over generic PRELIM. This precedence was under-specified in the frozen A11 sec.3 table -- flagged, not silently resolved.",
+      "(6) Tomographic 4-shell chi2_9 p~0 is a FROZEN DIAGNOSTIC excluded from the floor; per-shell amps 0.01-0.11 are thin-shell shot+systematic blow-up (per-shell C=C_DESI/frac understates clustering variance) -- NOT interpretable as cosmic dipoles."
+    ],
+    "independent_audit": "review by an independent adversarial auditor (fresh context): GLS byte-faithful; e_lock bit-matches; numbers reproduce; plain-vs-templated cov diff 0.12%; refutation robust to M2 reading + every consistent weight subset. Recommended the DISPOSITION (clean record vs second dedicated review) be a user ruling per the gate-c precedent.",
+    "disposition_note": "MECHANICAL verdict = NOT-CONFIRMED / SYSTEMATIC-FAVORED (the frozen beta table return). The science is sound (refutation robust). Per the audit + the RACS/gate-c routing precedent, the final disposition (record this as terminal vs commission a second independent review before any external use) is flagged for the user. No paper written; local commit only."
+  },
+  "runtime_s": 0.9121890068054199
+}
