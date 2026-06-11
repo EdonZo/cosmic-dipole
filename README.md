@@ -1,56 +1,157 @@
 # cosmic-dipole
 
-A pre-registered, Monte-Carlo-calibrated, multi-survey, cross-wavelength test of the cosmic matter dipole — the Ellis-Baldwin test of the Cosmological Principle — using the disciplined methodology developed in prior cosmology work.
+**A pre-registered, blind, Monte-Carlo–calibrated, cross-wavelength test of the cosmic matter
+dipole** — the Ellis & Baldwin (1984) test of the Cosmological Principle — across CatWISE2020
+(mid-IR), Quaia (IR), and NVSS + RACS-low (radio).
 
-## Status
+> **Headline verdict: PRELIM.** This work neither claims a detection of a Cosmological-Principle
+> violation nor a null. It reports what a disciplined, pre-registered, blind re-analysis can and
+> cannot establish with current data — and, just as importantly, where the systematic hides.
 
-Scaffolded. No findings yet. Session 1 runs Phase 0 (literature lock) and then proposes the frozen pre-registration (estimator constants, scale, masks, verdict table) for sign-off before any real-data dipole is computed.
+Companion working paper: [`paper/draft.md`](paper/draft.md) (v0.2, preliminary).
+Release: **v0.2-prelim**.
 
-## The question
+---
 
-Standard cosmology treats the CMB dipole as purely kinematic — our ~370 km/s motion toward (l,b) ≈ (264°, 48°). Ellis & Baldwin (1984) then predict a MATCHING dipole in the number counts of distant sources:
+## The result in one honest paragraph
 
+On **CatWISE2020** mid-IR quasars we recover a count dipole `D = 0.0169`, an excess over the
+kinematic expectation `D_kin` of about **1.78 × D_kin**, significant at **~5.3σ (raw) /
+~4.7σ (leakage-carried)** — the lower edge of a goodness-of-fit–validated generalized-χ tail,
+corroborated by 10⁶ direct mocks. Because the lower edge sits **below 5σ**, and because the
+single-survey IR arm's dominant systematics (ecliptic scan-depth, galactic extinction) are
+**ℓ=1-degenerate** with the signal — any template cleaning strong enough to remove them also
+removes a real dipole — the IR arm is held **UNCLASSIFIED-by-unfitness**. The **Quaia** arm,
+the field's strongest contrary IR dataset, **fails its fitness gate** against the published
+selection function and was **never unblinded**. A cross-wavelength check against **NVSS** radio
+finds the apexes **consistent (8.0°, tolerance 15°)** but **underpowered** (radio apex error
+20.5° exceeds the tolerance), so the shared-systematic hypothesis is **neither rejected nor
+confirmed**; a frame-independent shared *local-structure* dipole is, additionally, structurally
+outside the reach of the cross-wavelength logic. A pre-registered attempt to upgrade to a
+**≥5σ three-arm joint statistic** using **RACS-low DR1** was **terminated before unblinding**:
+RACS failed its declination-frame fitness gate and carries a declination leakage of 1.69 × `D_kin`,
+98% co-linear with the NVSS axis — it cannot serve as independent radio confirmation. **The
+result stands at PRELIM.** Redshift-resolved tracers (DESI quasars) are identified as the clean
+discriminator; that arm is **pre-registered and in progress** (see below).
+
+**Mandatory disclosure (carried from the frozen pre-registration):** two of the three arms
+(CatWISE-IR, NVSS) were pre-seen; the combined statistic was frozen *before* the third arm was
+acquired.
+
+---
+
+## What makes this different: discipline frozen *before* the data
+
+The 20-year Ellis–Baldwin dispute does not hinge on the dipole estimator — groups agree on the
+measured amplitude `D`. It hinges on two nuisance numbers (the count slope `x` and spectral
+index `α`, which set `D_kin`) and on the treatment of selection systematics. So this project
+freezes all of that *before* looking at any excess:
+
+- **Pre-registered verdict table** with a mechanical CP-TENSION / KINEMATIC-CONSISTENT /
+  SYSTEMATIC-DOMINATED / **UNCLASSIFIED** classification, frozen before any dipole was computed.
+- **Headline statistic = the Monte-Carlo tail of the EXCESS over `D_kin`**, not the raw dipole.
+- **`x` and `α` measured per survey** at the true flux/magnitude limit with incompleteness
+  correction — never a borrowed literature default.
+- **Fitness pre-check** (density-vs-ecliptic and density-vs-galactic-latitude) gates every arm
+  *before* classification; failing it → UNCLASSIFIED-by-unfitness.
+- **Injection-recovery** on isotropic mocks validates every correction is signal-safe.
+- **Cross-survey + cross-wavelength** required before any verdict above PRELIM.
+- **Independent adversarial review + an empirical state audit** before publication.
+- **Additive-only, byte-identical estimator core** across the whole multi-session arc — every
+  amendment is a cite-forward pre-registration, never a mutation of a past prediction.
+
+The full frozen ruleset lives in [`CLAUDE.md`](CLAUDE.md).
+
+---
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `cosmic_dipole/` | The frozen estimator + pipeline (quadratic count-dipole estimator, Poisson-ML cross-estimator, generalized-χ tail, fitness gates, clustering-aware nulls, template deprojection). The estimator core is byte-identical across the arc. |
+| `scripts/` | Per-session `*_run.py` / `*_recover.py` (kill-and-recover) and `render_*.py` figure generators. |
+| `tests/` | 29 tests (estimator, tail, amendments, fitness). |
+| `state/` | Committed result JSONs (provenance for every quoted number). Binary mocks, null logs, and figures are gitignored — regenerable from seed. |
+| `data/<survey>/` | `VERSION` + `MANIFEST.yaml` (release id, download URL, SHA256). The catalogs themselves are gitignored — pinned, not redistributed. |
+| `paper/` | `draft.md` (v0.2 working paper) + `A10_closeout_note.md`. |
+| `review/` | The full adversarial-review + state-audit trail (see below). |
+| `state/A11_PREREGISTRATION_FROZEN.md` | The frozen pre-registration of the **DESI-QSO arm** (see "What's next"). |
+
+---
+
+## Reproduce it
+
+The committed tests and figures need **no proprietary catalogs** — they run on committed mock
+and result JSONs.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e .
+
+pytest                                    # -> 29 passed
+
+python scripts/render_significance_vs_x.py   # Figure 1  (significance vs the count slope x)
+python scripts/render_apex_map.py            # Figure 2  (IR + radio apexes vs CMB)
+python scripts/render_leakage_budget.py      # Figure 3  (declination ell=1 leakage budget)
+python scripts/render_null_tail.py           # Figure 4  (null tail + observed excess)
+# figures are written to state/figures/ (gitignored)
 ```
-D_kin = [2 + x(1 + alpha)] * beta,   beta = v/c
-```
 
-where `x = dlogN/dlogS` is the integral count slope at the flux/mag limit and `alpha` is the source spectral index. Secrest et al. 2021 (arXiv:2009.14826) measured a CatWISE2020 AGN count dipole roughly TWICE this prediction, rejecting the kinematic-only hypothesis at ~5σ. Dam, Lewis & Brewer 2023 (arXiv:2212.07733) argued the tension is sensitive to nuisance treatment. The literature has not converged.
+To reproduce the *data* arms, acquire each catalog from the URL + SHA256 pinned in
+`data/<survey>/MANIFEST.yaml` and place it under `data/<survey>/`.
 
-**Pre-registered question:** is the EXCESS over the kinematic prediction (a) significant, (b) consistent in direction and amplitude across independent surveys, and (c) robust to every selection systematic — i.e. a real breach of statistical isotropy — or is it a catalog systematic?
+---
 
-## Data products (pinned in `data/<name>/MANIFEST.yaml` with SHA256 + URL)
+## The audit trail
 
-1. **CatWISE2020 AGN** (Secrest-2021 selection) — PRIMARY, for comparability.
-2. **Quaia** (Gaia × unWISE quasars, published selection function + redshifts) — independent IR product.
-3. **NVSS and/or RACS** radio sources — independent WAVELENGTH and instrument; the strongest cross-check against a shared optical/IR systematic.
+Every external-facing claim passed independent adversarial review and an empirical state audit
+(re-derivation of every quoted number from on-disk artifacts), per `CLAUDE.md` §3.9–§3.10:
 
-A real cosmic dipole agrees in direction across all three; a selection systematic will not.
+- [`review/adversarial_review_A8.md`](review/adversarial_review_A8.md) — IR declination/leakage budget.
+- [`review/adversarial_review_joint.md`](review/adversarial_review_joint.md) — joint cross-check (drove the language downgrade; PRELIM unchanged).
+- [`review/racs_disqualification_review.md`](review/racs_disqualification_review.md) — independent RACS disqualification.
+- [`review/state_audit.md`](review/state_audit.md) — v0.1 state audit.
+- [`review/state_audit_v02.md`](review/state_audit_v02.md) — v0.2 state audit.
+- [`review/fable5_june_9.md`](review/fable5_june_9.md) — independent full-arc verification.
+- [`review/draft_review_v01.md`](review/draft_review_v01.md) — v0.1→v0.2 draft review (13-item fix list, all closed).
 
-## How to run a session here
+---
 
-1. Open Claude Code in this directory. The `.claude/cosmic-dipole-boot.sh` SessionStart hook pre-flights Brain context.
-2. Acknowledge the protocol when prompted.
-3. Per CLAUDE.md, every session is exactly one mode: `EXPLORE` / `ANALYZE` / `VALIDATE` / `PUBLISH`. Don't mix.
+## What's next: the DESI arc (pre-registered, in progress)
 
-## Where things live
+The arc established that the radio surveys examined here (NVSS, RACS-low DR1) cannot deliver an
+independent dipole confirmation, and that the one alternative the cross-wavelength logic cannot
+reject is a **shared local-structure dipole**. Redshift-resolved spectroscopic quasars kill that
+by construction. The DESI-QSO joint-statistic amendment is **already frozen**:
 
-- `CLAUDE.md` — structural rules + caps + canonical memory chain.
-- `GOALS.md` — running statement of where we're trying to go.
-- `subagents/` — advisory scratch outputs informing scope. Not primary research artifacts.
-- `data/` — pinned catalogs (gitignored except VERSION/MANIFEST files).
-- `scripts/`, `cosmic_dipole/`, `tests/`, `state/`, `paper/` — to be created by Session 1+.
+> [`state/A11_PREREGISTRATION_FROZEN.md`](state/A11_PREREGISTRATION_FROZEN.md)
 
-## Methodology lineage
+This file is committed to the public repository **before any DESI data has been acquired and
+before any DESI dipole has been computed.** That is deliberate: **the public git timestamp on
+this commit is the pre-registration proof.** The verdict table, the robustness floor, the
+gates, and every pinned constant are fixed here in advance; the next session acquires DESI DR1
+"unblinded-last" and builds strictly under these frozen gates. No DESI dipole exists in this
+repository.
 
-The discipline embedded in `CLAUDE.md` is the operational pattern set developed across prior cosmology arcs in this workflow. Key conventions enforced from the start:
+---
 
-- Pre-registration with a mechanical verdict table including an UNCLASSIFIED escape hatch, frozen before unblinding.
-- The headline statistic is the Monte-Carlo tail of the EXCESS over D_kin, not the raw dipole amplitude.
-- `x` and `alpha` measured per survey at the actual flux/mag limit with incompleteness correction.
-- Cross-survey cross-check on ≥2 independent surveys, with ≥1 independent wavelength (radio), before any verdict above PRELIM.
-- Density-vs-ecliptic and density-vs-galactic-latitude fitness pre-check on each survey before classification.
-- Injection-recovery on isotropic mocks (verify unbiased amplitude + apex recovery; state detectable excess at N sigma).
-- Mid-arc adversarial review between unblinding and writeup, not only end-of-arc.
-- State audit (independent empirical re-derivation of every quoted number, including a declared-constant-is-actually-invoked check) before any external publication.
+## Status & honesty notes
 
-The intent is to produce either a clean confirmation of the excess under stricter methodology (a CP-tension result) or a null that locates the systematic and shows the historical claim was sensitive to nuisance treatment (a methodology result). Both serve the field.
+- Verdict is **PRELIM** throughout — "consistent with", never "confirms"; no combined σ is
+  claimed.
+- This is a **working paper and research code release**, not a peer-reviewed publication.
+- The arc ran multi-session, every gate honored, **retraction-free**; the RACS third arm was
+  killed by its own fitness gate *before* it could spend the blind — the discipline doing its
+  job.
+
+## License & citation
+
+- **Code** is released under the [MIT License](LICENSE).
+- To **cite this work**, see [`CITATION.cff`](CITATION.cff).
+
+## Lineage
+
+The methodology embedded in `CLAUDE.md` — pre-registration with a mechanical verdict table and
+an UNCLASSIFIED escape hatch, injection-recovery, cross-product/cross-wavelength
+systematic-rejection, mid-arc adversarial review, and state audit — is the operational pattern
+set developed across prior cosmology arcs in this workflow.

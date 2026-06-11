@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "cosmic-dipole: a pre-registered, blind, cross-wavelength test of the cosmic matter dipole"
+abstract: >-
+  A pre-registered, blind, Monte-Carlo-calibrated, cross-wavelength test of the
+  Ellis-Baldwin cosmic matter dipole (a test of the Cosmological Principle) across
+  CatWISE2020 (mid-IR), Quaia (IR), and NVSS + RACS-low (radio). The verdict table,
+  estimator constants, masks, and nuisance treatment were frozen before any dipole was
+  computed. On CatWISE the IR count-dipole excess over the kinematic expectation is
+  significant at ~5.3 sigma raw / ~4.7 sigma leakage-carried (lower edge below 5 sigma),
+  but the single-survey IR arm is held UNCLASSIFIED-by-unfitness; the cross-wavelength
+  NVSS check is consistent but underpowered; the RACS-low third arm was disqualified before
+  unblinding. The headline classification is PRELIM. A redshift-resolved DESI-QSO arm is
+  pre-registered for the clean discriminator.
+type: software
+version: "0.2-prelim"
+date-released: "2026-06-10"
+license: MIT
+repository-code: "https://github.com/EdonZo/cosmic-dipole"
+authors:
+  - given-names: Edon
+    family-names: Zogaj
+    alias: EdonZo
+keywords:
+  - cosmology
+  - cosmological principle
+  - matter dipole
+  - Ellis-Baldwin test
+  - CatWISE2020
+  - Quaia
+  - NVSS
+  - RACS
+  - pre-registration
+  - statistical isotropy
+references:
+  - type: article
+    authors:
+      - family-names: Ellis
+        given-names: George F. R.
+      - family-names: Baldwin
+        given-names: John E.
+    title: "On the expected anisotropy of radio source counts"
+    journal: "Monthly Notices of the Royal Astronomical Society"
+    volume: 206
+    year: 1984
+  - type: article
+    authors:
+      - family-names: Secrest
+        given-names: Nathan J.
+      - family-names: von Hausegger
+        given-names: Sebastian
+      - family-names: Rameez
+        given-names: Mohamed
+      - family-names: Mohayaee
+        given-names: Roya
+      - family-names: Sarkar
+        given-names: Subir
+      - family-names: Colin
+        given-names: Jacques
+    title: "A test of the cosmological principle with quasars"
+    year: 2021
+    notes: "arXiv:2009.14826"
