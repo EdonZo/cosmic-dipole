@@ -1,0 +1,532 @@
+{
+  "session": "D3 PROTECTED-WEIGHT RECOMPUTE (post-unblinding diagnostic)",
+  "procedure_freeze": "brain 6d802196",
+  "baseline": "HEAD f3e90e5",
+  "cites": {
+    "c2228a52": "WEIGHT_SYS NOT-signal-safe",
+    "76062485": "D3 terminal",
+    "A11": "0d7db6a7",
+    "A12": "bf1c0c10",
+    "D2": "a95dfc80"
+  },
+  "step0_anchors": {
+    "joint2_raw_sigmaS0": 6.026279856589697,
+    "joint2_carried": 5.172850437686056,
+    "e_lock_amp_recomputed": 0.010570300076160067,
+    "e_lock_amp_frozen": 0.010570300076160067,
+    "e_lock_bitmatch_absdiff": 0.0,
+    "e_lock_apex_lb": [
+      224.75019056101777,
+      19.164941979431873
+    ]
+  },
+  "step1_dipole_matrix": {
+    "n_pix": 8930,
+    "n_sources": 1015248,
+    "arms": {
+      "headline_unprotected_SYSNet": {
+        "name": "headline_unprotected_SYSNet",
+        "D_vec": [
+          0.0010377293439711892,
+          -0.0030049066197547873,
+          -0.0018573616591089045
+        ],
+        "amp": 0.0036818661460613694,
+        "apex_lb": [
+          289.0520947401483,
+          -30.295647025971476
+        ],
+        "amp_over_Dkin": 1.266768249925273,
+        "ang_to_Elock_deg": 79.16098727742734,
+        "ang_to_CMB_deg": 81.68940203183412,
+        "ang_to_headline_deg": 0.0
+      },
+      "PROTECTED_stripL1": {
+        "name": "PROTECTED_stripL1",
+        "D_vec": [
+          0.007681448853256034,
+          -0.01904408348985786,
+          -0.006814677786136237
+        ],
+        "amp": 0.02163611808487659,
+        "apex_lb": [
+          291.966730367697,
+          -18.358862310430737
+        ],
+        "amp_over_Dkin": 7.444036897124841,
+        "ang_to_Elock_deg": 75.89089922252433,
+        "ang_to_CMB_deg": 71.13938287863054,
+        "ang_to_headline_deg": 12.226970664713576
+      },
+      "protected_stripL1_compweighted": {
+        "name": "protected_stripL1_compweighted",
+        "D_vec": [
+          0.007027373658898653,
+          -0.016771182408490994,
+          -0.005695255561181183
+        ],
+        "amp": 0.01905498558980892,
+        "apex_lb": [
+          292.7344053946806,
+          -17.390665465387272
+        ],
+        "amp_over_Dkin": 6.555982697463116,
+        "ang_to_Elock_deg": 76.12645025301259,
+        "ang_to_CMB_deg": 70.47143566151959,
+        "ang_to_headline_deg": 13.334369802856738
+      },
+      "protected_linear": {
+        "name": "protected_linear",
+        "D_vec": [
+          0.00683506970388412,
+          -0.015283834072375166,
+          -0.004973337995488059
+        ],
+        "amp": 0.01746561915954358,
+        "apex_lb": [
+          294.0946279818773,
+          -16.543915529098356
+        ],
+        "amp_over_Dkin": 6.009151592939947,
+        "ang_to_Elock_deg": 76.94273252259444,
+        "ang_to_CMB_deg": 70.12894951925523,
+        "ang_to_headline_deg": 14.503692890257055
+      },
+      "linear_unprotected_anchor": {
+        "name": "linear_unprotected_anchor",
+        "D_vec": [
+          0.005954785345884428,
+          -0.015236229469374543,
+          -0.004216692392178305
+        ],
+        "amp": 0.016893272379537708,
+        "apex_lb": [
+          291.34708115880403,
+          -14.45430446692832
+        ],
+        "amp_over_Dkin": 5.812232231915919,
+        "ang_to_Elock_deg": 73.65831950856428,
+        "ang_to_CMB_deg": 67.25778271773916,
+        "ang_to_headline_deg": 15.98150124780749
+      },
+      "no_imaging_weight": {
+        "name": "no_imaging_weight",
+        "D_vec": [
+          0.0069267578900028435,
+          -0.015262822519889441,
+          -0.00498848702086861
+        ],
+        "amp": 0.01748767362737924,
+        "apex_lb": [
+          294.41006931894367,
+          -16.574230821368758
+        ],
+        "amp_over_Dkin": 6.01673956559156,
+        "ang_to_Elock_deg": 77.22991164397129,
+        "ang_to_CMB_deg": 70.26501097319783,
+        "ang_to_headline_deg": 14.569163930145992
+      },
+      "raw_weights_off_doublecorr": {
+        "name": "raw_weights_off_doublecorr",
+        "D_vec": [
+          -0.008384389576295873,
+          -0.006307207092105477,
+          0.0008514840476867851
+        ],
+        "amp": 0.010526341954984628,
+        "apex_lb": [
+          216.95253285008556,
+          4.639769821674548
+        ],
+        "amp_over_Dkin": 3.621651425512902,
+        "ang_to_Elock_deg": 16.3963362696692,
+        "ang_to_CMB_deg": 59.17703498961543,
+        "ang_to_headline_deg": 77.072826657611
+      }
+    },
+    "ell1_restored_by_protection_vec": [
+      0.0066437195092848445,
+      -0.01603917687010307,
+      -0.004957316127027332
+    ],
+    "ell1_restored_amp": 0.018054616771667756,
+    "ell1_restored_apex_lb": [
+      292.5002284391546,
+      -15.93658863564356
+    ],
+    "ell1_restored_proj_on_Elock": 0.004581840868432439,
+    "primary_method": "PROTECTED_stripL1 (SYSNet-faithful)",
+    "agreement_primary_vs_linearprotected_deg": 2.7229132226753454,
+    "agreement_stripL1_unw_vs_compweighted_deg": 1.2129270389347842,
+    "anchor_linearunprot_vs_headline_deg": 15.98150124780749
+  },
+  "step2_certification": {
+    "grid": {
+      "null": {
+        "none": {
+          "resid_amp": 0.00029865737325889035,
+          "proj_frac": null,
+          "apex_deg": null
+        },
+        "unprot": {
+          "resid_amp": 0.00016133666652626597,
+          "proj_frac": null,
+          "apex_deg": null
+        },
+        "linprot": {
+          "resid_amp": 0.00029803239482896265,
+          "proj_frac": null,
+          "apex_deg": null
+        },
+        "stripL1": {
+          "resid_amp": 0.0002920076796693225,
+          "proj_frac": null,
+          "apex_deg": null
+        }
+      },
+      "CMB|amp=0.00291": {
+        "none": {
+          "resid_amp": 0.002934164876578208,
+          "proj_frac": 0.8765761512715102,
+          "apex_deg": 14.596402884326098
+        },
+        "unprot": {
+          "resid_amp": 0.002484772039028555,
+          "proj_frac": 0.7147077600569441,
+          "apex_deg": 33.98057802855753
+        },
+        "linprot": {
+          "resid_amp": 0.002936310895922807,
+          "proj_frac": 0.8768192951095468,
+          "apex_deg": 14.568248121285933
+        },
+        "stripL1": {
+          "resid_amp": 0.0029336336041577834,
+          "proj_frac": 0.8757539509811508,
+          "apex_deg": 14.619265634050434
+        }
+      },
+      "CMB|amp=0.01057": {
+        "none": {
+          "resid_amp": 0.010447083208445538,
+          "proj_frac": 0.9982208673345586,
+          "apex_deg": 2.445202253664767
+        },
+        "unprot": {
+          "resid_amp": 0.007952997376368625,
+          "proj_frac": 0.7383671239740093,
+          "apex_deg": 20.78294086571894
+        },
+        "linprot": {
+          "resid_amp": 0.010450377652525015,
+          "proj_frac": 0.9982048654084554,
+          "apex_deg": 2.4296235706788583
+        },
+        "stripL1": {
+          "resid_amp": 0.01043391167553754,
+          "proj_frac": 0.9965102968859976,
+          "apex_deg": 2.544009230442086
+        }
+      },
+      "e_lock|amp=0.00291": {
+        "none": {
+          "resid_amp": 0.002968800160190261,
+          "proj_frac": 1.0358219295643103,
+          "apex_deg": 7.871112324910104
+        },
+        "unprot": {
+          "resid_amp": 0.0021031082250806254,
+          "proj_frac": 0.641165198488972,
+          "apex_deg": 11.944101938531354
+        },
+        "linprot": {
+          "resid_amp": 0.0029669559295195788,
+          "proj_frac": 1.0355745684512565,
+          "apex_deg": 7.852581769963394
+        },
+        "stripL1": {
+          "resid_amp": 0.0029608576368893814,
+          "proj_frac": 1.0338666880815517,
+          "apex_deg": 7.87317170406146
+        }
+      },
+      "e_lock|amp=0.01057": {
+        "none": {
+          "resid_amp": 0.010761907894526773,
+          "proj_frac": 1.0110871499815832,
+          "apex_deg": 2.368283254816701
+        },
+        "unprot": {
+          "resid_amp": 0.007647151402838791,
+          "proj_frac": 0.6887629978925724,
+          "apex_deg": 9.241376587851905
+        },
+        "linprot": {
+          "resid_amp": 0.010768155894642467,
+          "proj_frac": 1.0113414938570218,
+          "apex_deg": 2.3636341158001546
+        },
+        "stripL1": {
+          "resid_amp": 0.010754115880634182,
+          "proj_frac": 1.0105828128159078,
+          "apex_deg": 2.279939653632691
+        }
+      },
+      "off-axis|amp=0.00291": {
+        "none": {
+          "resid_amp": 0.0027136443079701974,
+          "proj_frac": 0.8537917134142536,
+          "apex_deg": 5.069147395358308
+        },
+        "unprot": {
+          "resid_amp": 0.0027484516786867867,
+          "proj_frac": 0.8807246561455853,
+          "apex_deg": 9.136153293663673
+        },
+        "linprot": {
+          "resid_amp": 0.0027163107955880117,
+          "proj_frac": 0.8505381331912157,
+          "apex_deg": 5.159171114856521
+        },
+        "stripL1": {
+          "resid_amp": 0.0027157417406829384,
+          "proj_frac": 0.8525662717285278,
+          "apex_deg": 5.019313022207675
+        }
+      },
+      "off-axis|amp=0.01057": {
+        "none": {
+          "resid_amp": 0.010483320153315287,
+          "proj_frac": 0.995482315934252,
+          "apex_deg": 3.528222809177487
+        },
+        "unprot": {
+          "resid_amp": 0.010653266046529539,
+          "proj_frac": 0.99146991812537,
+          "apex_deg": 11.273162323041445
+        },
+        "linprot": {
+          "resid_amp": 0.010485252997515312,
+          "proj_frac": 0.9955672584503553,
+          "apex_deg": 3.509095315638813
+        },
+        "stripL1": {
+          "resid_amp": 0.010478886603933528,
+          "proj_frac": 0.9951193609037902,
+          "apex_deg": 3.4585564494913053
+        }
+      }
+    },
+    "n_mock": 200,
+    "seed": 230601,
+    "bar_evaluated_at": "excess amplitude 0.010570 (D_kin cells are shot-noise diagnostic per A12)",
+    "dirs": [
+      "CMB",
+      "e_lock",
+      "off-axis"
+    ],
+    "unprotected_mean_absorption_pct_excess": 19.37999866693494,
+    "protected_max_absorption_pct_excess": 1.1341493857021767,
+    "protected_max_apex_deg_excess": 3.509095315638813,
+    "bar_absorption_pct": 5.0,
+    "bar_apex_deg": 5.0,
+    "CERTIFIED_SIGNAL_SAFE": true,
+    "statement": "at the EXCESS amplitude the as-built protected pipeline (linear-protected + strip-ell1) absorbs <= 1.1% of an injected dipole (apex bias <= 3.5deg), vs 19% for the un-protected weight -- CERTIFIED signal-safe."
+  },
+  "step3_downstream": {
+    "PRIMARY_stripL1": {
+      "tag": "PROTECTED_stripL1 (frozen primary)",
+      "D_DESI_amp": 0.02163611808487659,
+      "D_DESI_apex_lb": [
+        291.966730367697,
+        -18.358862310430737
+      ],
+      "ang_to_Elock_deg": 75.89089922252433,
+      "y_excess_amp": 0.02200466445066177,
+      "excess_over_sigmaD": 4.674655755421898,
+      "joint": {
+        "T_A11": 0.008148475247235037,
+        "apex_lb": [
+          238.83501769955024,
+          8.08585577514782
+        ],
+        "sigma_genchi": 4.46689387373094,
+        "sigma_pot": 4.937950989431589,
+        "lower_edge_sigma": 4.46689387373094
+      },
+      "gateD": {
+        "DESI_sector_sigma": 5.314537335964099,
+        "mahalanobis_chi2_3": 47.28278196908214,
+        "mahalanobis_p": 3.026048393315212e-10,
+        "refuted": true,
+        "PASS": false
+      },
+      "D1": {
+        "quad_amp": 0.02161607878969538,
+        "ml_amp": 0.019610922657644726,
+        "apex_deg": 0.9233328002516884,
+        "AGREE": true
+      },
+      "robustness": {
+        "sigma_S=2e-3": 4.306571799619329,
+        "f_temp=1.69": 4.530883226882584,
+        "rho->0_deoverlap": 4.662083046179645,
+        "rho=0.2": 4.297456151359331,
+        "x=0.4": 4.396095087628385,
+        "x=0.65": 4.298327495447079,
+        "x=0.9": 3.886140748913119,
+        "weights-off": 4.712690491861951
+      },
+      "robustness_min": {
+        "at": "x=0.9",
+        "lower_edge_sigma": 3.886140748913119
+      }
+    },
+    "XCHECK_linear": {
+      "tag": "protected_linear (cross-check)",
+      "D_DESI_amp": 0.01746561915954358,
+      "D_DESI_apex_lb": [
+        294.0946279818773,
+        -16.543915529098356
+      ],
+      "ang_to_Elock_deg": 76.94273252259444,
+      "y_excess_amp": 0.01784202614552435,
+      "excess_over_sigmaD": 3.790347741796855,
+      "joint": {
+        "T_A11": 0.007283316375178099,
+        "apex_lb": [
+          237.5463033373517,
+          11.247238647039723
+        ],
+        "sigma_genchi": 3.9169428422171975,
+        "sigma_pot": 4.0921258951403265,
+        "lower_edge_sigma": 3.9169428422171975
+      },
+      "gateD": {
+        "DESI_sector_sigma": 4.238828662824118,
+        "mahalanobis_chi2_3": 41.7651899226712,
+        "mahalanobis_p": 4.499869605377414e-09,
+        "refuted": true,
+        "PASS": false
+      },
+      "D1": {
+        "quad_amp": 0.017411175959654947,
+        "ml_amp": 0.017761883911525108,
+        "apex_deg": 0.6209055604815951,
+        "AGREE": true
+      },
+      "robustness": {
+        "sigma_S=2e-3": 3.737696241250673,
+        "f_temp=1.69": 4.150643621871161,
+        "rho->0_deoverlap": 4.0757622031114815,
+        "rho=0.2": 3.7793264267865045,
+        "x=0.4": 3.7679858031451317,
+        "x=0.65": 3.7249578972049258,
+        "x=0.9": 3.486148549454405,
+        "weights-off": 4.712690491861951
+      },
+      "robustness_min": {
+        "at": "x=0.9",
+        "lower_edge_sigma": 3.486148549454405
+      }
+    },
+    "REF_no_imaging_weight": {
+      "tag": "no_imaging_weight (ell>=2 deproj only)",
+      "D_DESI_amp": 0.01748767362737924,
+      "D_DESI_apex_lb": [
+        294.41006931894367,
+        -16.574230821368758
+      ],
+      "ang_to_Elock_deg": 77.22991164397129,
+      "y_excess_amp": 0.017871924913932982,
+      "excess_over_sigmaD": 3.7966994155583356,
+      "joint": {
+        "T_A11": 0.00724884631444943,
+        "apex_lb": [
+          237.70183887159666,
+          11.300540354699947
+        ],
+        "sigma_genchi": 3.8948199373121084,
+        "sigma_pot": 4.062393395985146,
+        "lower_edge_sigma": 3.8948199373121084
+      },
+      "gateD": {
+        "DESI_sector_sigma": 4.246612797148329,
+        "mahalanobis_chi2_3": 42.16925309753612,
+        "mahalanobis_p": 3.6936546664139064e-09,
+        "refuted": true,
+        "PASS": false
+      },
+      "D1": {
+        "quad_amp": 0.01690337263386662,
+        "ml_amp": 0.017492213892379118,
+        "apex_deg": 1.1295256446920432,
+        "AGREE": true
+      },
+      "robustness": {
+        "sigma_S=2e-3": 3.7152295911755595,
+        "f_temp=1.69": 4.13416127364691,
+        "rho->0_deoverlap": 4.05346605768878,
+        "rho=0.2": 3.7573378538666207,
+        "x=0.4": 3.7427381380300173,
+        "x=0.65": 3.7010197049071833,
+        "x=0.9": 3.4689435911973714,
+        "weights-off": 4.712690491861951
+      },
+      "robustness_min": {
+        "at": "x=0.9",
+        "lower_edge_sigma": 3.4689435911973714
+      }
+    }
+  },
+  "SIDE_BY_SIDE": {
+    "unprotected_headline_D3": {
+      "amp": 0.0036818661460613694,
+      "apex_lb": [
+        289.05,
+        -30.3
+      ],
+      "ang_to_Elock_deg": 79.2,
+      "joint_lower_edge": 2.684251565177854,
+      "maha_p": 2.223170828536072e-10,
+      "refuted": true,
+      "GateD_PASS": false,
+      "robustness_min": 2.463831960159575
+    },
+    "protected_primary_stripL1": {
+      "amp": 0.02163611808487659,
+      "apex_lb": [
+        291.966730367697,
+        -18.358862310430737
+      ],
+      "ang_to_Elock_deg": 75.89089922252433,
+      "joint_lower_edge": 4.46689387373094,
+      "maha_p": 3.026048393315212e-10,
+      "refuted": true,
+      "GateD_PASS": false,
+      "robustness_min": 3.886140748913119
+    },
+    "protected_xcheck_linear": {
+      "amp": 0.01746561915954358,
+      "apex_lb": [
+        294.0946279818773,
+        -16.543915529098356
+      ],
+      "ang_to_Elock_deg": 76.94273252259444,
+      "joint_lower_edge": 3.9169428422171975,
+      "maha_p": 4.499869605377414e-09,
+      "refuted": true,
+      "GateD_PASS": false,
+      "robustness_min": 3.486148549454405
+    },
+    "certified_signal_safe": true,
+    "key_findings": [
+      "Under dipole-protection the DESI dipole is LARGE (6-7x D_kin) and ell=1-imaging-dominated (the irreducible single-survey ell=1 systematic the protection refuses to remove).",
+      "EVERY protected variant (strip-ell1 + linear-protected + no-imaging-weight) points ~75-77deg from e_lock -- protection does NOT pull DESI toward the excess; the c2228a52 'weights ate a real e_lock dipole' concern is NOT supported.",
+      "The linear 5-template proxy is NOT faithful to the real SYSNet weight (anchor 16deg / 5x amplitude off): SYSNet removes a large ~(290,-20) dipole the linear fit does not -- so the real DESI imaging cleaning is far more aggressive than any catalog-template reconstruction.",
+      "Gate-D vs e_lock REFUTES under protection too (Mahalanobis p<<0.0027) for both methods."
+    ],
+    "NO_VERDICT": "frozen beta table does NOT re-fire post-unblinding; disposition (refutation restored / excess supported / UNCLASSIFIED stands) routes to DUAL independent review with these numbers in front of it."
+  },
+  "runtime_s": 9.060595989227295
+}
