@@ -2,14 +2,14 @@
 
 **A pre-registered, blind, Monte-Carlo–calibrated, cross-wavelength test of the cosmic matter
 dipole** — the Ellis & Baldwin (1984) test of the Cosmological Principle — across CatWISE2020
-(mid-IR), Quaia (IR), and NVSS + RACS-low (radio).
+(mid-IR), Quaia (IR), NVSS + RACS-low (radio), and DESI DR1 quasars (spectroscopic).
 
 > **Headline verdict: PRELIM.** This work neither claims a detection of a Cosmological-Principle
 > violation nor a null. It reports what a disciplined, pre-registered, blind re-analysis can and
 > cannot establish with current data — and, just as importantly, where the systematic hides.
 
 Companion working paper: [`paper/draft.md`](paper/draft.md) (v0.2, preliminary).
-Release: **v0.2-prelim**.
+Release: **v0.3-desi-closeout**.
 
 ---
 
@@ -30,9 +30,9 @@ confirmed**; a frame-independent shared *local-structure* dipole is, additionall
 outside the reach of the cross-wavelength logic. A pre-registered attempt to upgrade to a
 **≥5σ three-arm joint statistic** using **RACS-low DR1** was **terminated before unblinding**:
 RACS failed its declination-frame fitness gate and carries a declination leakage of 1.69 × `D_kin`,
-98% co-linear with the NVSS axis — it cannot serve as independent radio confirmation. **The
-result stands at PRELIM.** Redshift-resolved tracers (DESI quasars) are identified as the clean
-discriminator; that arm is **pre-registered and in progress** (see below).
+98% co-linear with the NVSS axis — it cannot serve as independent radio confirmation. A second
+pre-registered attempt, using **DESI DR1 quasars** as the redshift-resolved discriminator, was
+executed in full and closed at **UNCLASSIFIED** (see below). **The result stands at PRELIM.**
 
 **Mandatory disclosure (carried from the frozen pre-registration):** two of the three arms
 (CatWISE-IR, NVSS) were pre-seen; the combined statistic was frozen *before* the third arm was
@@ -73,9 +73,9 @@ The full frozen ruleset lives in [`CLAUDE.md`](CLAUDE.md).
 | `tests/` | 29 tests (estimator, tail, amendments, fitness). |
 | `state/` | Committed result JSONs (provenance for every quoted number). Binary mocks, null logs, and figures are gitignored — regenerable from seed. |
 | `data/<survey>/` | `VERSION` + `MANIFEST.yaml` (release id, download URL, SHA256). The catalogs themselves are gitignored — pinned, not redistributed. |
-| `paper/` | `draft.md` (v0.2 working paper) + `A10_closeout_note.md`. |
+| `paper/` | `draft.md` (v0.2 working paper) + `A10_closeout_note.md` + `D3_closeout_note.md`. |
 | `review/` | The full adversarial-review + state-audit trail (see below). |
-| `state/A11_PREREGISTRATION_FROZEN.md` | The frozen pre-registration of the **DESI-QSO arm** (see "What's next"). |
+| `state/A11_PREREGISTRATION_FROZEN.md` | The frozen pre-registration of the **DESI-QSO arm**, committed before acquisition (with `A12_PREREGISTRATION_AMENDMENT.md`; see "The DESI arc"). |
 
 ---
 
@@ -115,24 +115,52 @@ Every external-facing claim passed independent adversarial review and an empiric
 - [`review/fable5_june_9.md`](review/fable5_june_9.md) — independent full-arc verification.
 - [`review/draft_review_v01.md`](review/draft_review_v01.md) — v0.1→v0.2 draft review (13-item fix list, all closed).
 - [`review/release_review.md`](review/release_review.md) — release-files review of the public artifacts (README, CITATION, LICENSE; CLEAR TO PUSH).
+- [`review/desi_gate_c_review_audit.md`](review/desi_gate_c_review_audit.md) · [`review/desi_gate_c_review_prosecution.md`](review/desi_gate_c_review_prosecution.md) — DESI pre-unblinding gate review (audit + adversarial prosecution).
+- [`review/d3_disposition_A.md`](review/d3_disposition_A.md) · [`review/d3_disposition_B.md`](review/d3_disposition_B.md) — the D3 **dual review**: two fresh-context reviewers with *opposing* mandates (steelman the refutation / attack the recompute). Both independently landed on UNCLASSIFIED; both re-derived every headline number from primary inputs with zero mismatches.
 
 ---
 
-## What's next: the DESI arc (pre-registered, in progress)
+## The DESI arc (A11 → D3): executed as frozen, closed at UNCLASSIFIED
 
-The arc established that the radio surveys examined here (NVSS, RACS-low DR1) cannot deliver an
-independent dipole confirmation, and that the one alternative the cross-wavelength logic cannot
-reject is a **shared local-structure dipole**. Redshift-resolved spectroscopic quasars kill that
-by construction. The DESI-QSO joint-statistic amendment is **already frozen**:
+The earlier arc established that the radio surveys examined here (NVSS, RACS-low DR1) cannot
+deliver an independent dipole confirmation, and that the one alternative the cross-wavelength
+logic cannot reject is a **shared local-structure dipole**. Redshift-resolved spectroscopic
+quasars kill that by construction. So the DESI-QSO joint statistic was pre-registered in full —
+verdict table, robustness floor, gates, and every pinned constant — and **committed publicly
+before any DESI data was acquired and before any DESI dipole was computed** (commit `99d80eb`,
+2026-06-10):
 
 > [`state/A11_PREREGISTRATION_FROZEN.md`](state/A11_PREREGISTRATION_FROZEN.md)
+> · amended by [`state/A12_PREREGISTRATION_AMENDMENT.md`](state/A12_PREREGISTRATION_AMENDMENT.md)
 
-This file is committed to the public repository **before any DESI data has been acquired and
-before any DESI dipole has been computed.** That is deliberate: **the public git timestamp on
-this commit is the pre-registration proof.** The verdict table, the robustness floor, the
-gates, and every pinned constant are fixed here in advance; the next session acquires DESI DR1
-"unblinded-last" and builds strictly under these frozen gates. No DESI dipole exists in this
-repository.
+**The public git timestamp on that commit is the pre-registration proof**, and this section is
+the outcome it obligates. The arm was then acquired "unblinded-last", built and unblinded strictly
+under those frozen gates.
+
+**Terminal disposition: UNCLASSIFIED — recorded as "NOT-CONFIRMED (uncertified)".** The DESI arm
+did not certify a verdict in either direction, for a reason the pre-registration's own machinery
+caught:
+
+- **DESI's imaging weight is not signal-safe.** Injection-recovery with the weight *derivation* in
+  the loop showed it absorbs **9–31% of an injected ℓ=1 dipole** (direction-dependent), against the
+  frozen **≤5%** bar — a 6× violation. All five DESI imaging templates carry large ℓ=1 power and
+  together span the dipole space, so an un-protected template regression can subtract a real dipole.
+  Any dipole measured through that weight cannot support a verdict. Consistency and fitness checks
+  cannot detect this; only injection-recovery can.
+- **No weight treatment shows an `e_lock`-aligned excess.** DESI sits **73.7°–79.2°** from the
+  locked two-arm apex under *every* self-consistent weighting, and the `e_lock`-parallel component
+  is consistent with zero throughout. The outcome was structurally refute-or-uninformative, never
+  support — this is a **failed confirmation**, not a neutral controversy.
+- **But the refutation is equally uncertifiable.** Each route breaks exactly once: the headline runs
+  through the signal-unsafe weight; the dipole-protected recompute self-refutes on its own error
+  model; the no-imaging-weight variant fails this project's own three-frame fitness gate. With
+  certification withdrawn the outcome fits no pre-registered bin except the mandatory escape hatch.
+
+**The two-arm IR+NVSS PRELIM stands unchanged.** The DESI arc neither raised nor lowered it.
+
+Full close-out — including the binding claim wording, the cite-forward record corrections, and the
+hedged cross-reference to the published DR1 QSO low-ℓ residual — is in
+[`paper/D3_closeout_note.md`](paper/D3_closeout_note.md).
 
 ---
 
@@ -144,6 +172,15 @@ repository.
 - The arc ran multi-session, every gate honored, **retraction-free**; the RACS third arm was
   killed by its own fitness gate *before* it could spend the blind — the discipline doing its
   job.
+- The DESI arc is **closed**. The blind was spent exactly once, legally, at D3. The pre-registered
+  machinery then refused to certify a refutation it had every narrative incentive to bank, because
+  injection-recovery caught that the clean arm's own measurement tool was compromised by the same
+  single-survey ℓ=1 degeneracy that had already blocked the IR arm. Two policies were ratified out
+  of it (`CLAUDE.md` §6): the ≤5% signal-safety bar applies to **catalog-supplied** weights, and
+  every freeze must ship as a committed file, not a private note.
+- Earlier records in this repository misattributed the DESI DR1 QSO imaging weight to *SYSNet*; it
+  is the **regressis random forest** (`WEIGHT_SYS == WEIGHT_RF`). Corrections are recorded
+  cite-forward and summarized in `paper/D3_closeout_note.md` §4.
 
 ## License & citation
 

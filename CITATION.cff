@@ -4,17 +4,22 @@ title: "cosmic-dipole: a pre-registered, blind, cross-wavelength test of the cos
 abstract: >-
   A pre-registered, blind, Monte-Carlo-calibrated, cross-wavelength test of the
   Ellis-Baldwin cosmic matter dipole (a test of the Cosmological Principle) across
-  CatWISE2020 (mid-IR), Quaia (IR), and NVSS + RACS-low (radio). The verdict table,
+  CatWISE2020 (mid-IR), Quaia (IR), NVSS + RACS-low (radio), and DESI DR1 quasars
+  (spectroscopic, redshift-resolved). The verdict table,
   estimator constants, masks, and nuisance treatment were frozen before any dipole was
   computed. On CatWISE the IR count-dipole excess over the kinematic expectation is
   significant at ~5.3 sigma raw / ~4.7 sigma leakage-carried (lower edge below 5 sigma),
   but the single-survey IR arm is held UNCLASSIFIED-by-unfitness; the cross-wavelength
   NVSS check is consistent but underpowered; the RACS-low third arm was disqualified before
-  unblinding. The headline classification is PRELIM. A redshift-resolved DESI-QSO arm is
-  pre-registered for the clean discriminator.
+  unblinding. The headline classification is PRELIM. The redshift-resolved DESI-QSO arm was
+  pre-registered before acquisition, executed as frozen, and closed at UNCLASSIFIED: the
+  survey's catalog imaging weight was shown not signal-safe (absorbing 9-31 percent of an
+  injected dipole against a frozen 5 percent bar), so neither confirmation nor refutation is
+  certifiable from it; no weight treatment shows an excess aligned with the two-arm apex. The
+  two-arm PRELIM stands unchanged.
 type: software
-version: "0.2-prelim"
-date-released: "2026-06-10"
+version: "0.3-desi-closeout"
+date-released: "2026-07-28"
 license: MIT
 repository-code: "https://github.com/EdonZo/cosmic-dipole"
 authors:
@@ -30,6 +35,8 @@ keywords:
   - Quaia
   - NVSS
   - RACS
+  - DESI
+  - quasars
   - pre-registration
   - statistical isotropy
 references:
