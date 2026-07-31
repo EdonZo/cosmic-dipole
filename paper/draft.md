@@ -1,7 +1,7 @@
 <!--
   paper/draft.md — cosmic-dipole v0.2 DRAFT (PUBLISH session, 2026-06-10)
   v0.2 = v0.1 (commit d65b3e8) + the FULL 13-item fix list of the independent adversarial
-  draft review (review/draft_review_v01.md): 6 required + 7 recommended, all closed.
+  AI draft review (review/draft_review_v01.md): 6 required + 7 recommended, all closed.
   STATUS: LOCAL DRAFT ONLY. NOT submitted. Publication is the user's separate decision.
   Verdict governed by the frozen verdict table (0ac4f578 / A10 df1e02eb): PRELIM, never
   "discovery"; "consistent with", never "confirms".
@@ -28,6 +28,20 @@
 project. The headline classification is **PRELIM** throughout; this work neither claims a
 detection of cosmological-principle violation nor a null. It reports what a disciplined,
 pre-registered, blind re-analysis can and cannot establish with current data.
+
+### Review provenance
+
+Every review and audit of this work to date — the adversarial reviews, the verification
+review, the state audits, and the draft review collected under `review/` — was performed by
+an AI agent (Claude) under the author's direction. Each was an independent adversarial AI
+review — a Claude agent given an attack-only brief, run in a separate session from the
+analysis — or, for the state audits, an AI agent with a mechanical re-derivation brief, in
+every case with self-review forbidden (`CLAUDE.md` §3.9–§3.10). No human domain expert has
+yet reviewed this work. Throughout this draft, "independent" refers to that session and
+context isolation between AI agents, not to human peer review. Frozen documents and
+verbatim-quoted passages that predate this note (the pre-registrations under `state/`, the
+close-out notes, and the quoted reviewer paragraphs below) use the unqualified phrase
+"independent adversarial review"; they are to be read the same way.
 
 ---
 
@@ -166,7 +180,7 @@ session 2 (`c751981`) to HEAD. This ordering — "the gate failed, so we changed
 exactly the pattern p-hacking takes, and we treat it as suspect by construction. The protection
 is threefold: (i) every amendment is justified on an independent principle, not on whether it
 makes the result pass; (ii) amendments that reformulate a *verdict* (A8) are not
-self-certifying and were gated on independent adversarial review; and (iii) thresholds are tied
+self-certifying and were gated on independent adversarial AI review; and (iii) thresholds are tied
 to blind-safe reference sets (nulls, `D_kin`) that never reference the blind excess. The full
 chain:
 <!-- src: 0ac4f578 reproducibility clause; b6a4d03b A8 self-critical framing; state_audit.md PART A (git-diff=0 on estimator.py/constants.py/sky.py/nulls.py) -->
@@ -188,7 +202,7 @@ chain:
   `[1, x, y, z]` so deprojection removes only ℓ≥2 structure and *cannot* bias the ℓ=1 dipole
   (§2.4).
 - **A8** (`b6a4d03b`) — the impact/leakage reformulation of the fitness verdict (§2.5),
-  explicitly gated on adversarial review.
+  explicitly gated on adversarial AI review.
 - **A9** (`b6330667`) — leakage-corrected the IR apex entering the cross-check, with the
   leakage uncertainty propagated into the apex error.
 - **A10** (`df1e02eb`) — the signed-off ≥5σ three-arm joint statistic, frozen *before* RACS was
@@ -268,7 +282,7 @@ through the masked estimator's mode-coupling, and measure the spurious ℓ=1 amp
 its direction. The frozen thresholds — `L < σ_D` (PRIMARY; `σ_D` from clustering-aware nulls)
 and `L` vs `0.1 D_kin` (SECONDARY) — are blind-safe (neither references the excess). A8 is *not*
 self-certifying: it was authored after the raw fitness gate failed, so it was handed to
-independent adversarial review with the explicit mandate to argue it is rationalization (§5,
+independent adversarial AI review with the explicit mandate to argue it is rationalization (§5,
 §7).
 <!-- src: b6a4d03b A8 pre-specified metric+threshold; afc0a426/racs_leakage.json frozen_A8_thresholds -->
 
@@ -323,7 +337,7 @@ of the trap:
 2. **Correct gently and you leave the contamination.** Dipole-protected (orthogonalized)
    deprojection cannot bias ℓ=1, and is signal-safe by injection-recovery — but it leaves the
    systematic's own ℓ=1 component in the data, and the residual ℓ≥2 structure still trips the
-   raw fitness gate at 15–17σ (`a0c26117`). The independent A8 review further found the
+   raw fitness gate at 15–17σ (`a0c26117`). The independent A8 AI review further found the
    residual field to be multi-mode coherent beyond the gate's P₂ basis (P₄(galactic) z = 19.1),
    while the leakage budget itself is basis-robust (`L` = 0.30–0.36 `D_kin` under P₂→P₂+P₄).
    Using the *data-derived* ecliptic profile as the
@@ -351,7 +365,7 @@ and fixed-direction, hence carried as an explicit systematic (the "leakage-carri
 of §4) rather than ignored.
 <!-- src: afc0a426 (S13 IR leakage L=2.31e-3, L/σ_D=0.75, L/0.1D_kin=3.57); adversarial_review_A8.md (A8 REJECTED -> IR stays UNCLASSIFIED single-survey) -->
 
-The independent adversarial review of A8 ruled that even a sub-`σ_D` coherent leakage cannot
+The independent adversarial AI review of A8 ruled that even a sub-`σ_D` coherent leakage cannot
 *rescue* the single-survey IR arm to a clean classification — a ~1`σ_D`, fixed-direction shift
 can move a marginal excess by ~1σ — so **CatWISE remains UNCLASSIFIED-by-unfitness as a single
 survey** (`301af494`). The IR excess is real and large, but the single-survey verdict is, and
@@ -402,7 +416,7 @@ leakage was frozen pre-radio, so this could not be tuned to the answer).
 <!-- src: joint_unblind_results.json ir/ir_apex_raw/ir_apex_leakage_corrected; f3ad0dc8 STEP3 -->
 
 The terminal unblinding originally floored the IR significance at 4.26σ — a `norm.isf(10⁻⁵)`
-**clip floor**, not a measurement, because the excess beat all 10⁴ nulls. The state audit
+**clip floor**, not a measurement, because the excess beat all 10⁴ nulls. The AI state audit
 (§7) flagged that the frozen tail machinery and escalation clause had never been invoked at the
 one real measurement. The finalization wired them in (`f3ad0dc8`): with the escalation triggered
 (lower-edge ≈ 4.98σ, within 0.5σ of the bar), **10⁶ direct clustering-aware templated nulls**
@@ -439,7 +453,7 @@ profile, so the galactic frame is the independent test) yields
 significant at only **2.26σ** (`p = 0.012`) — the radio arm is weak-power (`N ≈ 345k`), and its
 apex error is **20.5°** (68% containment radius). The Poisson-ML cross-estimator agrees
 (`0.01530` vs `0.01533`, apex 0.26°). By construction the dipole-protected design leaves NVSS's
-*direct* declination ℓ=1 in the data; a model-free reviewer estimate puts it at ~0.3 `D_kin`
+*direct* declination ℓ=1 in the data; a model-free AI-reviewer estimate puts it at ~0.3 `D_kin`
 (~1.3×10⁻³ — a ≤ 5° apex pull at the measured amplitude, within the 20.5° error, and carried
 inside the §6.2 radio systematics budget).
 <!-- src: joint_unblind_results.json radio; sR2_results.json step5_fitness (z_dec 0.214, z_gal 0.371 + note_dec_circularity); finalize_results.json STEP3.radio PASS; racs_disqualification_review.md §2 (NVSS direct dec-profile ℓ=1 ~0.3 D_kin, model-free) -->
@@ -527,7 +541,7 @@ thresholds and shows the RACS shared-with-NVSS decomposition.
 
 Because RACS's dipole vector is dominated by a frame-shared declination systematic exceeding
 both its statistical error and `D_kin`, it cannot serve as an independent radio-sector
-confirmation. An **independent adversarial review** (`review/racs_disqualification_review.md`)
+confirmation. An **independent adversarial AI review** (`review/racs_disqualification_review.md`)
 upheld the disqualification, decided blind under the pre-registered gates. The pre-registered
 RESULT condition (Gate R) was therefore **unreachable**, and we made the deliberate, calibration-
 integrity decision **not to compute the joint statistic and not to compute the RACS dipole** —
@@ -537,7 +551,7 @@ uninterpretable; re-calibrating after the fact would be an *unregistered* statis
 IR+NVSS PRELIM stands.
 <!-- src: 3e40f2a2 / A10_closeout_note.md §"What stands"; racs_disqualification_review.md §4; df1e02eb (calibration has no polar-systematic model) -->
 
-> **Verbatim publication paragraph** (independent reviewer, `racs_disqualification_review.md`
+> **Verbatim publication paragraph** (independent AI reviewer, `racs_disqualification_review.md`
 > §4):
 >
 > A pre-registered attempt to upgrade the result to a ≥5σ three-arm joint statistic (CatWISE-IR
@@ -563,7 +577,7 @@ IR+NVSS PRELIM stands.
 
 ### 5.2 The methodological finding
 
-> **Verbatim methodological-finding paragraph** (reviewer, §4):
+> **Verbatim methodological-finding paragraph** (AI reviewer, §4):
 >
 > A declination-bounded southern radio survey cannot certify dipole fitness under template
 > deprojection — its footprint makes the dec-frame quadrupole maximally degenerate with the
@@ -621,7 +635,7 @@ clustering term at a fixed Gaussian `C₁ = 0.91×10⁻⁶` (Tiwari et al. 2024)
 orientation per mock; neither the `C₁` uncertainty nor an intrinsic clustering-dipole
 *orientation* nuisance is marginalized. A published fuller CatWISE error budget
 (arXiv:2511.00822) pulls ~4.9σ-class results to 3–4σ under realistic scenarios; the independent
-verification review estimated that the same widening applied to this pipeline would move the
+AI verification review estimated that the same widening applied to this pipeline would move the
 5.30σ raw central toward ~4.3–4.8σ. This does not change the verdict — the leakage-carried
 lower edge is already below 5σ and PRELIM already governs — but the headline band should be
 read with this known, published sensitivity attached.
@@ -672,7 +686,7 @@ RACS dipoles, deliberately preserved.
 The CatWISE mask is reconstructed bit-for-bit from the 292-row exclusion table
 (`MASKS_exclude_master_final.fits`, SHA `fcacb23a…`); Quaia uses the published `Nside=64`
 selection function (SHA `f6668499…`) as the per-pixel completeness. Checksum provenance: the
-state audit (run before RACS existed) independently re-verified the five pre-RACS files
+AI state audit (run before RACS existed) independently re-verified the five pre-RACS files
 (CatWISE catalog + mask, Quaia catalog + selection function, NVSS) against their manifests; the
 RACS checksum was recorded at acquisition (`state/racs_acquire_integrity.json`) and re-verified
 against its manifest at this revision (v0.2).
@@ -695,9 +709,10 @@ regenerable from seed + fiducial dipole + the real mask.
 
 ### 7.3 The review and audit trail
 
-The result passed **four independent adversarial reviews**, one **independent verification
-review**, and one **state audit** —
-each in fresh, isolated, read-only context (self-review forbidden):
+The result passed **four independent adversarial AI reviews**, one **independent AI
+verification review**, and one **AI state audit** —
+each performed by a Claude agent in a fresh, isolated, read-only session (self-review
+forbidden; no human reviewer was involved — see "Review provenance"):
 <!-- src: review/ directory; CLAUDE.md §3.9/§3.10; ordering per file dates -->
 
 1. `review/adversarial_review_A8.md` (2026-06-08) — ruled the A8 impact analysis cannot rescue
@@ -715,11 +730,11 @@ each in fresh, isolated, read-only context (self-review forbidden):
    wired in.
 5. `review/racs_disqualification_review.md` (2026-06-10) — upheld the RACS disqualification
    (§5).
-6. `review/draft_review_v01.md` (2026-06-10) — adversarial review of the v0.1 paper draft
+6. `review/draft_review_v01.md` (2026-06-10) — adversarial AI review of the v0.1 paper draft
    itself: verified 40+ numbers exact against the record and the figures bit-reproducible; its
    13-item fix list produced this revision (v0.2).
 
-The state audit's net finding bears repeating because it is the kind of error this discipline
+The AI state audit's net finding bears repeating because it is the kind of error this discipline
 exists to catch: the project was **understating its own result** — the headline IR σ was a
 `norm.isf(10⁻⁵)` clip floor, the cross-check power had been mis-calibrated low (P(agree)
 recorded as 0.22 vs the correct 0.40; LR ~6 vs ~11), and the amplitude ratio had been read as
@@ -731,7 +746,7 @@ finalization (`f3ad0dc8`), and the PRELIM classification survived every correcti
 
 Twenty-plus sessions, **retraction-free**, additive-only (no frozen path mutated through any
 amendment), with every dipole computed only after its arm passed fitness or cleared adversarial
-review. Analysis code at git `6801ebb` (subsequent commits are paper-only). The terminal locked
+AI review. Analysis code at git `6801ebb` (subsequent commits are paper-only). The terminal locked
 finding is Brain memory `f3ad0dc8`,
 reclassifying `a5dcab16` via `17213e5d`, with the RACS close-out at `3e40f2a2`.
 
@@ -740,7 +755,9 @@ reclassifying `a5dcab16` via `17213e5d`, with the RACS close-out at `3e40f2a2`.
 ## Mandatory disclosures
 
 Carried verbatim from the frozen A10 close-out (`paper/A10_closeout_note.md`); all must appear
-on any A10-related claim.
+on any A10-related claim. (The "independent adversarial review" cited in disclosure 2 is the
+AI review `review/racs_disqualification_review.md`; the frozen wording is preserved verbatim —
+see "Review provenance".)
 <!-- src: A10_closeout_note.md "Mandatory disclosures" 1-6 -->
 
 1. **Two of three arms (IR, NVSS) were pre-seen**; the combined statistic was frozen before the
@@ -817,7 +834,7 @@ rendered.
 
 *Draft v0.2, `cosmic-dipole` project, 2026-06-10. Local working document; not submitted.
 v0.2 closes the full 13-item fix list (6 required + 7 recommended) of the independent
-adversarial draft review (`review/draft_review_v01.md`); no number, verdict, or claim was
+adversarial AI draft review (`review/draft_review_v01.md`); no number, verdict, or claim was
 strengthened in the process. Provenance for every quantitative claim is recorded in the source
 comments of this file and in
 the Brain memory chain rooted at `0ac4f578` (frozen pre-registration) and `f3ad0dc8` (locked

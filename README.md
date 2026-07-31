@@ -11,6 +11,11 @@ dipole** — the Ellis & Baldwin (1984) test of the Cosmological Principle — a
 Companion working paper: [`paper/draft.md`](paper/draft.md) (v0.2, preliminary).
 Release: **v0.3-desi-closeout**.
 
+> **Review provenance:** every review and audit of this work to date (the `review/` trail) was
+> performed by an AI agent (Claude) under the author's direction — independent adversarial AI
+> reviews and audits, each run in a separate, isolated session from the analysis, with
+> attack-only or re-derivation briefs. No human domain expert has yet reviewed this work.
+
 ---
 
 ## The result in one honest paragraph
@@ -56,7 +61,7 @@ freezes all of that *before* looking at any excess:
   *before* classification; failing it → UNCLASSIFIED-by-unfitness.
 - **Injection-recovery** on isotropic mocks validates every correction is signal-safe.
 - **Cross-survey + cross-wavelength** required before any verdict above PRELIM.
-- **Independent adversarial review + an empirical state audit** before publication.
+- **Independent adversarial AI review + an empirical AI state audit** before publication.
 - **Additive-only, byte-identical estimator core** across the whole multi-session arc — every
   amendment is a cite-forward pre-registration, never a mutation of a past prediction.
 
@@ -74,7 +79,7 @@ The full frozen ruleset lives in [`CLAUDE.md`](CLAUDE.md).
 | `state/` | Committed result JSONs (provenance for every quoted number). Binary mocks, null logs, and figures are gitignored — regenerable from seed. |
 | `data/<survey>/` | `VERSION` + `MANIFEST.yaml` (release id, download URL, SHA256). The catalogs themselves are gitignored — pinned, not redistributed. |
 | `paper/` | `draft.md` (v0.2 working paper) + `A10_closeout_note.md` + `D3_closeout_note.md`. |
-| `review/` | The full adversarial-review + state-audit trail (see below). |
+| `review/` | The full adversarial-review + state-audit trail — all AI-performed (see below). |
 | `state/A11_PREREGISTRATION_FROZEN.md` | The frozen pre-registration of the **DESI-QSO arm**, committed before acquisition (with `A12_PREREGISTRATION_AMENDMENT.md`; see "The DESI arc"). |
 
 ---
@@ -104,8 +109,10 @@ To reproduce the *data* arms, acquire each catalog from the URL + SHA256 pinned 
 
 ## The audit trail
 
-Every external-facing claim passed independent adversarial review and an empirical state audit
-(re-derivation of every quoted number from on-disk artifacts), per `CLAUDE.md` §3.9–§3.10:
+Every external-facing claim passed independent adversarial AI review and an empirical AI state
+audit (re-derivation of every quoted number from on-disk artifacts), per `CLAUDE.md`
+§3.9–§3.10. Each review below was performed by a Claude agent in a fresh, isolated session
+(see "Review provenance" above):
 
 - [`review/adversarial_review_A8.md`](review/adversarial_review_A8.md) — IR declination/leakage budget.
 - [`review/adversarial_review_joint.md`](review/adversarial_review_joint.md) — joint cross-check (drove the language downgrade; PRELIM unchanged).
@@ -116,7 +123,7 @@ Every external-facing claim passed independent adversarial review and an empiric
 - [`review/draft_review_v01.md`](review/draft_review_v01.md) — v0.1→v0.2 draft review (13-item fix list, all closed).
 - [`review/release_review.md`](review/release_review.md) — release-files review of the public artifacts (README, CITATION, LICENSE; CLEAR TO PUSH).
 - [`review/desi_gate_c_review_audit.md`](review/desi_gate_c_review_audit.md) · [`review/desi_gate_c_review_prosecution.md`](review/desi_gate_c_review_prosecution.md) — DESI pre-unblinding gate review (audit + adversarial prosecution).
-- [`review/d3_disposition_A.md`](review/d3_disposition_A.md) · [`review/d3_disposition_B.md`](review/d3_disposition_B.md) — the D3 **dual review**: two fresh-context reviewers with *opposing* mandates (steelman the refutation / attack the recompute). Both independently landed on UNCLASSIFIED; both re-derived every headline number from primary inputs with zero mismatches.
+- [`review/d3_disposition_A.md`](review/d3_disposition_A.md) · [`review/d3_disposition_B.md`](review/d3_disposition_B.md) — the D3 **dual review**: two fresh-context AI reviewers with *opposing* mandates (steelman the refutation / attack the recompute). Both independently landed on UNCLASSIFIED; both re-derived every headline number from primary inputs with zero mismatches.
 
 ---
 
@@ -168,7 +175,8 @@ hedged cross-reference to the published DR1 QSO low-ℓ residual — is in
 
 - Verdict is **PRELIM** throughout — "consistent with", never "confirms"; no combined σ is
   claimed.
-- This is a **working paper and research code release**, not a peer-reviewed publication.
+- This is a **working paper and research code release**, not a peer-reviewed publication;
+  all reviews to date were AI reviews (see "Review provenance" above).
 - The arc ran multi-session, every gate honored, **retraction-free**; the RACS third arm was
   killed by its own fitness gate *before* it could spend the blind — the discipline doing its
   job.
@@ -191,5 +199,5 @@ hedged cross-reference to the published DR1 QSO low-ℓ residual — is in
 
 The methodology embedded in `CLAUDE.md` — pre-registration with a mechanical verdict table and
 an UNCLASSIFIED escape hatch, injection-recovery, cross-product/cross-wavelength
-systematic-rejection, mid-arc adversarial review, and state audit — is the operational pattern
+systematic-rejection, mid-arc adversarial AI review, and state audit — is the operational pattern
 set developed across prior cosmology arcs in this workflow.
